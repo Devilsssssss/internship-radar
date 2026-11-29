@@ -160,6 +160,21 @@
     "newKeywords": []
   },
   {
+    "id": "ant-group",
+    "name": "蚂蚁集团 / 百灵",
+    "url": "https://talent.antgroup.com/campus/home",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://talent.antgroup.com/campus/home",
+    "status": "ok",
+    "title": "",
+    "renderMode": "client",
+    "matchedKeywords": [],
+    "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contentChanged": false,
+    "newKeywords": []
+  },
+  {
     "id": "minimax",
     "name": "MiniMax",
     "url": "https://www.minimax.cn/careers",
@@ -249,8 +264,23 @@
     "name": "零一万物 / 01.AI",
     "url": "https://www.lingyiwanwu.com/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error timed out>"
+    "httpStatus": 200,
+    "finalUrl": "https://www.lingyiwanwu.com/",
+    "status": "ok",
+    "title": "01.AI 零一万物 - 大模型赋能千行百业",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "agent",
+      "智能体",
+      "大模型"
+    ],
+    "contentHash": "cc4757873295855e3619d4611e9312cc0bf3656f77e246e4eb2d892182b45546",
+    "contentChanged": false,
+    "newKeywords": [
+      "agent",
+      "智能体",
+      "大模型"
+    ]
   },
   {
     "id": "shengshu",
@@ -299,6 +329,112 @@
       "大模型"
     ],
     "contentHash": "032d153ed9b8b8f9a727c6d6da4a3e6540716546f17e300304985fada4e43980",
+    "contentChanged": false,
+    "newKeywords": []
+  },
+  {
+    "id": "infinigence",
+    "name": "无问芯穹",
+    "url": "https://infinigence.jobs.feishu.cn/",
+    "checkedAt": "2026-11-29",
+    "status": "manual_check",
+    "httpStatus": 404,
+    "error": "Not Found"
+  },
+  {
+    "id": "liblib",
+    "name": "LiblibAI / 哩布哩布",
+    "url": "https://www.liblib.art/us/joinus",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.liblib.art/us/joinus",
+    "status": "ok",
+    "title": "LiblibAI•哩布哩布AI",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "agent",
+      "智能体",
+      "强化学习",
+      "grpo",
+      "大模型"
+    ],
+    "contentHash": "ef82b03dcfd97463f659ac1b70ffd936003fd2e51d410f7e10ea69e2c22f99ad",
+    "contentChanged": false,
+    "newKeywords": [
+      "agent",
+      "智能体",
+      "强化学习",
+      "grpo",
+      "大模型"
+    ]
+  },
+  {
+    "id": "lumicross",
+    "name": "光启无界 / Lumicross",
+    "url": "https://lumicross.ai/zh/careers",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://lumicross.ai/zh/careers",
+    "status": "ok",
+    "title": "加入我们 | Lumicross 光启无界",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "实习",
+      "agent",
+      "智能体",
+      "大模型"
+    ],
+    "contentHash": "faa2158eefac49166621f826730a3058c5c896c36cf800001dd142d12fdd172d",
+    "contentChanged": false,
+    "newKeywords": [
+      "实习",
+      "agent",
+      "智能体",
+      "大模型"
+    ]
+  },
+  {
+    "id": "datagrand",
+    "name": "达观数据",
+    "url": "https://datagrand.com/join-us/",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://datagrand.com/join-us/",
+    "status": "ok",
+    "title": "达观数据有限公司招聘共创人工智能未来-达观数据",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "agent",
+      "智能体"
+    ],
+    "contentHash": "945e84514d8cd9564f037469ab471049e0110f2927664685802a7730e447cd2f",
+    "contentChanged": false,
+    "newKeywords": [
+      "agent",
+      "智能体"
+    ]
+  },
+  {
+    "id": "deeplang",
+    "name": "深言科技 / DeepLang",
+    "url": "https://deeplang.jobs.feishu.cn/",
+    "checkedAt": "2026-11-29",
+    "status": "manual_check",
+    "httpStatus": 404,
+    "error": "Not Found"
+  },
+  {
+    "id": "kunlun",
+    "name": "昆仑万维 / 天工",
+    "url": "https://www.kunlun.com/html/join/",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.kunlun.com/html/join/",
+    "status": "ok",
+    "title": "昆仑万维集团官方网站",
+    "renderMode": "server",
+    "matchedKeywords": [],
+    "contentHash": "3a9ed2ab103da86bf17155f5d1c7523c1fdd9a78ff02e1753c1bac3dae916475",
     "contentChanged": false,
     "newKeywords": []
   },
@@ -429,6 +565,55 @@
     "contentHash": "f8adc6571328f2b29e65b574e2022629715cc1a65d6136c5f8a60f514af0a0fd",
     "contentChanged": false,
     "newKeywords": []
+  },
+  {
+    "id": "apple",
+    "name": "Apple 苹果",
+    "url": "https://jobs.apple.com/en-us/search?location=china-CHNC&team=tirocini-STDNT-INTRN",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://jobs.apple.com/en-us/search?location=china-CHNC&team=tirocini-STDNT-INTRN",
+    "status": "ok",
+    "title": "Search Jobs - China, Students: Internships - Jobs - Careers at Apple",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "intern",
+      "agent"
+    ],
+    "contentHash": "4eacc70478eefbc8eac7f4699039b367ba6a30a0e343ca400edfe0f3a1dd9fb8",
+    "contentChanged": false,
+    "newKeywords": [
+      "intern",
+      "agent"
+    ]
+  },
+  {
+    "id": "amd",
+    "name": "AMD 超威半导体",
+    "url": "https://www.amd.com/en/corporate/careers/student-programs.html",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.amd.com/en/corporate/careers/student-programs.html",
+    "status": "ok",
+    "title": "AMD Student Programs | AI and Engineering Internships",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "intern"
+    ],
+    "contentHash": "cc422ba0fbc649bef0ee13a16512cfa926064037258a0f02b5f9446415434460",
+    "contentChanged": false,
+    "newKeywords": [
+      "intern"
+    ]
+  },
+  {
+    "id": "intel",
+    "name": "Intel 英特尔",
+    "url": "https://jobs.intel.com/",
+    "checkedAt": "2026-11-29",
+    "status": "blocked",
+    "httpStatus": 403,
+    "error": "Forbidden"
   },
   {
     "id": "xiaohongshu",
@@ -647,6 +832,77 @@
     "error": "Not Found"
   },
   {
+    "id": "agibot",
+    "name": "智元机器人 / AGIBOT",
+    "url": "https://agirobot.jobs.feishu.cn/internrecruitment/position",
+    "checkedAt": "2026-11-29",
+    "status": "manual_check",
+    "httpStatus": 404,
+    "error": "Not Found"
+  },
+  {
+    "id": "seer-group",
+    "name": "仙工智能 / SEER",
+    "url": "https://seer-group.jobs.feishu.cn/campus/",
+    "checkedAt": "2026-11-29",
+    "status": "manual_check",
+    "httpStatus": 404,
+    "error": "Not Found"
+  },
+  {
+    "id": "intsig",
+    "name": "合合信息",
+    "url": "https://intsig.zhiye.com/campus",
+    "checkedAt": "2026-11-29",
+    "status": "error",
+    "error": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  {
+    "id": "metax",
+    "name": "沐曦股份 / MetaX",
+    "url": "https://www.metax-tech.com/join",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.metax-tech.com/join",
+    "status": "ok",
+    "title": "加入沐曦股份-招贤纳士",
+    "renderMode": "server",
+    "matchedKeywords": [],
+    "contentHash": "328058eaad17ccb5f919ee9cb6d50f6f7119dafd00ee8173cbd8f43c7107f595",
+    "contentChanged": false,
+    "newKeywords": []
+  },
+  {
+    "id": "galaxea",
+    "name": "星海图 / Galaxea AI",
+    "url": "https://galaxea.zhiye.com/intern",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://galaxea.zhiye.com/intern",
+    "status": "ok",
+    "title": "星海图招聘官网",
+    "renderMode": "server",
+    "matchedKeywords": [],
+    "contentHash": "e255b016a4a153940d9f089df864802b6bd7bacc110b1e2d248892c6454e6ef1",
+    "contentChanged": false,
+    "newKeywords": []
+  },
+  {
+    "id": "qcraft",
+    "name": "轻舟智航 / QCraft",
+    "url": "https://www.qcraft.ai/careers",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.qcraft.ai/en/careers",
+    "status": "ok",
+    "title": "QCraft",
+    "renderMode": "server",
+    "matchedKeywords": [],
+    "contentHash": "8ca263f9276eba61fc06743a574f31f7368645842063d91687003eb09a98e0b0",
+    "contentChanged": false,
+    "newKeywords": []
+  },
+  {
     "id": "fourier",
     "name": "傅利叶智能",
     "url": "https://www.fftai.com/",
@@ -788,5 +1044,206 @@
     "contentHash": "df04b9b59591c0ce741690cd564ff06409f5f5032961000f1d0beb81603d6202",
     "contentChanged": false,
     "newKeywords": []
+  },
+  {
+    "id": "noematrix",
+    "name": "穹彻智能 / Noematrix",
+    "url": "https://www.noematrix.ai/join-us",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.noematrix.ai/join-us",
+    "status": "ok",
+    "title": "加入我们 | 穹彻智能",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "实习",
+      "agent",
+      "强化学习",
+      "具身智能",
+      "大模型"
+    ],
+    "contentHash": "588a6ba2a9df71ebd74164133bdfa0f74577af0757cbfa6774fa448c2a2a0f6d",
+    "contentChanged": false,
+    "newKeywords": [
+      "实习",
+      "agent",
+      "强化学习",
+      "具身智能",
+      "大模型"
+    ]
+  },
+  {
+    "id": "action-intelligence",
+    "name": "Action Intelligence",
+    "url": "https://www.action-intelligence.ai/join-us/",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.action-intelligence.ai/join-us/",
+    "status": "ok",
+    "title": "Join Us — Action Intelligence",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "实习",
+      "intern",
+      "强化学习",
+      "后训练",
+      "post-training",
+      "具身智能",
+      "大模型"
+    ],
+    "contentHash": "eaa25a13a556fa62cd98b63b8cd2432705751b3572538399f133e628709d84d4",
+    "contentChanged": false,
+    "newKeywords": [
+      "实习",
+      "intern",
+      "强化学习",
+      "后训练",
+      "post-training",
+      "具身智能",
+      "大模型"
+    ]
+  },
+  {
+    "id": "sunnymist",
+    "name": "晴岚视界 / Sunnymist World",
+    "url": "https://www.sunnymist.world/careers/",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.sunnymist.world/careers/",
+    "status": "ok",
+    "title": "晴岚视界 SUNNYMIST WORLD — 聚焦人类数据，实现具身智能",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "实习",
+      "intern",
+      "具身智能",
+      "大模型"
+    ],
+    "contentHash": "067420cfe1d38451225c19975eec0e3e949408a92c38197a9d2444b084eddd21",
+    "contentChanged": false,
+    "newKeywords": [
+      "实习",
+      "intern",
+      "具身智能",
+      "大模型"
+    ]
+  },
+  {
+    "id": "dexmal",
+    "name": "原力灵机 / Dexmal",
+    "url": "https://dexmal-inc.jobs.feishu.cn/",
+    "checkedAt": "2026-11-29",
+    "status": "manual_check",
+    "httpStatus": 404,
+    "error": "Not Found"
+  },
+  {
+    "id": "x-square-robot",
+    "name": "自变量机器人 / X Square Robot",
+    "url": "https://x2robot.com/join",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://x2robot.com/join",
+    "status": "ok",
+    "title": "自变量机器人官网 全球首个世界统一模型WALL-B",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "具身智能",
+      "大模型"
+    ],
+    "contentHash": "95f6cf015196c768cdb7df372b250edb3eca9677d95aa2a70ca9069256cd6bf6",
+    "contentChanged": false,
+    "newKeywords": [
+      "具身智能",
+      "大模型"
+    ]
+  },
+  {
+    "id": "robot-era",
+    "name": "星动纪元 / Robot Era",
+    "url": "https://k0fqxcszc9.jobs.feishu.cn/",
+    "checkedAt": "2026-11-29",
+    "status": "manual_check",
+    "httpStatus": 404,
+    "error": "Not Found"
+  },
+  {
+    "id": "ai2robotics",
+    "name": "智平方 / AI² Robotics",
+    "url": "https://ai2robotics.com/joinus/",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://ai2robotics.com/joinus/",
+    "status": "ok",
+    "title": "加入我们 - 智平方科技",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "实习",
+      "具身智能",
+      "大模型"
+    ],
+    "contentHash": "0b557f7da97259b0b3dbc2729436ff224c29e8fa7af91a9f74b919a843220f6d",
+    "contentChanged": false,
+    "newKeywords": [
+      "实习",
+      "具身智能",
+      "大模型"
+    ]
+  },
+  {
+    "id": "spirit-ai",
+    "name": "千寻智能 / Spirit AI",
+    "url": "https://nwd4iy9rd2s.jobs.feishu.cn/campusofSpiritAI",
+    "checkedAt": "2026-11-29",
+    "status": "manual_check",
+    "httpStatus": 404,
+    "error": "Not Found"
+  },
+  {
+    "id": "linkerhand",
+    "name": "灵心巧手 / Linkerbot",
+    "url": "https://www.linkerhand.com/about/contact/",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.linkerhand.com/about/contact/",
+    "status": "ok",
+    "title": "灵心巧手",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "具身智能"
+    ],
+    "contentHash": "92fac36fe153f22a32aed628acb2e067e0cfa5ed51e1b36aa8d147c61aa69f79",
+    "contentChanged": false,
+    "newKeywords": [
+      "具身智能"
+    ]
+  },
+  {
+    "id": "limx",
+    "name": "逐际动力 / LimX Dynamics",
+    "url": "https://career.limxdynamics.com/index/position/list",
+    "checkedAt": "2026-11-29",
+    "status": "invalid",
+    "httpStatus": 404,
+    "error": "Not Found"
+  },
+  {
+    "id": "deep-robotics",
+    "name": "云深处科技 / DEEP Robotics",
+    "url": "https://www.deeprobotics.cn/join_us.html",
+    "checkedAt": "2026-11-29",
+    "httpStatus": 200,
+    "finalUrl": "https://www.deeprobotics.cn/join_us.html",
+    "status": "ok",
+    "title": "加入我们-云深处科技股份有限公司 云深处科技logo-rgb",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "具身智能"
+    ],
+    "contentHash": "5988d71e827b424de1bfe89c026fbaa3e579e0f4348a9dc89af51d0beba366f0",
+    "contentChanged": false,
+    "newKeywords": [
+      "具身智能"
+    ]
   }
 ]
