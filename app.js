@@ -19,7 +19,10 @@ const legacyData = {
   customCompanies: readStorage("intern-radar-custom-companies", [])
 };
 const state = {
-  personal: readStorage(storageKey, legacyData),
+  personal: {
+    interviews: [], customQuestions: [], questionPrefs: {},
+    ...readStorage(storageKey, legacyData)
+  },
   companies: [],
   baseCompanies: [],
   companyChecks: {},
@@ -50,6 +53,15 @@ function formatDate(date) {
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+}
+
+function interviewCompanyKey(name) {
+  return name.trim().normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+}
+
+function interviewMatchesCompany(record, company) {
+  if (record.companyId && state.companies.some(({ id }) => id === record.companyId)) return record.companyId === company.id;
+  return interviewCompanyKey(record.companyName) === interviewCompanyKey(company.name);
 }
 
 function getCompanyPrefs(company) {
@@ -134,9 +146,10 @@ function companyCard(company) {
 
   const card = document.createElement("article");
   card.className = "company-card";
+  const interviewCount = state.personal.interviews.filter((record) => interviewMatchesCompany(record, company)).length;
   const latestChange = prefs.statusHistory.at(-1);
   card.innerHTML = `
-    <div class="company-card-top"><div><p class="company-category">${escapeHtml(company.category)}</p><h3>${escapeHtml(company.name)}</h3></div></div>
+    <div class="company-card-top"><div><p class="company-category">${escapeHtml(company.category)}</p><h3>${escapeHtml(company.name)}</h3></div><button type="button" class="interview-badge" data-open-interviews="${escapeHtml(company.id)}" aria-label="${escapeHtml(company.name)}的面经，共 ${interviewCount} 条">面经 ${interviewCount}</button></div>
     <p class="company-focus">${escapeHtml(company.focus || "AI 算法与工程实习")}</p>
     <div class="company-meta"><span class="tag city">${escapeHtml(company.city || "城市未注明")}</span><span class="tag">${escapeHtml(prefs.entryType)}</span></div>
     <div class="company-controls">
@@ -288,6 +301,7 @@ function refreshBoard() {
   renderProgress();
   renderCompanyTabs();
   renderCompanies();
+  document.dispatchEvent(new Event("companies-updated"));
 }
 
 const addCompanyDialog = document.querySelector("#add-company-dialog");
@@ -342,7 +356,7 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
 
 function downloadBackup() {
   const backup = {
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     ...state.personal
   };
@@ -360,7 +374,7 @@ function isRecord(value) {
 }
 
 function validateBackup(backup) {
-  if (!isRecord(backup) || ![1, 2].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+  if (!isRecord(backup) || ![1, 2, 3].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
     throw new Error("请选择实习雷达导出的 JSON 备份");
   }
   const customIds = new Set();
@@ -395,7 +409,8 @@ function validateBackup(backup) {
       applicationUrl: prefs.applicationUrl, statusHistory: prefs.statusHistory
     }];
   }));
-  return { companyPrefs, customCompanies };
+  const study = backup.version === 3 ? validateStudyBackup(backup) : {};
+  return { companyPrefs, customCompanies, study };
 }
 
 document.querySelector("#export-data").addEventListener("click", downloadBackup);
@@ -414,7 +429,10 @@ document.querySelector("#import-data").addEventListener("change", async (event) 
       if (prefs.status && existing.status !== prefs.status && !prefs.statusHistory) imported.statusHistory = [];
       companyPrefs[id] = { ...existing, ...imported };
     }
-    if (!savePersonalData({ companyPrefs, customCompanies: [...customCompanies.values()] })) return;
+    if (!savePersonalData({
+      ...state.personal, ...mergeStudyBackup(backup.study),
+      companyPrefs, customCompanies: [...customCompanies.values()]
+    })) return;
     refreshBoard();
     showFeedback("JSON 备份已合并。备份中的字段已更新到对应公司。");
   } catch (error) {

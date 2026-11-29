@@ -1,0 +1,212 @@
+[
+  {
+    "id": "seed-attention",
+    "category": "LLM 基础",
+    "title": "缩放点积注意力为什么要除以 √dₖ？",
+    "answer": "若 q、k 的分量近似独立且方差为 1，点积方差约为 dₖ。除以 √dₖ 让 logits 的尺度在不同头维度下更稳定，减少 softmax 饱和。因果掩码在 softmax 前加到 logits 上。",
+    "followups": "推导均匀 logits 时的 softmax 梯度。padding mask 与 causal mask 如何广播？"
+  },
+  {
+    "id": "seed-gqa",
+    "category": "LLM 基础",
+    "title": "MHA、GQA、MQA 如何共享 KV？",
+    "answer": "MHA 每个 Q 头对应独立 KV 头，MQA 所有 Q 头共享一组 KV，GQA 让每组 Q 头共享一组 KV。若头维度不变，KV cache 大小与 KV 头数成正比，每层每 token 约为 2 × Hkv × d × 元素字节数。",
+    "followups": "Hq=32、Hkv=8 时，缓存减少多少？为什么实际延迟不一定按相同比例下降？"
+  },
+  {
+    "id": "seed-rope",
+    "category": "LLM 基础",
+    "title": "RoPE 如何让注意力感知相对位置？",
+    "answer": "把 Q 和 K 的相邻分量组成二维对，在每对上按位置和频率旋转。利用 R(m)ᵀR(n)=R(n−m)，两个旋转向量的内积显式依赖相对位置。通常只旋转 Q、K。",
+    "followups": "把序列直接拉长有什么风险？频率缩放会改变哪些位置关系？"
+  },
+  {
+    "id": "seed-kv-cache",
+    "category": "LLM 基础",
+    "title": "KV cache 如何改变 prefill 与 decode 的开销？",
+    "answer": "Prefill 并行计算提示词，建立每层 KV。Decode 每次只计算新 token 的 Q/K/V 并追加 KV，再用新 Q 读历史 KV。长上下文时，逐 token 读取缓存的带宽和显存常成为瓶颈。",
+    "followups": "写出 batch、层数、长度都计入的显存估算式。beam search 如何重排缓存？"
+  },
+  {
+    "id": "seed-rmsnorm",
+    "category": "LLM 基础",
+    "title": "RMSNorm 与 LayerNorm 有什么区别？",
+    "answer": "RMSNorm 用 x/√(mean(x²)+ε) 再乘可学习尺度，省略均值中心化。LayerNorm 先减均值再按标准差缩放，通常还带偏置。Pre-Norm 残差保留更直接的梯度路径。",
+    "followups": "RMSNorm 对输入整体平移和正数缩放分别有什么性质？混合精度中在哪一步用 FP32？"
+  },
+  {
+    "id": "seed-sft-mask",
+    "category": "后训练 SFT·LoRA",
+    "title": "对话 SFT 怎样构造 labels 和 loss mask？",
+    "answer": "模板化并 tokenize 完整对话，训练时做 next-token shift。通常只给目标 assistant 段及约定的结束 token 计损失，system/user/padding 的 label 设为 ignore_index。核对模板边界、截断和 mask 后有效 token 数。",
+    "followups": "多轮中哪些 assistant 段参与训练？全 batch 都被 mask 时怎么处理？"
+  },
+  {
+    "id": "seed-lora",
+    "category": "后训练 SFT·LoRA",
+    "title": "LoRA 的秩、缩放和初始化分别起什么作用？",
+    "answer": "冻结 W₀，用 W=W₀+(α/r)BA。A∈Rʳˣⁱⁿ、B∈Rᵒᵘᵗˣʳ，可训练参数为 r(din+dout)。常见做法随机初始化 A、将 B 置零，让初始输出等于基座。",
+    "followups": "初始时 A 和 B 哪个先收到梯度？训练完成后合并权重需要注意什么？"
+  },
+  {
+    "id": "seed-qlora",
+    "category": "后训练 SFT·LoRA",
+    "title": "QLoRA 节约的是哪些显存？",
+    "answer": "把冻结的基座权重以 4-bit 存储，计算时按需反量化，训练较高精度的 LoRA 参数。激活、计算中间值和适配器优化器状态仍占内存，长序列常需要额外做激活检查点。",
+    "followups": "为什么可以对量化基座反传到适配器？NF4、双重量化和分页优化器作用各是什么？"
+  },
+  {
+    "id": "seed-packing",
+    "category": "后训练 SFT·LoRA",
+    "title": "SFT packing 如何提高利用率，怎样避免样本串扰？",
+    "answer": "把短样本拼到一个序列，减少 padding。若需要保持各样本独立，使用分块因果 mask 或按每段长度调用可变长 attention，并校验段间 position id 与 label 边界。按实际有效 token 归一损失。",
+    "followups": "只有 EOS 分隔时模型能否看到前一条样本？如何写测试发现跨段 attention？"
+  },
+  {
+    "id": "seed-dpo",
+    "category": "后训练 SFT·LoRA",
+    "title": "DPO 的偏好损失如何使用参考模型？",
+    "answer": "对同一 prompt 的 chosen、rejected 分别求回答序列 log-prob。令 Δ=(logπθ(y⁺)−logπθ(y⁻))−(logπref(y⁺)−logπref(y⁻))，优化 −logσ(βΔ)。标准 DPO 使用固定的参考模型及离线偏好对。",
+    "followups": "长短回答不均衡会怎样影响序列 log-prob？如何识别模型用冗长获取偏好？"
+  },
+  {
+    "id": "seed-ppo",
+    "category": "RL·GRPO",
+    "title": "PPO clipped objective 怎样限制策略更新？",
+    "answer": "r=exp(logπθ−logπold)，逐动作计算 min(rA, clip(r,1−ε,1+ε)A)。训练最小化其负均值，优势与旧 log-prob 来自 rollout，不反传。正优势限制 r 过大时的收益，负优势限制 r 过小时的收益。",
+    "followups": "clip 是否保证实际 KL 有上界？在 LLM PPO 中 πold、πref、critic 各做什么？"
+  },
+  {
+    "id": "seed-grpo",
+    "category": "RL·GRPO",
+    "title": "GRPO 怎样构造组相对优势？",
+    "answer": "同一 prompt 用旧策略采样 G 个完成，按奖励计算 Aᵢ=(Rᵢ−mean(R))/(std(R)+ε)。原始 outcome-supervision 版本将 Aᵢ用于对应回答的有效 token，使用 clipped ratio 与参考策略 KL 项，无需单独训练 critic。",
+    "followups": "同组全对或全错时优势项怎样变化？组大小、奖励方差和采样温度如何影响学习信号？"
+  },
+  {
+    "id": "seed-gae",
+    "category": "RL·GRPO",
+    "title": "GAE 如何平衡偏差和方差？",
+    "answer": "先算 TD 残差 δₜ=rₜ+γV(sₜ₊₁)−V(sₜ)，再反向按 Aₜ=δₜ+γλAₜ₊₁ 累计，在 episode 边界按 mask 截断。λ 小更依赖价值估计，λ 大更接近多步回报。",
+    "followups": "达到最大长度与真正终止时，最后一步应如何 bootstrap？优势归一化放在哪一层？"
+  },
+  {
+    "id": "seed-rollouts",
+    "category": "RL·GRPO",
+    "title": "训练多轮 Agent 时，怎样定义 rollout、动作与奖励？",
+    "answer": "以用户请求和环境状态为起点，让策略生成消息或工具调用，环境返回观测，直到成功、失败或达到预算。对模型生成的动作计策略损失，环境观测作为上下文。终局成功可配合成本、延迟或经验证的过程奖励。",
+    "followups": "如何给长程链路的早期动作分配信用？离线重放和新一轮采样在哪些情况下会产生偏移？"
+  },
+  {
+    "id": "seed-reward-diagnostics",
+    "category": "RL·GRPO",
+    "title": "奖励不断上升时，怎样排查 reward hacking？",
+    "answer": "同时记录任务成功、约束违规、长度、调用次数、KL 和奖励子项。在保留集比较成功率，抽样审计高奖励却失败的轨迹，检查 verifier 漏洞、重复行为和长度偏差。用奖励消融确认哪个信号驱动了策略。",
+    "followups": "如何用程序验证终局状态？若组内奖励越来越相同，如何区分任务太容易和评分器失灵？"
+  },
+  {
+    "id": "seed-tool-calling",
+    "category": "Agent·Tool Use",
+    "title": "一次可靠的 Tool Calling 循环应包含哪些步骤？",
+    "answer": "给模型声明工具和参数 schema。解析调用后由应用校验参数、权限与业务前置条件，执行并把结构化结果与 call ID 回传，再由模型继续或结束。限制轮数、整体时限和输出大小。",
+    "followups": "并行工具返回时如何对齐 call ID？同一个请求重复提交时如何避免重复写入？"
+  },
+  {
+    "id": "seed-agent-retry",
+    "category": "Agent·Tool Use",
+    "title": "Agent 的工具超时和失败怎么处理？",
+    "answer": "区分可重试的网络故障与参数、权限或业务失败。读操作可在预算内退避重试，写操作用幂等键或查状态确认。把明确的错误类型和可恢复信息回传给模型，设定总时间和轮数上限。",
+    "followups": "写入已成功但客户端没收到响应时怎么办？超时预算如何在规划与工具之间分配？"
+  },
+  {
+    "id": "seed-rag",
+    "category": "Agent·Tool Use",
+    "title": "怎样评估 Agent 使用检索工具的质量？",
+    "answer": "分层评估是否该检索、query 是否有效、证据是否召回以及答案是否引用正确。检索层看 recall@k 或排序指标，端到端看准确性、依据覆盖和成本。分样本记录无证据、漏召回、读错证据。",
+    "followups": "怎样构造需要两跳证据的测试？把正确文档直接给模型的消融能说明什么？"
+  },
+  {
+    "id": "seed-agent-state",
+    "category": "Agent·Tool Use",
+    "title": "多轮 Agent 的上下文和状态怎么设计？",
+    "answer": "把待完成目标、工具调用/结果、已确认事实和可恢复状态分开存。给当前决策加载必要片段，对旧对话做可追溯摘要。用持久化 checkpoint 支持恢复，按会话和用户隔离读写。",
+    "followups": "摘要丢失原始约束怎么办？如何复现制造同一结果的工具轨迹？"
+  },
+  {
+    "id": "seed-agent-metrics",
+    "category": "Agent·Tool Use",
+    "title": "Agent 基准怎样衡量最终成功与过程可靠性？",
+    "answer": "让独立校验器检查最终状态，补充步骤或工具调用的正确率、超时、重复调用、成本与延迟。用固定任务集、隔离的初始环境和多次运行展示波动，并按难度和工具类型拆解。",
+    "followups": "两个 Agent 的平均成功率相近时，如何比较多次运行的稳定性？如何防止状态泄漏？"
+  },
+  {
+    "id": "seed-stable-softmax",
+    "category": "高频手撕",
+    "title": "手写带 mask 的稳定 Softmax",
+    "answer": "沿目标维把无效元素设成 −∞，对有至少一个有效元素的行减去有效最大值 m。有效位计算 exp(x−m)，无效位记 0，再按行除以和。按题意明确全屏蔽行输出，例如全零，避免 −∞−(−∞)。",
+    "followups": "推导 Jacobian-vector product。在线 softmax 怎样合并两个块的最大值与指数和？"
+  },
+  {
+    "id": "seed-gqa-code",
+    "category": "高频手撕",
+    "title": "手写 MHA/GQA 前向并标注所有张量形状",
+    "answer": "把 Q reshape 为 [B,Hq,Tq,d]，K/V 为 [B,Hkv,Tk,d]，要求 Hq % Hkv=0。把每组 Hq/Hkv 个 Q 头配对到同一 KV 头。算 QKᵀ/√d 加 mask，沿 Tk 做 softmax，乘 V，再合并头和做输出投影。",
+    "followups": "如何避免把 KV 物理复制到所有 Q 头？缓存下 Tq=1 时因果掩码如何按绝对位置构造？"
+  },
+  {
+    "id": "seed-lora-code",
+    "category": "高频手撕",
+    "title": "手写 PyTorch LoRA Linear 层",
+    "answer": "对输入 x 计算 frozen_linear(x) + (α/r) × linear(linear(x,A),B)，LoRA 分支不加额外偏置。A 用常规初始化，B 初值为零。检查初始前向与基座一致，反传后冻结权重没有梯度。",
+    "followups": "派生合并权重的代码。dropout 在训练开启时为何不能直接用合并后的矩阵验证一致性？"
+  },
+  {
+    "id": "seed-rl-loss-code",
+    "category": "高频手撕",
+    "title": "手写 PPO/GRPO 损失，如何处理 padding 和归约？",
+    "answer": "先对齐采样 token 的新旧 log-prob，算 ratio 与 clipped surrogate。展开 token 优势或广播组优势。先选有效动作位计算（或安全屏蔽无效位），按定义做 token 均值或先逐回答均值再取 batch 均值。结合题设加入 KL 或 value loss。",
+    "followups": "写用例覆盖正负优势和不同回答长度。全 padding、半精度 exp 溢出如何处理？"
+  },
+  {
+    "id": "seed-top-k",
+    "category": "高频手撕",
+    "title": "用堆手写 Top-K，并支持流式输入",
+    "answer": "保留大小为 k 的最小堆。前 k 个入堆，后续元素若大于堆顶则替换，最后按题意排序。约 O(n log k) 时间、O(k) 空间。定义 k=0、k>n 和重复值的返回规则。",
+    "followups": "频次 Top-K 有哪些不同？对已知数组，Quickselect 与堆如何选择？"
+  },
+  {
+    "id": "seed-paired-bootstrap",
+    "category": "工程与统计",
+    "title": "用配对 bootstrap 比较两个模型的准确率",
+    "answer": "对同一题记录两个模型结果，构造逐题差值。对题目索引有放回地联合重采样，计算每次均值差，用分位数形成置信区间。有多题来自同一任务或文档时，考虑按簇重采样。",
+    "followups": "为什么不能分别抽两个模型？多种 I/O 或共享前缀造成的问题如何分层处理？"
+  },
+  {
+    "id": "seed-judge",
+    "category": "工程与统计",
+    "title": "如何验证 LLM-as-a-judge 的评分可靠性？",
+    "answer": "用少量人工标注校准评分规则，固定 prompt 与模型版本，随机交换答案位置，报告一致性、交换翻转率和各题型误差。分离可程序验证的正确性与表达偏好。",
+    "followups": "遇到评分器偏爱长文或同系列模型时，如何设计盲测与对照？"
+  },
+  {
+    "id": "seed-serving",
+    "category": "工程与统计",
+    "title": "怎样用指标定位 LLM 服务的性能瓶颈？",
+    "answer": "分别观测排队、prefill、decode 和端到端，记录 TTFT、每输出 token 时间、吞吐与 p95。固定输入输出长度和并发进行压测，监控 GPU 利用率、KV cache 使用率与批次构成。",
+    "followups": "Continuous batching 什么时候改善吞吐却恶化 TTFT？怎样避免只测平均延迟？"
+  },
+  {
+    "id": "seed-data-splits",
+    "category": "工程与统计",
+    "title": "如何防止训练数据与评测集泄漏？",
+    "answer": "优先按来源、任务族或时间做划分，再做精确和近似去重，检查模板、改写或共享解答。保留独立测试集，冻结评测流程，报告数据来源和覆盖范围。",
+    "followups": "遇到公开基准可能出现在预训练语料时，怎样用新题或变体测试泛化？"
+  },
+  {
+    "id": "seed-mixed-precision",
+    "category": "工程与统计",
+    "title": "BF16、FP16、FP32 如何安排在大模型训练中？",
+    "answer": "BF16 指数范围接近 FP32，尾数精度更低。FP16 的指数范围更小，常配合 loss scaling。矩阵乘按硬件选择低精度，归约、归一化、softmax 和优化器关键状态按稳定性需要保留更高精度。",
+    "followups": "怎样定位 NaN 最早出现在哪一层？梯度裁剪应该放在 unscale 前还是后？"
+  }
+]

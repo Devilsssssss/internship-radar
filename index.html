@@ -4,19 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f3eb">
-  <title>实习雷达 · 投递作战台</title>
+  <title>实习雷达 · 求职工作台</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=workbench-1">
+  <link rel="stylesheet" href="styles.css?v=study-1">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./" aria-label="实习雷达首页"><span class="brand-mark">R</span><span>实习雷达</span></a>
-    <button id="open-phrases" class="action-button" type="button" aria-haspopup="dialog">投递常用语</button>
+    <nav id="main-tabs" class="main-tabs" role="tablist" aria-label="求职工作台">
+      <button id="tab-applications" type="button" role="tab" aria-selected="true" aria-controls="applications">投递作战台</button>
+      <button id="tab-interviews" type="button" role="tab" aria-selected="false" aria-controls="interviews" tabindex="-1">面经库</button>
+      <button id="tab-questions" type="button" role="tab" aria-selected="false" aria-controls="questions" tabindex="-1">高频八股 &amp; 手撕</button>
+    </nav>
+    <div class="backup-actions" role="group" aria-label="统一 JSON 备份">
+      <button id="export-data" class="action-button" type="button">导出 JSON</button>
+      <button id="import-data-button" class="action-button" type="button">导入 JSON</button>
+      <input id="import-data" type="file" accept="application/json,.json" hidden>
+    </div>
   </header>
 
   <main>
+    <div id="applications" role="tabpanel" aria-labelledby="tab-applications">
     <section class="intro">
       <div class="intro-copy">
         <h1>投递作战台</h1>
@@ -29,10 +39,8 @@
       <div class="company-heading-row">
         <h2 id="company-heading">个人投递进度</h2>
         <div class="company-actions">
-          <button id="export-data" class="action-button" type="button">导出 JSON</button>
-          <button id="import-data-button" class="action-button" type="button">导入 JSON</button>
+          <button id="open-phrases" class="action-button" type="button" aria-haspopup="dialog">投递常用语</button>
           <button id="add-company-button" class="action-button primary" type="button" aria-haspopup="dialog">新增公司</button>
-          <input id="import-data" type="file" accept="application/json,.json" hidden>
         </div>
       </div>
       <div id="company-progress" class="company-progress" aria-live="polite"></div>
@@ -51,8 +59,54 @@
         <div id="company-list" class="company-list"></div>
         <div id="company-empty" class="empty-state" hidden><strong>没有匹配公司</strong><span>试试其他关键词或调整筛选。</span></div>
       </div>
-      <p id="board-feedback" class="board-feedback" role="status" hidden></p>
     </section>
+    </div>
+
+    <section id="interviews" class="study-panel" role="tabpanel" aria-labelledby="tab-interviews" hidden>
+      <header class="study-heading">
+        <div><h1>面经库</h1><p>按公司查找复盘和收录的面经。</p></div>
+        <div class="study-actions">
+          <button id="add-review" class="action-button primary" type="button" aria-haspopup="dialog">新增复盘</button>
+          <button id="add-collected" class="action-button" type="button" aria-haspopup="dialog">粘贴收录</button>
+        </div>
+      </header>
+      <div class="study-segments" id="interview-views" role="group" aria-label="面经视图">
+        <button type="button" data-interview-view="review" aria-pressed="true">我的面经复盘</button>
+        <button type="button" data-interview-view="collected" aria-pressed="false">他人面经收集</button>
+        <button type="button" data-interview-view="all" aria-pressed="false" hidden>该公司全部</button>
+      </div>
+      <div class="study-filters" role="group" aria-label="面经筛选">
+        <label class="search-box"><span class="sr-only">搜索面经</span><span aria-hidden="true">⌕</span><input id="interview-search" type="search" placeholder="搜公司、题目、回答或笔记"></label>
+        <label class="select-wrap"><span class="sr-only">面经公司</span><select id="interview-company"><option value="">全部公司</option></select></label>
+        <label class="select-wrap"><span class="sr-only">面经方向</span><select id="interview-direction"><option value="">全部方向</option></select></label>
+        <label class="select-wrap"><span class="sr-only">面经掌握度</span><select id="interview-mastery"><option value="">全部掌握度</option></select></label>
+      </div>
+      <p id="interview-count" class="study-count" role="status"></p>
+      <div id="interview-list" class="interview-list"></div>
+    </section>
+
+    <section id="questions" class="study-panel" role="tabpanel" aria-labelledby="tab-questions" hidden>
+      <header class="study-heading">
+        <div><h1>高频八股 &amp; 手撕</h1><p>先尝试口述或手写，再翻开参考答案和追问。</p></div>
+        <button id="add-question" class="action-button primary" type="button" aria-haspopup="dialog">新增题卡</button>
+      </header>
+      <div id="question-categories" class="study-segments question-categories" role="group" aria-label="题卡分类"></div>
+      <div class="study-filters" role="group" aria-label="题卡筛选">
+        <label class="search-box"><span class="sr-only">搜索题卡</span><span aria-hidden="true">⌕</span><input id="question-search" type="search" placeholder="搜题目、知识点或笔记"></label>
+        <label class="select-wrap"><span class="sr-only">题卡掌握度筛选</span><select id="question-mastery"><option value="">全部掌握度</option><option value="unmastered">仅看未掌握</option><option value="模糊">仅看模糊</option></select></label>
+      </div>
+      <p id="question-count" class="study-count" role="status"></p>
+      <div id="question-list" class="question-list"></div>
+    </section>
+
+    <dialog id="study-dialog" class="study-dialog" aria-labelledby="study-dialog-heading">
+      <form id="study-form" method="dialog">
+        <div class="dialog-heading"><h2 id="study-dialog-heading"></h2><button class="dialog-close" type="button" aria-label="关闭">×</button></div>
+        <div id="study-fields" class="study-fields"></div>
+        <p id="study-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions"><button id="cancel-study" class="action-button" type="button">取消</button><button class="action-button primary" type="submit">保存</button></div>
+      </form>
+    </dialog>
 
     <dialog id="add-company-dialog" class="add-company-dialog" aria-labelledby="add-company-heading">
       <form id="add-company-form" method="dialog">
@@ -74,8 +128,10 @@
       <div id="phrase-list" class="phrase-list"></div>
       <p id="copy-feedback" class="copy-feedback" role="status"></p>
     </dialog>
+    <p id="board-feedback" class="board-feedback" role="status" hidden></p>
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
-  <script src="app.js?v=workbench-1" defer></script>
+  <script src="app.js?v=study-1" defer></script>
+  <script src="study.js?v=study-1" defer></script>
 </body>
 </html>
