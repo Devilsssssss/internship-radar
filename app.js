@@ -1,101 +1,67 @@
+const storageKey = "intern-radar-workbench";
+const applicationStatuses = ["待投递", "练手优先", "已投", "约面", "挂"];
+const entryTypes = ["官网", "飞书招聘页", "邮箱直投", "建议内推"];
+const categoryLabels = {
+  "一线大厂 & 核心 AI 实验室": "一线大厂",
+  "大模型 & Agent 明星初创": "明星初创",
+  "外企 & 新型研发机构": "外企与研究院",
+  "练手中厂 & 垂直赛道": "练手中厂",
+  "早期小厂 / 种子团队": "早期初创"
+};
+const previousCompanyLinks = {
+  sii: ["https://sii-czxy.jobs.feishu.cn/campus", "https://sii-czxy.jobs.feishu.cn/campus/", "https://sii-czxy.jobs.feishu.cn/campus/position/7684555606623275310/detail"],
+  xpeng: ["https://xiaopeng.jobs.feishu.cn/campus", "https://xiaopeng.jobs.feishu.cn/campus/position/7680157290796173618/detail"],
+  tars: ["https://tarsrobot.jobs.feishu.cn/", "https://tarsrobot.jobs.feishu.cn/021343/position/7694148132846340398/detail"],
+  xiaohongshu: ["https://job.xiaohongshu.com/campus/intern/position/19280?referer_code=1F1JQE0ZIJ60"]
+};
+const legacyData = {
+  companyPrefs: readStorage("intern-radar-company-prefs", {}),
+  customCompanies: readStorage("intern-radar-custom-companies", [])
+};
 const state = {
-  jobs: [],
+  personal: readStorage(storageKey, legacyData),
   companies: [],
   baseCompanies: [],
-  customCompanies: JSON.parse(localStorage.getItem("intern-radar-custom-companies") || "[]"),
   companyChecks: {},
-  companyPrefs: JSON.parse(localStorage.getItem("intern-radar-company-prefs") || "{}"),
-  saved: new Set(JSON.parse(localStorage.getItem("intern-radar-saved") || "[]")),
-  onlySaved: false,
   activeCategory: "all"
 };
 
-const jobList = document.querySelector("#job-list");
-const searchInput = document.querySelector("#search");
-const citySelect = document.querySelector("#city");
-const directionSelect = document.querySelector("#direction");
 const companyList = document.querySelector("#company-list");
+const companyTabs = document.querySelector("#company-tabs");
+const companySearch = document.querySelector("#company-search");
+const onlyUnapplied = document.querySelector("#only-unapplied");
+const hideRejected = document.querySelector("#hide-rejected");
+const boardFeedback = document.querySelector("#board-feedback");
+const dateFormatter = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai" });
+let feedbackTimer;
 
-const applicationStatuses = ["待投递", "已投", "约面", "挂", "练手优先"];
-const entryTypes = ["官网", "飞书招聘页", "邮箱直投", "建议内推"];
+function readStorage(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 function formatDate(date) {
-  if (!date) return "发布时间未显示";
   const parsed = new Date(date);
-  return Number.isNaN(parsed.getTime()) ? "发布时间未显示" : parsed.toLocaleDateString("zh-CN");
-}
-
-function matchesCity(job, city) {
-  if (city === "all") return true;
-  if (city === "其他") return !["上海", "北京", "杭州", "深圳"].some((name) => job.city?.includes(name));
-  return job.city?.includes(city);
-}
-
-function matchesDirection(job, direction) {
-  if (direction === "all") return true;
-  const text = `${job.title} ${job.direction} ${job.summary} ${job.requirements}`.toLowerCase();
-  const terms = {
-    "大模型": ["大模型", "llm", "语言模型", "post-training"],
-    Agent: ["agent", "智能体", "工具调用"],
-    "后训练": ["后训练", "post-training", "强化学习", "rl", "sft", "grpo"],
-    "具身": ["具身", "机器人", "embodied"]
-  }[direction] || [direction.toLowerCase()];
-  return terms.some((term) => text.includes(term));
-}
-
-function jobCard(job) {
-  const isSaved = state.saved.has(job.id);
-  const tags = [job.city || "地点未注明", job.direction].filter(Boolean);
-  const card = document.createElement("article");
-  card.className = "job-card";
-  card.innerHTML = `
-    <div class="job-top">
-      <div><p class="job-company">${escapeHtml(job.company || "公司未注明")}</p><h2 class="job-title">${escapeHtml(job.title || "岗位名称未注明")}</h2></div>
-      <button class="save-button" type="button" aria-label="${isSaved ? "取消收藏" : "收藏岗位"}" aria-pressed="${isSaved}" data-save="${escapeHtml(job.id)}">${isSaved ? "★" : "☆"}</button>
-    </div>
-    <p class="job-summary">${escapeHtml(job.summary || "岗位详情请查看招聘页面。")}</p>
-    <div class="job-tags">${tags.map((tag, index) => `<span class="tag ${index === 0 ? "city" : ""}">${escapeHtml(tag)}</span>`).join("")}</div>
-    <div class="job-bottom"><span>${escapeHtml(job.platform || "公开招聘信息")} · ${job.postedAt ? `发布 ${formatDate(job.postedAt)}` : `核验 ${formatDate(job.checkedAt)}`}</span><a class="job-link" href="${safeUrl(job.url)}" target="_blank" rel="noopener noreferrer">查看原始岗位</a></div>`;
-  return card;
+  return Number.isNaN(parsed.getTime()) ? "" : dateFormatter.format(parsed);
 }
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 }
 
-function safeUrl(value) {
-  try {
-    const url = new URL(value);
-    return ["https:", "http:", "mailto:"].includes(url.protocol) ? escapeHtml(url.href) : "#";
-  } catch {
-    return "#";
-  }
-}
-
-function render() {
-  const query = searchInput.value.trim().toLowerCase();
-  const city = citySelect.value;
-  const direction = directionSelect.value;
-  const filtered = state.jobs.filter((job) => {
-    const searchable = `${job.title} ${job.company} ${job.city} ${job.direction} ${job.summary} ${job.requirements} ${job.platform}`.toLowerCase();
-    return (!query || searchable.includes(query)) && matchesCity(job, city) && matchesDirection(job, direction) && (!state.onlySaved || state.saved.has(job.id));
-  });
-
-  filtered.sort((left, right) => Number(right.city?.includes("上海")) - Number(left.city?.includes("上海")) || String(right.checkedAt || "").localeCompare(String(left.checkedAt || "")));
-  jobList.replaceChildren(...filtered.map(jobCard));
-  document.querySelector("#result-count").textContent = `${filtered.length} 个岗位`;
-  document.querySelector("#saved-count").textContent = state.saved.size;
-  document.querySelector("#empty-state").hidden = filtered.length !== 0;
-}
-
 function getCompanyPrefs(company) {
-  const saved = state.companyPrefs[company.id] || {};
+  const saved = state.personal.companyPrefs[company.id] || {};
   const defaultEntry = company.entryType?.includes("飞书") ? "飞书招聘页" : company.entryType?.includes("邮箱") ? "邮箱直投" : company.entryType?.includes("内推") ? "建议内推" : "官网";
+  const usesOldDefault = Object.hasOwn(previousCompanyLinks, company.id) && previousCompanyLinks[company.id].includes(saved.applicationUrl);
   return {
     status: saved.status || company.myStatus || "待投递",
     entryType: saved.entryType || defaultEntry,
-    applicationUrl: saved.applicationUrl || company.url || "",
-    note: saved.note || company.note || ""
+    applicationUrl: usesOldDefault ? company.url : saved.applicationUrl ?? company.url ?? "",
+    note: saved.note ?? company.note ?? "",
+    statusHistory: saved.statusHistory ?? []
   };
 }
 
@@ -111,8 +77,23 @@ function validateApplicationUrl(value) {
   return { valid: false, value: input };
 }
 
-function persistCompanyPrefs() {
-  localStorage.setItem("intern-radar-company-prefs", JSON.stringify(state.companyPrefs));
+function showFeedback(message, isError = false) {
+  clearTimeout(feedbackTimer);
+  boardFeedback.textContent = message;
+  boardFeedback.classList.toggle("error", isError);
+  boardFeedback.hidden = false;
+  if (!isError) feedbackTimer = setTimeout(() => { boardFeedback.hidden = true; }, 4500);
+}
+
+function savePersonalData(personal) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(personal));
+    state.personal = personal;
+    return true;
+  } catch {
+    showFeedback("浏览器无法保存数据，请检查存储空间或浏览器设置。", true);
+    return false;
+  }
 }
 
 function companyCard(company) {
@@ -121,7 +102,7 @@ function companyCard(company) {
   const validation = validateApplicationUrl(applicationUrl);
   const savedAudit = state.companyChecks[company.id];
   const audit = applicationUrl === company.url && savedAudit?.url === company.url ? savedAudit : null;
-  let auditText = "未巡检";
+  let auditText = company.custom ? "本地新增" : "未巡检";
   let auditClass = "";
   if (audit) {
     if (audit.status === "invalid") {
@@ -145,14 +126,15 @@ function companyCard(company) {
     } else if (audit.status === "redirect_loop") {
       auditText = "重定向循环 · 请人工确认";
     } else if (audit.status === "manual_check") {
-      auditText = "自动巡检疑似误报 · 浏览器确认";
+      auditText = "自动巡检未确认 · 请打开网页";
     }
   } else if (applicationUrl !== company.url) {
-    auditText = "自定义入口 · 等待巡检";
+    auditText = "自定义入口";
   }
 
   const card = document.createElement("article");
   card.className = "company-card";
+  const latestChange = prefs.statusHistory.at(-1);
   card.innerHTML = `
     <div class="company-card-top"><div><p class="company-category">${escapeHtml(company.category)}</p><h3>${escapeHtml(company.name)}</h3></div></div>
     <p class="company-focus">${escapeHtml(company.focus || "AI 算法与工程实习")}</p>
@@ -160,28 +142,30 @@ function companyCard(company) {
     <div class="company-controls">
       <label>投递入口类型<select data-company-field="entryType" data-company-id="${escapeHtml(company.id)}">${entryTypes.map((type) => `<option ${type === prefs.entryType ? "selected" : ""}>${type}</option>`).join("")}</select></label>
       <label>我的状态<select data-company-field="status" data-company-id="${escapeHtml(company.id)}">${applicationStatuses.map((status) => `<option ${status === prefs.status ? "selected" : ""}>${status}</option>`).join("")}</select></label>
-      <label class="company-url-field ${validation.valid ? "" : "invalid"}">投递链接<input type="text" value="${escapeHtml(applicationUrl)}" data-company-field="applicationUrl" data-company-id="${escapeHtml(company.id)}" aria-label="${escapeHtml(company.name)}投递链接"><span class="url-error" ${validation.valid ? "hidden" : ""}>请输入有效的 http、https 或 mailto 链接</span></label>
+      <label class="company-url-field ${applicationUrl && !validation.valid ? "invalid" : ""}">投递链接<input type="text" value="${escapeHtml(applicationUrl)}" data-company-field="applicationUrl" data-company-id="${escapeHtml(company.id)}" aria-label="${escapeHtml(company.name)}投递链接"><span class="url-error" ${!applicationUrl || validation.valid ? "hidden" : ""}>请输入有效的 http、https 或 mailto 链接</span></label>
       <label class="company-note-field">备注<textarea data-company-field="note" data-company-id="${escapeHtml(company.id)}" maxlength="500" placeholder="投递日期、内推人、面试反馈…">${escapeHtml(prefs.note)}</textarea></label>
     </div>
-    <div class="company-bottom"><a class="company-apply" ${validation.valid ? `href="${safeUrl(applicationUrl)}"` : "aria-disabled=\"true\" tabindex=\"-1\""} target="_blank" rel="noopener noreferrer">打开投递入口</a><span class="company-audit ${auditClass}">${escapeHtml(auditText)}</span></div>
+    ${latestChange ? `<details class="status-history"><summary>状态更新 <time datetime="${escapeHtml(latestChange.at)}">${formatDate(latestChange.at)}</time></summary><ol>${prefs.statusHistory.slice().reverse().map(({status, at}) => `<li>${escapeHtml(status)} <time datetime="${escapeHtml(at)}">${formatDate(at)}</time></li>`).join("")}</ol></details>` : ""}
+    <div class="company-bottom"><a class="company-apply" ${validation.valid ? `href="${escapeHtml(validation.value)}"` : 'aria-disabled="true" tabindex="-1"'} target="_blank" rel="noopener noreferrer">打开投递入口</a><span class="company-audit ${auditClass}">${escapeHtml(auditText)}</span></div>
     ${company.email ? `<div class="company-audit email">直投邮箱 <a href="mailto:${encodeURIComponent(company.email)}">${escapeHtml(company.email)}</a></div>` : ""}`;
   return card;
 }
 
 function renderCompanies() {
-  const query = document.querySelector("#company-search").value.trim().toLowerCase();
+  const query = companySearch.value.trim().toLowerCase();
   const city = document.querySelector("#company-city").value;
   const status = document.querySelector("#company-status").value;
   const filtered = state.companies.filter((company) => {
+    const companyStatus = getCompanyPrefs(company).status;
+    if (onlyUnapplied.checked && !["待投递", "练手优先"].includes(companyStatus)) return false;
+    if (hideRejected.checked && companyStatus === "挂") return false;
     const searchable = `${company.name} ${company.category} ${company.city} ${company.focus} ${company.entryType}`.toLowerCase();
     const cityMatches = city === "all" || (city === "其他" ? !["上海", "北京", "杭州", "深圳"].some((name) => company.city?.includes(name)) : company.city?.includes(city));
-    return (!query || searchable.includes(query)) && (state.activeCategory === "all" || company.category === state.activeCategory) && cityMatches && (status === "all" || getCompanyPrefs(company).status === status);
+    return (!query || searchable.includes(query)) && (state.activeCategory === "all" || company.category === state.activeCategory) && cityMatches && (status === "all" || companyStatus === status);
   });
   companyList.replaceChildren(...filtered.map(companyCard));
-  document.querySelector("#company-heading").textContent = `${state.companies.length} 家垂直目标公司`;
-  document.querySelector("#company-count").textContent = `${filtered.length} 家公司`;
+  document.querySelector("#company-count").textContent = `显示 ${filtered.length} / ${state.companies.length} 家公司`;
   document.querySelector("#company-empty").hidden = filtered.length !== 0;
-  renderProgress();
 }
 
 function renderProgress() {
@@ -190,57 +174,46 @@ function renderProgress() {
   progress.replaceChildren(...counts.map(([status, count]) => {
     const item = document.createElement("div");
     item.className = `progress-item ${count ? "active" : ""}`;
+    item.style.setProperty("--share", `${state.companies.length ? count / state.companies.length * 100 : 0}%`);
     item.innerHTML = `<span>${status}</span><strong>${count}</strong>`;
     return item;
   }));
 }
 
 function renderCompanyTabs() {
-  const categoryLabels = {
-    "一线大厂 & 核心 AI 实验室": "一线大厂",
-    "大模型 & Agent 明星初创": "明星初创",
-    "外企 & 新型研发机构": "外企与研究院",
-    "练手中厂 & 垂直赛道": "练手中厂",
-    "早期小厂 / 种子团队": "早期初创"
-  };
-  const categories = [...new Set(state.companies.map((company) => company.category))];
-  const tabs = [{ value: "all", label: "全部" }, ...categories.map((category) => ({ value: category, label: categoryLabels[category] || category }))];
-  const container = document.querySelector("#company-tabs");
-  container.replaceChildren(...tabs.map((tab) => {
-    const count = tab.value === "all" ? state.companies.length : state.companies.filter((company) => company.category === tab.value).length;
+  const tabs = [["all", "全部"], ...Object.entries(categoryLabels)];
+  const selected = tabs.findIndex(([value]) => value === state.activeCategory);
+  document.querySelector("#company-panel").setAttribute("aria-labelledby", `company-tab-${selected}`);
+  companyTabs.replaceChildren(...tabs.map(([value, label], index) => {
+    const count = value === "all" ? state.companies.length : state.companies.filter((company) => company.category === value).length;
     const button = document.createElement("button");
     button.type = "button";
     button.className = "company-tab";
+    button.id = `company-tab-${index}`;
+    button.tabIndex = index === selected ? 0 : -1;
     button.setAttribute("role", "tab");
-    button.setAttribute("aria-selected", String(state.activeCategory === tab.value));
-    button.dataset.category = tab.value;
-    button.innerHTML = `${escapeHtml(tab.label)}<span class="company-tab-count">${count}</span>`;
+    button.setAttribute("aria-controls", "company-panel");
+    button.setAttribute("aria-selected", String(index === selected));
+    button.dataset.category = value;
+    button.innerHTML = `${escapeHtml(label)} <span class="company-tab-count">${count}</span>`;
     return button;
   }));
 }
 
-document.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-save]");
-  if (!button) return;
-  const id = button.dataset.save;
-  if (state.saved.has(id)) state.saved.delete(id);
-  else state.saved.add(id);
-  localStorage.setItem("intern-radar-saved", JSON.stringify([...state.saved]));
-  render();
-});
-
-document.querySelector("#saved-toggle").addEventListener("click", (event) => {
-  state.onlySaved = !state.onlySaved;
-  event.currentTarget.setAttribute("aria-pressed", String(state.onlySaved));
-  render();
-});
-
-function saveCompanyField(field, rerender) {
+function saveCompanyField(field) {
   const { companyId, companyField } = field.dataset;
-  state.companyPrefs[companyId] ||= {};
-  state.companyPrefs[companyId][companyField] = field.value.trim();
-  persistCompanyPrefs();
-  if (rerender) renderCompanies();
+  const company = state.companies.find(({ id }) => id === companyId);
+  const current = getCompanyPrefs(company);
+  const value = companyField === "note" ? field.value : field.value.trim();
+  if (current[companyField] === value) return false;
+  const updated = { ...state.personal.companyPrefs[companyId], [companyField]: value };
+  if (companyField === "status") {
+    updated.statusHistory = [...current.statusHistory, { status: value, at: new Date().toISOString() }];
+  }
+  return savePersonalData({
+    ...state.personal,
+    companyPrefs: { ...state.personal.companyPrefs, [companyId]: updated }
+  });
 }
 
 function updateApplicationLink(input) {
@@ -249,9 +222,11 @@ function updateApplicationLink(input) {
   const link = card.querySelector(".company-apply");
   const error = label.querySelector(".url-error");
   const validation = validateApplicationUrl(input.value);
-  label.classList.toggle("invalid", !validation.valid);
-  error.hidden = validation.valid;
-  saveCompanyField(input, false);
+  const invalid = Boolean(input.value.trim()) && !validation.valid;
+  label.classList.toggle("invalid", invalid);
+  error.hidden = !invalid;
+  input.setAttribute("aria-invalid", String(invalid));
+  saveCompanyField(input);
   if (validation.valid) {
     link.href = validation.value;
     link.removeAttribute("aria-disabled");
@@ -261,82 +236,87 @@ function updateApplicationLink(input) {
     link.setAttribute("aria-disabled", "true");
     link.tabIndex = -1;
   }
-  card.querySelector(".company-audit").textContent = validation.valid ? "自定义入口 · 等待巡检" : "链接格式不正确";
+  const audit = card.querySelector(".company-audit");
+  audit.className = "company-audit";
+  audit.textContent = invalid ? "链接格式不正确" : validation.valid ? "自定义入口" : "未填写入口";
 }
 
 companyList.addEventListener("input", (event) => {
   const field = event.target.closest("[data-company-field]");
   if (!field) return;
   if (field.dataset.companyField === "applicationUrl") updateApplicationLink(field);
-  else if (field.dataset.companyField === "note") saveCompanyField(field, false);
+  else if (field.dataset.companyField === "note") saveCompanyField(field);
 });
 
 companyList.addEventListener("change", (event) => {
   const field = event.target.closest("[data-company-field]");
   if (!field) return;
-  if (["entryType", "status"].includes(field.dataset.companyField)) saveCompanyField(field, true);
+  if (!["entryType", "status"].includes(field.dataset.companyField)) return;
+  const { companyId, companyField } = field.dataset;
+  saveCompanyField(field);
+  renderProgress();
+  renderCompanies();
+  const nextField = companyList.querySelector(`[data-company-id="${CSS.escape(companyId)}"][data-company-field="${companyField}"]`);
+  (nextField || document.querySelector("#company-panel")).focus({ preventScroll: true });
 });
 
-document.querySelector("#company-tabs").addEventListener("click", (event) => {
+companyTabs.addEventListener("click", (event) => {
   const tab = event.target.closest("[data-category]");
   if (!tab) return;
   state.activeCategory = tab.dataset.category;
   renderCompanyTabs();
   renderCompanies();
+  document.getElementById(tab.id).focus();
 });
 
-for (const control of ["#company-search", "#company-city", "#company-status"]) {
-  document.querySelector(control).addEventListener("input", renderCompanies);
+companyTabs.addEventListener("keydown", (event) => {
+  const tabs = [...companyTabs.querySelectorAll("[role=tab]")];
+  const index = tabs.indexOf(event.target);
+  const next = { ArrowLeft: (index + tabs.length - 1) % tabs.length, ArrowRight: (index + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+  if (!Number.isInteger(next) || index < 0) return;
+  event.preventDefault();
+  tabs[next].click();
+});
+
+companySearch.addEventListener("input", renderCompanies);
+for (const control of ["#company-city", "#company-status", "#only-unapplied", "#hide-rejected"]) {
   document.querySelector(control).addEventListener("change", renderCompanies);
 }
 
-for (const control of [searchInput, citySelect, directionSelect]) control.addEventListener("input", render);
-citySelect.addEventListener("change", render);
-directionSelect.addEventListener("change", render);
-
-function populateJobCityFilter() {
-  const cities = ["上海", "北京", "杭州", "深圳", "其他"];
-  const options = [new Option(`所有城市 (${state.jobs.length})`, "all")];
-  for (const city of cities) {
-    const count = state.jobs.filter((job) => matchesCity(job, city)).length;
-    if (!count) continue;
-    const label = city === "上海" ? `上海优先 (${count})` : city === "其他" ? `其他城市 (${count})` : `${city} (${count})`;
-    options.push(new Option(label, city));
-  }
-  citySelect.replaceChildren(...options);
+function refreshBoard() {
+  state.companies = [...state.baseCompanies, ...state.personal.customCompanies];
+  renderProgress();
+  renderCompanyTabs();
+  renderCompanies();
 }
 
-function isValidCompanyUrl(value) {
-  return validateApplicationUrl(value).valid;
-}
-
-function persistCustomCompanies() {
-  localStorage.setItem("intern-radar-custom-companies", JSON.stringify(state.customCompanies));
-}
+const addCompanyDialog = document.querySelector("#add-company-dialog");
 
 function openAddCompanyDialog() {
   const form = document.querySelector("#add-company-form");
   const categorySelect = form.elements.category;
-  categorySelect.replaceChildren(...[...new Set(state.baseCompanies.map((company) => company.category))].map((category) => new Option(category, category)));
+  categorySelect.replaceChildren(...Object.entries(categoryLabels).map(([category, label]) => new Option(label, category)));
+  categorySelect.value = state.activeCategory === "all" ? Object.keys(categoryLabels)[0] : state.activeCategory;
   document.querySelector("#add-company-error").textContent = "";
-  document.querySelector("#add-company-dialog").showModal();
+  addCompanyDialog.showModal();
 }
 
 document.querySelector("#add-company-button").addEventListener("click", openAddCompanyDialog);
-document.querySelector(".dialog-close").addEventListener("click", () => document.querySelector("#add-company-dialog").close());
-document.querySelector("#cancel-add-company").addEventListener("click", () => document.querySelector("#add-company-dialog").close());
+addCompanyDialog.querySelector(".dialog-close").addEventListener("click", () => addCompanyDialog.close());
+document.querySelector("#cancel-add-company").addEventListener("click", () => addCompanyDialog.close());
 
 document.querySelector("#add-company-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const values = Object.fromEntries(new FormData(form));
   const url = validateApplicationUrl(values.url);
-  if (!url.valid) {
-    document.querySelector("#add-company-error").textContent = "链接需为有效的 http、https 或 mailto 地址。";
+  const error = document.querySelector("#add-company-error");
+  if (!values.name.trim() || !values.city.trim() || (values.url.trim() && !url.valid)) {
+    error.textContent = "请填写公司名称与城市。投递链接可留空，填写时须使用 http、https 或 mailto。";
     return;
   }
   const id = `custom-${crypto.randomUUID ? crypto.randomUUID() : Date.now()}`;
-  state.customCompanies.push({
+  const company = {
     id,
     name: values.name.trim(),
     category: values.category,
@@ -345,22 +325,26 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
     url: url.value,
     focus: values.focus.trim(),
     custom: true
-  });
-  state.companies.push(state.customCompanies.at(-1));
-  persistCustomCompanies();
+  };
+  if (!savePersonalData({ ...state.personal, customCompanies: [...state.personal.customCompanies, company] })) {
+    error.textContent = boardFeedback.textContent;
+    return;
+  }
   form.reset();
-  document.querySelector("#add-company-dialog").close();
-  renderCompanyTabs();
-  renderCompanies();
+  addCompanyDialog.close();
+  state.activeCategory = company.category;
+  companySearch.value = company.name;
+  document.querySelector("#company-city").value = "all";
+  document.querySelector("#company-status").value = "all";
+  refreshBoard();
+  showFeedback(`已新增 ${company.name}`);
 });
 
 function downloadBackup() {
   const backup = {
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
-    companyPrefs: state.companyPrefs,
-    customCompanies: state.customCompanies,
-    savedJobs: [...state.saved]
+    ...state.personal
   };
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
@@ -368,7 +352,50 @@ function downloadBackup() {
   link.href = url;
   link.download = `intern-radar-backup-${new Date().toISOString().slice(0, 10)}.json`;
   link.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function validateBackup(backup) {
+  if (!isRecord(backup) || ![1, 2].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+    throw new Error("请选择实习雷达导出的 JSON 备份");
+  }
+  const customIds = new Set();
+  const customCompanies = backup.customCompanies.map((company) => {
+    if (!isRecord(company) || typeof company.id !== "string" || !/^custom-[\w-]+$/.test(company.id) ||
+        customIds.has(company.id) || typeof company.name !== "string" || !company.name.trim() ||
+        !Object.hasOwn(categoryLabels, company.category) || typeof company.url !== "string" ||
+        (company.url && !validateApplicationUrl(company.url).valid)) {
+      throw new Error("备份包含无效或重复的自定义公司");
+    }
+    customIds.add(company.id);
+    return {
+      id: company.id, name: company.name, category: company.category, url: company.url,
+      city: typeof company.city === "string" ? company.city : "",
+      focus: typeof company.focus === "string" ? company.focus : "",
+      entryType: entryTypes.includes(company.entryType) ? company.entryType : "官网",
+      custom: true
+    };
+  });
+  const companyPrefs = Object.fromEntries(Object.entries(backup.companyPrefs).map(([id, prefs]) => {
+    if (!/^[\w-]+$/.test(id) || ["__proto__", "constructor", "prototype"].includes(id) || !isRecord(prefs) ||
+        (prefs.status !== undefined && !applicationStatuses.includes(prefs.status)) ||
+        (prefs.entryType !== undefined && !entryTypes.includes(prefs.entryType)) ||
+        (prefs.note !== undefined && typeof prefs.note !== "string") ||
+        (prefs.applicationUrl !== undefined && typeof prefs.applicationUrl !== "string") ||
+        (prefs.statusHistory !== undefined && (!Array.isArray(prefs.statusHistory) || !prefs.statusHistory.every((record) =>
+          isRecord(record) && applicationStatuses.includes(record.status) && typeof record.at === "string" && formatDate(record.at))))) {
+      throw new Error("备份包含无效的投递记录");
+    }
+    return [id, {
+      status: prefs.status, entryType: prefs.entryType, note: prefs.note,
+      applicationUrl: prefs.applicationUrl, statusHistory: prefs.statusHistory
+    }];
+  }));
+  return { companyPrefs, customCompanies };
 }
 
 document.querySelector("#export-data").addEventListener("click", downloadBackup);
@@ -377,63 +404,90 @@ document.querySelector("#import-data").addEventListener("change", async (event) 
   const file = event.target.files?.[0];
   if (!file) return;
   try {
-    const backup = JSON.parse(await file.text());
-    const validCustomCompanies = Array.isArray(backup.customCompanies) && backup.customCompanies.every((company) => company.id && company.name && company.category && isValidCompanyUrl(company.url));
-    if (backup.version !== 1 || !backup.companyPrefs || !Array.isArray(backup.savedJobs) || !validCustomCompanies) throw new Error("备份格式不正确");
-    state.companyPrefs = backup.companyPrefs;
-    state.customCompanies = backup.customCompanies;
-    state.saved = new Set(backup.savedJobs);
-    state.companies = [...state.baseCompanies, ...state.customCompanies];
-    persistCompanyPrefs();
-    persistCustomCompanies();
-    localStorage.setItem("intern-radar-saved", JSON.stringify([...state.saved]));
-    render();
-    renderCompanyTabs();
-    renderCompanies();
-    document.querySelector("#audit-status").textContent = "JSON 备份已导入";
+    const backup = validateBackup(JSON.parse(await file.text()));
+    const customCompanies = new Map(state.personal.customCompanies.map((company) => [company.id, company]));
+    for (const company of backup.customCompanies) customCompanies.set(company.id, company);
+    const companyPrefs = { ...state.personal.companyPrefs };
+    for (const [id, prefs] of Object.entries(backup.companyPrefs)) {
+      const existing = companyPrefs[id] || {};
+      const imported = Object.fromEntries(Object.entries(prefs).filter(([, value]) => value !== undefined));
+      if (prefs.status && existing.status !== prefs.status && !prefs.statusHistory) imported.statusHistory = [];
+      companyPrefs[id] = { ...existing, ...imported };
+    }
+    if (!savePersonalData({ companyPrefs, customCompanies: [...customCompanies.values()] })) return;
+    refreshBoard();
+    showFeedback("JSON 备份已合并。备份中的字段已更新到对应公司。");
   } catch (error) {
-    window.alert(`无法导入备份：${error.message}`);
+    showFeedback(`无法导入备份。${error.message}`, true);
   } finally {
     event.target.value = "";
   }
 });
 
-fetch("data/jobs.json")
-  .then((response) => {
-    if (!response.ok) throw new Error("无法读取岗位数据");
-    return response.json();
-  })
-  .then((jobs) => {
-    state.jobs = jobs;
-    populateJobCityFilter();
-    const latest = jobs.reduce((date, job) => job.checkedAt > date ? job.checkedAt : date, "");
-    document.querySelector("#last-updated").textContent = latest ? `最近核验 ${formatDate(latest)}` : "等待首次采集";
-    render();
-  })
-  .catch(() => {
-    document.querySelector("#last-updated").textContent = "岗位数据暂时无法载入";
-    document.querySelector("#empty-state").hidden = false;
-  });
+const phrases = [
+  {
+    title: "首次联系招聘方",
+    text: "您好，我是【学校／专业】的【姓名】，想申请【团队／岗位】的实习。我近期做过【相关项目】，主要负责【工作与结果】。可于【日期】到岗，每周【天数】天，可实习【时长】。简历和项目见【附件／链接】，请问团队近期还在招实习生吗？"
+  },
+  {
+    title: "请同事或校友内推",
+    text: "你好，我是【学校／专业】的【姓名】。我想投递【公司／岗位】，岗位链接是【链接】。我有【相关方向】的项目经验，主要做过【一句话说明】。如果方便的话，想请你帮忙内推。简历在【附件／链接】，谢谢！"
+  },
+  {
+    title: "跟进投递进度",
+    text: "您好，我是【姓名】，于【日期】投递了【团队／岗位】。想确认简历是否收到，以及目前是否有后续安排。如需补充项目材料或到岗信息，我可以随时提供。谢谢！"
+  },
+  {
+    title: "确认面试时间",
+    text: "您好，感谢面试邀请。我可以参加【日期／时间】的面试。请问面试的形式和预计时长是怎样的，有需要提前准备的材料吗？谢谢！"
+  }
+];
+
+const phrasesDrawer = document.querySelector("#phrases-drawer");
+const phraseList = document.querySelector("#phrase-list");
+const copyFeedback = document.querySelector("#copy-feedback");
+phraseList.innerHTML = phrases.map(({ title, text }, index) => `
+  <section class="phrase-card">
+    <div class="phrase-heading"><h3>${title}</h3><button class="action-button" type="button" data-phrase="${index}" aria-label="复制${title}">复制</button></div>
+    <p>${text}</p>
+  </section>
+`).join("");
+
+document.querySelector("#open-phrases").addEventListener("click", () => {
+  copyFeedback.textContent = "";
+  phrasesDrawer.showModal();
+});
+phraseList.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-phrase]");
+  if (!button) return;
+  const phrase = phrases[Number(button.dataset.phrase)];
+  try {
+    await navigator.clipboard.writeText(phrase.text);
+    copyFeedback.textContent = `已复制「${phrase.title}」`;
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(button.closest(".phrase-card").querySelector("p"));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    copyFeedback.textContent = "正文已选中，可按 Ctrl+C 或用系统菜单复制。";
+  }
+});
 
 Promise.all([
-  fetch("data/companies.json").then((response) => response.json()),
-  fetch("data/company_checks.json").then((response) => response.ok ? response.json() : [])
+  fetch("data/companies.json", { cache: "no-cache" }).then((response) => {
+    if (!response.ok) throw new Error("无法读取公司清单");
+    return response.json();
+  }),
+  fetch("data/company_checks.json", { cache: "no-cache" }).then((response) => response.ok ? response.json() : []).catch(() => [])
 ])
   .then(([companies, checks]) => {
     state.baseCompanies = companies;
-    state.companies = [...companies, ...state.customCompanies];
     state.companyChecks = Object.fromEntries(checks.map((check) => [check.id, check]));
     const latestAudit = checks.reduce((latest, check) => check.checkedAt > latest ? check.checkedAt : latest, "");
-    const invalidCount = checks.filter((check) => check.status === "invalid").length;
-    const manualCount = checks.filter((check) => check.status === "manual_check").length;
-    const keywordCount = checks.filter((check) => check.matchedKeywords?.length).length;
-    const blockedCount = checks.filter((check) => ["blocked", "error", "redirect_loop"].includes(check.status)).length;
-    const clientPages = checks.filter((check) => check.renderMode === "client").length;
-    document.querySelector("#audit-status").textContent = latestAudit ? `最近巡检 ${formatDate(latestAudit)} · ${keywordCount} 处命中词 · ${clientPages} 个前端动态页 · ${invalidCount} 个返回 404 · ${manualCount + blockedCount} 个待人工确认` : "官网巡检等待首次运行";
-    document.querySelector("#company-heading").textContent = `${state.companies.length} 家垂直目标公司`;
-    renderCompanyTabs();
-    renderCompanies();
+    document.querySelector("#audit-status").textContent = latestAudit ? `入口最近巡检 ${formatDate(latestAudit)}` : "暂无入口巡检记录";
+    refreshBoard();
   })
   .catch(() => {
-    document.querySelector("#audit-status").textContent = "公司清单暂时无法载入";
+    refreshBoard();
+    showFeedback("公共公司清单暂时无法载入，刷新后可重试。", true);
   });
