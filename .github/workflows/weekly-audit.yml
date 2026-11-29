@@ -28,8 +28,10 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: audit company career pages"
           git push
       - name: Upload site artifact
+        if: github.event.repository.private == false
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
       - name: Deploy updated dashboard
+        if: github.event.repository.private == false
         uses: actions/deploy-pages@v4
