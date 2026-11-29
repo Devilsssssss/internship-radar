@@ -249,8 +249,23 @@
     "name": "零一万物 / 01.AI",
     "url": "https://www.lingyiwanwu.com/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error timed out>"
+    "httpStatus": 200,
+    "finalUrl": "https://www.lingyiwanwu.com/",
+    "status": "ok",
+    "title": "01.AI 零一万物 - 大模型赋能千行百业",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "agent",
+      "智能体",
+      "大模型"
+    ],
+    "contentHash": "cc4757873295855e3619d4611e9312cc0bf3656f77e246e4eb2d892182b45546",
+    "contentChanged": false,
+    "newKeywords": [
+      "agent",
+      "智能体",
+      "大模型"
+    ]
   },
   {
     "id": "shengshu",
