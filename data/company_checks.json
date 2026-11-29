@@ -268,15 +268,8 @@
     "name": "生数科技",
     "url": "https://www.shengshu-ai.com/",
     "checkedAt": "2026-11-29",
-    "httpStatus": 200,
-    "finalUrl": "https://www.genspi.com/",
-    "status": "ok",
-    "title": "Redirecting...",
-    "renderMode": "server",
-    "matchedKeywords": [],
-    "contentHash": "cd23991b4e02a17e5a224a1f8265c5a187ab366b40b8f8a14608371feb8f6e25",
-    "contentChanged": false,
-    "newKeywords": []
+    "status": "error",
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
   },
   {
     "id": "modelbest",
@@ -453,16 +446,30 @@
     "name": "小红书",
     "url": "https://job.xiaohongshu.com/campus",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    "httpStatus": 200,
+    "finalUrl": "https://job.xiaohongshu.com/campus",
+    "status": "ok",
+    "title": "小红书",
+    "renderMode": "client",
+    "matchedKeywords": [],
+    "contentHash": "d26c6a08a591011a3bf644f19678e44e102f8303afe1c15447109b24dc70d58f",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "bilibili",
     "name": "哔哩哔哩",
     "url": "https://jobs.bilibili.com/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error timed out>"
+    "httpStatus": 200,
+    "finalUrl": "https://jobs.bilibili.com/",
+    "status": "ok",
+    "title": "哔哩哔哩-招聘",
+    "renderMode": "client",
+    "matchedKeywords": [],
+    "contentHash": "b29b139883dd46aa19099da061b93f64946dd31b059c916a81b1504407ceba8a",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "mihoyo",
@@ -772,7 +779,7 @@
     "matchedKeywords": [
       "intern"
     ],
-    "contentHash": "d4a4ffef69ead93c2bd131057363b92fe8c4cc3ad9af02b3f7099004ec793b25",
+    "contentHash": "08075b3cf0d20a0546601e3bdc791f94de260f63332200a7f27f9a05964df821",
     "contentChanged": true,
     "newKeywords": []
   },
