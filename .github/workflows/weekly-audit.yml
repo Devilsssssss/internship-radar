@@ -32,6 +32,14 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
+  deploy:
+    needs: audit
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy updated dashboard
-        if: github.event.repository.private == false
+        id: deployment
         uses: actions/deploy-pages@v4
