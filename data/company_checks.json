@@ -246,11 +246,7 @@
     ],
     "contentHash": "cc4757873295855e3619d4611e9312cc0bf3656f77e246e4eb2d892182b45546",
     "contentChanged": false,
-    "newKeywords": [
-      "agent",
-      "智能体",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "shengshu",
@@ -258,7 +254,7 @@
     "url": "https://www.shengshu-ai.com/",
     "checkedAt": "2026-11-29",
     "status": "error",
-    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1006)>"
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
   },
   {
     "id": "modelbest",
@@ -323,9 +319,14 @@
     "name": "NVIDIA 英伟达",
     "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
     "checkedAt": "2026-11-29",
-    "status": "blocked",
-    "httpStatus": 429,
-    "error": "Too Many Requests"
+    "httpStatus": 200,
+    "finalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
+    "status": "ok",
+    "title": "",
+    "matchedKeywords": [],
+    "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "shlab",
@@ -379,8 +380,18 @@
     "name": "复旦大学可信具身智能研究院",
     "url": "https://teai.fudan.edu.cn/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "httpStatus": 200,
+    "finalUrl": "https://teai.fudan.edu.cn/",
+    "status": "ok",
+    "title": "复旦大学可信具身智能研究院 | Institute of Trustworthy Embodied Artificial Intelligence, Fudan University",
+    "matchedKeywords": [
+      "具身智能"
+    ],
+    "contentHash": "52ba5ec47d043892d5dce8059c94814b47f78b63c439ae2e728e1de621ab1627",
+    "contentChanged": false,
+    "newKeywords": [
+      "具身智能"
+    ]
   },
   {
     "id": "baai",
@@ -401,8 +412,14 @@
     "name": "上海交通大学人工智能研究院",
     "url": "https://ai.sjtu.edu.cn/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "httpStatus": 200,
+    "finalUrl": "https://ai.sjtu.edu.cn/",
+    "status": "ok",
+    "title": "上海交通大学人工智能研究院",
+    "matchedKeywords": [],
+    "contentHash": "f8adc6571328f2b29e65b574e2022629715cc1a65d6136c5f8a60f514af0a0fd",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "xiaohongshu",
@@ -423,8 +440,14 @@
     "name": "哔哩哔哩",
     "url": "https://jobs.bilibili.com/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "httpStatus": 200,
+    "finalUrl": "https://jobs.bilibili.com/",
+    "status": "ok",
+    "title": "哔哩哔哩-招聘",
+    "matchedKeywords": [],
+    "contentHash": "b29b139883dd46aa19099da061b93f64946dd31b059c916a81b1504407ceba8a",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "mihoyo",
@@ -446,7 +469,7 @@
     "url": "https://jobs.trip.com/",
     "checkedAt": "2026-11-29",
     "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "error": "URLError: <urlopen error [Errno -5] No address associated with hostname>"
   },
   {
     "id": "dewu",
@@ -454,7 +477,7 @@
     "url": "https://hr.dewu.com/",
     "checkedAt": "2026-11-29",
     "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
   },
   {
     "id": "xpeng",
@@ -471,7 +494,7 @@
     "url": "https://campus.lixiang.com/",
     "checkedAt": "2026-11-29",
     "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
   },
   {
     "id": "nio",
@@ -479,7 +502,7 @@
     "url": "https://nio.jobs/",
     "checkedAt": "2026-11-29",
     "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "error": "URLError: <urlopen error [Errno -2] Name or service not known>"
   },
   {
     "id": "xiaomi",
@@ -586,8 +609,14 @@
     "name": "Momenta",
     "url": "https://www.momenta.ai/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "httpStatus": 200,
+    "finalUrl": "https://www.momenta.ai/",
+    "status": "ok",
+    "title": "",
+    "matchedKeywords": [],
+    "contentHash": "59bb96024b7cac1e7ae98ccee2f06f23afcf265815e01bdc00f8c75479516f19",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "tars",
@@ -647,8 +676,18 @@
     "name": "擎朗智能",
     "url": "https://www.keenon.com/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)>"
+    "httpStatus": 200,
+    "finalUrl": "https://www.keenon.com/en",
+    "status": "ok",
+    "title": "KEENON Robotics - Smart Service Robots & Solutions",
+    "matchedKeywords": [
+      "intern"
+    ],
+    "contentHash": "9ab41ffed9d59fb7c133c6824ec0d324502bcc4938f74376e5a805dab88c88a8",
+    "contentChanged": false,
+    "newKeywords": [
+      "intern"
+    ]
   },
   {
     "id": "pudu",
@@ -722,8 +761,6 @@
     ],
     "contentHash": "df04b9b59591c0ce741690cd564ff06409f5f5032961000f1d0beb81603d6202",
     "contentChanged": false,
-    "newKeywords": [
-      "algorithm"
-    ]
+    "newKeywords": []
   }
 ]
