@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f0">
+  <title>实习雷达 · AI 算法岗位</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="实习雷达首页"><span class="brand-mark">R</span><span>实习雷达</span></a>
+    <span class="topbar-note">AI 算法岗位 · 每日更新</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="kicker">机会扫描中</p>
+        <h1>把下一段实习，<br>找得更准一点。</h1>
+        <p class="intro-text">聚焦大模型、Agent、后训练与具身智能。上海优先，持续扩展到全国。</p>
+      </div>
+      <div class="radar" aria-hidden="true"><span class="radar-core"></span><span class="radar-sweep"></span></div>
+      <div class="intro-meta"><span id="last-updated">岗位线索载入中</span><span>公开招聘信息</span></div>
+    </section>
+
+    <section class="toolbar" aria-label="岗位筛选">
+      <label class="search-box"><span class="sr-only">搜索岗位</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜岗位、公司、技术方向" autocomplete="off"></label>
+      <div class="select-wrap"><label class="sr-only" for="city">城市</label><select id="city"><option value="all">所有城市</option><option value="上海">上海优先</option><option value="北京">北京</option><option value="杭州">杭州</option><option value="其他">其他城市</option></select></div>
+      <div class="select-wrap"><label class="sr-only" for="direction">岗位方向</label><select id="direction"><option value="all">所有方向</option><option value="大模型">大模型</option><option value="Agent">Agent</option><option value="后训练">后训练 / RL</option><option value="具身">具身智能</option></select></div>
+      <button id="saved-toggle" class="saved-toggle" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> 我的收藏 <span id="saved-count" class="saved-count">0</span></button>
+    </section>
+
+    <div class="results-bar"><p id="result-count">岗位</p><p id="result-note">官方招聘优先，信息以原页面为准</p></div>
+    <section id="job-list" class="job-list" aria-live="polite"></section>
+    <section id="empty-state" class="empty-state" hidden><strong>暂时没有匹配岗位</strong><span>试试更短的关键词，或放宽城市和方向筛选。</span></section>
+
+    <section class="company-board" aria-labelledby="company-heading">
+      <div class="company-heading-row">
+        <div><p class="kicker">投递作战台</p><h2 id="company-heading">53 家垂直目标公司</h2><p class="company-intro">从大模型核心团队到具身智能种子团队，记录官网入口和你的投递进度。</p></div>
+        <div class="audit-status" id="audit-status">官网巡检等待首次运行</div>
+      </div>
+      <div class="company-toolbar" aria-label="公司筛选">
+        <label class="search-box"><span class="sr-only">搜索目标公司</span><span aria-hidden="true">⌕</span><input id="company-search" type="search" placeholder="搜公司、方向或关键词" autocomplete="off"></label>
+        <div class="select-wrap"><label class="sr-only" for="company-category">公司类别</label><select id="company-category"><option value="all">所有类别</option></select></div>
+        <div class="select-wrap"><label class="sr-only" for="company-city">城市</label><select id="company-city"><option value="all">所有城市</option><option>上海</option><option>北京</option><option>杭州</option><option>深圳</option><option>其他</option></select></div>
+        <div class="select-wrap"><label class="sr-only" for="company-status">投递状态</label><select id="company-status"><option value="all">所有状态</option><option>待投递</option><option>已投</option><option>约面</option><option>挂</option><option>练手优先</option></select></div>
+      </div>
+      <div class="company-results"><span id="company-count">53 家公司</span><span>投递状态和入口类型保存在此浏览器</span></div>
+      <div id="company-list" class="company-list" aria-live="polite"></div>
+      <div id="company-empty" class="empty-state" hidden><strong>没有匹配公司</strong><span>调整筛选条件后再试。</span></div>
+    </section>
+
+    <section class="sources"><div><h2>数据来源</h2><p>招聘官网 · 实习平台 · 高校就业网 · 公开校招仓库</p></div><p id="source-note">岗位链接会带你前往原始发布页。</p></section>
+  </main>
+  <footer><span>实习雷达</span><span>岗位状态可能变化，请以招聘方页面为准。</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
