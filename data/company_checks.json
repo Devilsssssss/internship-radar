@@ -249,23 +249,8 @@
     "name": "零一万物 / 01.AI",
     "url": "https://www.lingyiwanwu.com/",
     "checkedAt": "2026-11-29",
-    "httpStatus": 200,
-    "finalUrl": "https://www.lingyiwanwu.com/",
-    "status": "ok",
-    "title": "01.AI 零一万物 - 大模型赋能千行百业",
-    "renderMode": "server",
-    "matchedKeywords": [
-      "agent",
-      "智能体",
-      "大模型"
-    ],
-    "contentHash": "cc4757873295855e3619d4611e9312cc0bf3656f77e246e4eb2d892182b45546",
-    "contentChanged": false,
-    "newKeywords": [
-      "agent",
-      "智能体",
-      "大模型"
-    ]
+    "status": "error",
+    "error": "URLError: <urlopen error timed out>"
   },
   {
     "id": "shengshu",
@@ -375,7 +360,7 @@
   {
     "id": "sii",
     "name": "上海创智学院",
-    "url": "https://sii-czxy.jobs.feishu.cn/campus/position/7684555606623275310/detail",
+    "url": "https://sii-czxy.jobs.feishu.cn/",
     "checkedAt": "2026-11-29",
     "status": "manual_check",
     "httpStatus": 404,
@@ -509,7 +494,7 @@
   {
     "id": "xpeng",
     "name": "小鹏汽车",
-    "url": "https://xiaopeng.jobs.feishu.cn/campus/position/7680157290796173618/detail",
+    "url": "https://xiaopeng.jobs.feishu.cn/campus",
     "checkedAt": "2026-11-29",
     "status": "manual_check",
     "httpStatus": 404,
@@ -655,7 +640,7 @@
   {
     "id": "tars",
     "name": "它石智航",
-    "url": "https://tarsrobot.jobs.feishu.cn/021343/position/7694148132846340398/detail",
+    "url": "https://tarsrobot.jobs.feishu.cn/021343",
     "checkedAt": "2026-11-29",
     "status": "manual_check",
     "httpStatus": 404,
