@@ -8,6 +8,7 @@
     "finalUrl": "https://jobs.bytedance.com/campus/",
     "status": "ok",
     "title": "字节跳动校园招聘官网｜字节跳动校招",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "83e8a3e90da62e2919d3d549bc15e8819262c851bcdad803668c2ca9470ca207",
     "contentChanged": false,
@@ -22,6 +23,7 @@
     "finalUrl": "https://campus-talent.alibaba.com/campus/index",
     "status": "ok",
     "title": "阿里巴巴校园招聘",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "1638ea47078a742c1a3e461c945ff742aba8594798b961f5f12ef4d73d7cb6ee",
     "contentChanged": false,
@@ -36,6 +38,7 @@
     "finalUrl": "https://join.qq.com/",
     "status": "ok",
     "title": "首页 | 腾讯校招",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "4e3ad76a9c638fb625874ab0e83ff90d7afa4b384722475b2e1286691d2dbd26",
     "contentChanged": false,
@@ -50,6 +53,7 @@
     "finalUrl": "https://zhaopin.meituan.com/web/home",
     "status": "ok",
     "title": "美团招聘",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "33042caa773ff2a1b092c55852632f8b0d6302c0a57f4bedf0fc982cd1af202c",
     "contentChanged": false,
@@ -64,6 +68,7 @@
     "finalUrl": "https://zhaopin.kuaishou.cn/",
     "status": "ok",
     "title": "快手招聘",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "787a1e9ba6a156e6cb6a4416f551a5782f13f9625270fda59412b476db0a6a8a",
     "contentChanged": false,
@@ -78,6 +83,7 @@
     "finalUrl": "https://talent.baidu.com/jobs/list?recruitType=INTERN",
     "status": "ok",
     "title": "百度校园招聘",
+    "renderMode": "server",
     "matchedKeywords": [
       "实习",
       "agent",
@@ -97,6 +103,7 @@
     "finalUrl": "https://career.huawei.com/reccampportal/portal5/index.html",
     "status": "ok",
     "title": "华为招聘-找工作-求职-最新招聘信息-华为招聘官方网站",
+    "renderMode": "server",
     "matchedKeywords": [
       "实习",
       "intern"
@@ -114,6 +121,7 @@
     "finalUrl": "https://campus.jd.com/",
     "status": "ok",
     "title": "京东校招",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "b551ca89ff50063736169048a3752835d04fbc698a947e74882faea141c71ccc",
     "contentChanged": false,
@@ -128,6 +136,7 @@
     "finalUrl": "https://campus.163.com/",
     "status": "ok",
     "title": "网易校园招聘",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "7c83d43721aceb9901abfa21bcf8d4c6def4e3a6c637fba40a9cdb660c5c2fb2",
     "contentChanged": false,
@@ -142,6 +151,7 @@
     "finalUrl": "https://careers.pddglobalhr.com/campus/",
     "status": "ok",
     "title": "拼多多集团-PDD校园招聘官网",
+    "renderMode": "server",
     "matchedKeywords": [
       "实习"
     ],
@@ -158,6 +168,7 @@
     "finalUrl": "https://www.minimax.cn/careers",
     "status": "ok",
     "title": "加入我们，构建 AI 的未来 | MiniMax",
+    "renderMode": "server",
     "matchedKeywords": [
       "实习"
     ],
@@ -174,6 +185,7 @@
     "finalUrl": "https://www.moonshot.cn/",
     "status": "ok",
     "title": "Moonshot AI",
+    "renderMode": "server",
     "matchedKeywords": [
       "agent",
       "大模型"
@@ -187,7 +199,7 @@
     "name": "阶跃星辰 / StepFun",
     "url": "https://app.mokahr.com/campus-recruitment/step/94905#/",
     "checkedAt": "2026-11-29",
-    "status": "blocked",
+    "status": "redirect_loop",
     "httpStatus": 302,
     "error": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
   },
@@ -196,7 +208,7 @@
     "name": "智谱 AI",
     "url": "https://app.mokahr.com/social-recruitment/zphz/148983?locale=zh-CN",
     "checkedAt": "2026-11-29",
-    "status": "blocked",
+    "status": "redirect_loop",
     "httpStatus": 302,
     "error": "The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nFound"
   },
@@ -209,6 +221,7 @@
     "finalUrl": "https://www.deepseek.com/",
     "status": "ok",
     "title": "DeepSeek | 深度求索",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "354dfe001a08ed79d0c662b23778c931971cdd21394f779be7d6e8317cc1f371",
     "contentChanged": false,
@@ -223,6 +236,7 @@
     "finalUrl": "https://www.baichuan-ai.com/",
     "status": "ok",
     "title": "百川大模型-百川智能",
+    "renderMode": "server",
     "matchedKeywords": [
       "大模型"
     ],
@@ -239,6 +253,7 @@
     "finalUrl": "https://www.lingyiwanwu.com/",
     "status": "ok",
     "title": "01.AI 零一万物 - 大模型赋能千行百业",
+    "renderMode": "server",
     "matchedKeywords": [
       "agent",
       "智能体",
@@ -253,8 +268,15 @@
     "name": "生数科技",
     "url": "https://www.shengshu-ai.com/",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
+    "httpStatus": 200,
+    "finalUrl": "https://www.genspi.com/",
+    "status": "ok",
+    "title": "Redirecting...",
+    "renderMode": "server",
+    "matchedKeywords": [],
+    "contentHash": "cd23991b4e02a17e5a224a1f8265c5a187ab366b40b8f8a14608371feb8f6e25",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "modelbest",
@@ -265,6 +287,7 @@
     "finalUrl": "https://www.modelbest.cn/",
     "status": "ok",
     "title": "面壁智能",
+    "renderMode": "server",
     "matchedKeywords": [
       "intern",
       "agent",
@@ -286,6 +309,7 @@
     "finalUrl": "https://www.siliconflow.cn/",
     "status": "ok",
     "title": "硅基流动 SiliconFlow - 大模型 API 与 AI 云服务平台",
+    "renderMode": "server",
     "matchedKeywords": [
       "agent",
       "智能体",
@@ -305,6 +329,7 @@
     "finalUrl": "https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/",
     "status": "ok",
     "title": "Microsoft Research Asia - Microsoft Research Your Privacy Choices Opt-Out Icon Your Privacy Choices Opt-Out Icon",
+    "renderMode": "server",
     "matchedKeywords": [
       "intern",
       "agent",
@@ -323,6 +348,7 @@
     "finalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
     "status": "ok",
     "title": "",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "contentChanged": false,
@@ -337,6 +363,7 @@
     "finalUrl": "https://www.shlab.org.cn/joinus",
     "status": "ok",
     "title": "加入我们 - 上海人工智能实验室",
+    "renderMode": "server",
     "matchedKeywords": [
       "实习",
       "intern",
@@ -351,9 +378,9 @@
   {
     "id": "sii",
     "name": "上海创智学院",
-    "url": "https://sii-czxy.jobs.feishu.cn/campus/",
+    "url": "https://sii-czxy.jobs.feishu.cn/campus/position/7684555606623275310/detail",
     "checkedAt": "2026-11-29",
-    "status": "invalid",
+    "status": "manual_check",
     "httpStatus": 404,
     "error": "Not Found"
   },
@@ -366,6 +393,7 @@
     "finalUrl": "https://www.shixiseng.com/intern/inn_jxrk6shxmqx0",
     "status": "ok",
     "title": "实习-大模型 / Agent 方向 研究型实习生(A19375)实习招聘-上海科学智能研究院实习生招聘-实习僧",
+    "renderMode": "server",
     "matchedKeywords": [
       "实习",
       "agent",
@@ -384,9 +412,8 @@
     "finalUrl": "https://teai.fudan.edu.cn/",
     "status": "ok",
     "title": "复旦大学可信具身智能研究院 | Institute of Trustworthy Embodied Artificial Intelligence, Fudan University",
-    "matchedKeywords": [
-      "具身智能"
-    ],
+    "renderMode": "client",
+    "matchedKeywords": [],
     "contentHash": "52ba5ec47d043892d5dce8059c94814b47f78b63c439ae2e728e1de621ab1627",
     "contentChanged": false,
     "newKeywords": []
@@ -400,6 +427,7 @@
     "finalUrl": "https://www.baai.ac.cn/zh-cn/",
     "status": "ok",
     "title": "BAAI智源研究院",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "b3801a8d8c3cd7e7e596e5438c37c7a77fee8a32820b59cf020a543fec3b844c",
     "contentChanged": false,
@@ -414,6 +442,7 @@
     "finalUrl": "https://ai.sjtu.edu.cn/",
     "status": "ok",
     "title": "上海交通大学人工智能研究院",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "f8adc6571328f2b29e65b574e2022629715cc1a65d6136c5f8a60f514af0a0fd",
     "contentChanged": false,
@@ -422,30 +451,18 @@
   {
     "id": "xiaohongshu",
     "name": "小红书",
-    "url": "https://job.xiaohongshu.com/campus/intern/position/19280?referer_code=1F1JQE0ZIJ60",
+    "url": "https://job.xiaohongshu.com/campus",
     "checkedAt": "2026-11-29",
-    "httpStatus": 200,
-    "finalUrl": "https://job.xiaohongshu.com/campus/intern/position/19280?referer_code=1F1JQE0ZIJ60",
-    "status": "ok",
-    "title": "小红书",
-    "matchedKeywords": [],
-    "contentHash": "d26c6a08a591011a3bf644f19678e44e102f8303afe1c15447109b24dc70d58f",
-    "contentChanged": false,
-    "newKeywords": []
+    "status": "error",
+    "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
     "id": "bilibili",
     "name": "哔哩哔哩",
     "url": "https://jobs.bilibili.com/",
     "checkedAt": "2026-11-29",
-    "httpStatus": 200,
-    "finalUrl": "https://jobs.bilibili.com/",
-    "status": "ok",
-    "title": "哔哩哔哩-招聘",
-    "matchedKeywords": [],
-    "contentHash": "b29b139883dd46aa19099da061b93f64946dd31b059c916a81b1504407ceba8a",
-    "contentChanged": false,
-    "newKeywords": []
+    "status": "error",
+    "error": "URLError: <urlopen error timed out>"
   },
   {
     "id": "mihoyo",
@@ -456,6 +473,7 @@
     "finalUrl": "https://jobs.mihoyo.com/",
     "status": "ok",
     "title": "miHoYo招聘官网",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "0a956533004a28e3f90861ad7f6c84d461d0f8b147a9d5907ec034f8b9f8b648",
     "contentChanged": false,
@@ -480,9 +498,9 @@
   {
     "id": "xpeng",
     "name": "小鹏汽车",
-    "url": "https://xiaopeng.jobs.feishu.cn/campus",
+    "url": "https://xiaopeng.jobs.feishu.cn/campus/position/7680157290796173618/detail",
     "checkedAt": "2026-11-29",
-    "status": "invalid",
+    "status": "manual_check",
     "httpStatus": 404,
     "error": "Not Found"
   },
@@ -511,6 +529,7 @@
     "finalUrl": "https://hr.xiaomi.com/",
     "status": "ok",
     "title": "小米招聘 | 让全球每个人都能享受科技带来的美好生活",
+    "renderMode": "server",
     "matchedKeywords": [
       "智能体",
       "具身智能",
@@ -529,6 +548,7 @@
     "finalUrl": "https://we.dji.com/index_en.html",
     "status": "ok",
     "title": "Home-DJI Recruits Genius",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "bc9ab72146b4525365d3b8d6847c98793439dd60b328bb9265d62eb324eeec03",
     "contentChanged": false,
@@ -543,6 +563,7 @@
     "finalUrl": "https://www.shixiseng.com/intern/inn_wwbbnmeru9dk?pcm=pc_SearchList",
     "status": "ok",
     "title": "具身智能数据处理实习生实习招聘-美的集团（上海）有限公司实习生招聘-实习僧",
+    "renderMode": "server",
     "matchedKeywords": [
       "实习",
       "agent",
@@ -564,6 +585,7 @@
     "finalUrl": "https://www.sensetime.com/cn/join-us",
     "status": "ok",
     "title": "简历投递--商汤",
+    "renderMode": "server",
     "matchedKeywords": [
       "实习",
       "agent",
@@ -583,6 +605,7 @@
     "finalUrl": "https://iflytek.zhiye.com:443/",
     "status": "ok",
     "title": "官网 | 科大讯飞招聘",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "cead9a6942019cf0f064a89d0516539a313302547c806b8806d565e735d336ec",
     "contentChanged": false,
@@ -597,6 +620,7 @@
     "finalUrl": "https://horizon-campus.hotjob.cn/",
     "status": "ok",
     "title": "招聘官网",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "5edd1234fab1a2a94506ff74a5b7e4920fb215d906773d5c06c4142a7a0ed066",
     "contentChanged": false,
@@ -611,17 +635,18 @@
     "finalUrl": "https://www.momenta.ai/",
     "status": "ok",
     "title": "",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "c9c9fa0a93d05ee63283913b9f7646d7e377f1a7cc01f64bf7f8a9694623fed1",
-    "contentChanged": true,
+    "contentChanged": false,
     "newKeywords": []
   },
   {
     "id": "tars",
     "name": "它石智航",
-    "url": "https://tarsrobot.jobs.feishu.cn/",
+    "url": "https://tarsrobot.jobs.feishu.cn/021343/position/7694148132846340398/detail",
     "checkedAt": "2026-11-29",
-    "status": "invalid",
+    "status": "manual_check",
     "httpStatus": 404,
     "error": "Not Found"
   },
@@ -634,6 +659,7 @@
     "finalUrl": "https://www.fftai.com/",
     "status": "ok",
     "title": "傅利叶 FOURIER | 以机器人科技赋能生活",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "7781ece323a133e4e546258b58af4655f1878332f6e38615c67619d47bd85691",
     "contentChanged": false,
@@ -648,6 +674,7 @@
     "finalUrl": "https://www.unitree.com/",
     "status": "ok",
     "title": "Unitree Robotics | Robot Dog_Quadruped_Humanoid Robotics Company",
+    "renderMode": "server",
     "matchedKeywords": [
       "agent"
     ],
@@ -664,6 +691,7 @@
     "finalUrl": "https://www.lejurobot.com/en",
     "status": "ok",
     "title": "Leju - Leader in the industrialization of humanoid robots",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "1c77e5af5dd1937637d134a7f3aa779f7164fff65a26e0004a404dd57f807992",
     "contentChanged": false,
@@ -678,6 +706,7 @@
     "finalUrl": "https://www.keenon.com/en",
     "status": "ok",
     "title": "KEENON Robotics - Smart Service Robots & Solutions",
+    "renderMode": "server",
     "matchedKeywords": [
       "intern"
     ],
@@ -694,6 +723,7 @@
     "finalUrl": "https://www.pudurobotics.com/en",
     "status": "ok",
     "title": "Pudu Robotics | AI-driven Service Robotics for Industrial & Commercial Delivery and Cleaning",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "d6a50e3f37f80a594bf266b8f5548f1691a5779e037b5b364f8571a1fd47a3f8",
     "contentChanged": false,
@@ -708,6 +738,7 @@
     "finalUrl": "https://www.deeproute.ai/404",
     "status": "ok",
     "title": "元戎启行",
+    "renderMode": "client",
     "matchedKeywords": [],
     "contentHash": "e39e6de889342df14ee55665dff301d90a3eebfbeb8cbe466c023d7e70ff41cd",
     "contentChanged": false,
@@ -722,6 +753,7 @@
     "finalUrl": "https://pony.ai/about#join_pony",
     "status": "ok",
     "title": "小马智行介绍丨团队、招聘、历程、ESG",
+    "renderMode": "server",
     "matchedKeywords": [],
     "contentHash": "0c85489b45486a0c76ed04ac98d85d218186c7a2e1abee718d4e1cd2e6750b1b",
     "contentChanged": false,
@@ -736,11 +768,12 @@
     "finalUrl": "https://www.weride.ai/careers",
     "status": "ok",
     "title": "WeRide | Join Us",
+    "renderMode": "server",
     "matchedKeywords": [
       "intern"
     ],
-    "contentHash": "08075b3cf0d20a0546601e3bdc791f94de260f63332200a7f27f9a05964df821",
-    "contentChanged": false,
+    "contentHash": "d4a4ffef69ead93c2bd131057363b92fe8c4cc3ad9af02b3f7099004ec793b25",
+    "contentChanged": true,
     "newKeywords": []
   },
   {
@@ -752,6 +785,7 @@
     "finalUrl": "https://www.robosense.ai/en",
     "status": "ok",
     "title": "RoboSense | Safer world, Smarter life",
+    "renderMode": "server",
     "matchedKeywords": [
       "algorithm"
     ],
