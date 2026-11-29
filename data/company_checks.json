@@ -276,11 +276,7 @@
     ],
     "contentHash": "cc4757873295855e3619d4611e9312cc0bf3656f77e246e4eb2d892182b45546",
     "contentChanged": false,
-    "newKeywords": [
-      "agent",
-      "智能体",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "shengshu",
@@ -360,13 +356,7 @@
     ],
     "contentHash": "ef82b03dcfd97463f659ac1b70ffd936003fd2e51d410f7e10ea69e2c22f99ad",
     "contentChanged": false,
-    "newKeywords": [
-      "agent",
-      "智能体",
-      "强化学习",
-      "grpo",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "lumicross",
@@ -386,12 +376,7 @@
     ],
     "contentHash": "faa2158eefac49166621f826730a3058c5c896c36cf800001dd142d12fdd172d",
     "contentChanged": false,
-    "newKeywords": [
-      "实习",
-      "agent",
-      "智能体",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "datagrand",
@@ -409,10 +394,7 @@
     ],
     "contentHash": "945e84514d8cd9564f037469ab471049e0110f2927664685802a7730e447cd2f",
     "contentChanged": false,
-    "newKeywords": [
-      "agent",
-      "智能体"
-    ]
+    "newKeywords": []
   },
   {
     "id": "deeplang",
@@ -582,10 +564,7 @@
     ],
     "contentHash": "4eacc70478eefbc8eac7f4699039b367ba6a30a0e343ca400edfe0f3a1dd9fb8",
     "contentChanged": false,
-    "newKeywords": [
-      "intern",
-      "agent"
-    ]
+    "newKeywords": []
   },
   {
     "id": "amd",
@@ -602,9 +581,7 @@
     ],
     "contentHash": "cc422ba0fbc649bef0ee13a16512cfa926064037258a0f02b5f9446415434460",
     "contentChanged": false,
-    "newKeywords": [
-      "intern"
-    ]
+    "newKeywords": []
   },
   {
     "id": "intel",
@@ -854,8 +831,15 @@
     "name": "合合信息",
     "url": "https://intsig.zhiye.com/campus",
     "checkedAt": "2026-11-29",
-    "status": "error",
-    "error": "RemoteDisconnected: Remote end closed connection without response"
+    "httpStatus": 200,
+    "finalUrl": "https://intsig.zhiye.com/campus",
+    "status": "ok",
+    "title": "合合信息招聘门户",
+    "renderMode": "server",
+    "matchedKeywords": [],
+    "contentHash": "0dc8fd2578523dff955e745fe9a469b02620bc8d5cb3395f8e9c3b178f9fff8b",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "metax",
@@ -1064,13 +1048,7 @@
     ],
     "contentHash": "588a6ba2a9df71ebd74164133bdfa0f74577af0757cbfa6774fa448c2a2a0f6d",
     "contentChanged": false,
-    "newKeywords": [
-      "实习",
-      "agent",
-      "强化学习",
-      "具身智能",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "action-intelligence",
@@ -1093,15 +1071,7 @@
     ],
     "contentHash": "eaa25a13a556fa62cd98b63b8cd2432705751b3572538399f133e628709d84d4",
     "contentChanged": false,
-    "newKeywords": [
-      "实习",
-      "intern",
-      "强化学习",
-      "后训练",
-      "post-training",
-      "具身智能",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "sunnymist",
@@ -1121,12 +1091,7 @@
     ],
     "contentHash": "067420cfe1d38451225c19975eec0e3e949408a92c38197a9d2444b084eddd21",
     "contentChanged": false,
-    "newKeywords": [
-      "实习",
-      "intern",
-      "具身智能",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "dexmal",
@@ -1153,10 +1118,7 @@
     ],
     "contentHash": "95f6cf015196c768cdb7df372b250edb3eca9677d95aa2a70ca9069256cd6bf6",
     "contentChanged": false,
-    "newKeywords": [
-      "具身智能",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "robot-era",
@@ -1184,11 +1146,7 @@
     ],
     "contentHash": "0b557f7da97259b0b3dbc2729436ff224c29e8fa7af91a9f74b919a843220f6d",
     "contentChanged": false,
-    "newKeywords": [
-      "实习",
-      "具身智能",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "spirit-ai",
@@ -1214,16 +1172,14 @@
     ],
     "contentHash": "92fac36fe153f22a32aed628acb2e067e0cfa5ed51e1b36aa8d147c61aa69f79",
     "contentChanged": false,
-    "newKeywords": [
-      "具身智能"
-    ]
+    "newKeywords": []
   },
   {
     "id": "limx",
     "name": "逐际动力 / LimX Dynamics",
     "url": "https://career.limxdynamics.com/index/position/list",
     "checkedAt": "2026-11-29",
-    "status": "invalid",
+    "status": "manual_check",
     "httpStatus": 404,
     "error": "Not Found"
   },
@@ -1242,8 +1198,6 @@
     ],
     "contentHash": "5988d71e827b424de1bfe89c026fbaa3e579e0f4348a9dc89af51d0beba366f0",
     "contentChanged": false,
-    "newKeywords": [
-      "具身智能"
-    ]
+    "newKeywords": []
   }
 ]
