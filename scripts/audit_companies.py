@@ -88,8 +88,9 @@ def check_company(company, previous, checked_at):
             result["httpStatus"] = status
             result["finalUrl"] = response.geturl()
     except HTTPError as error:
-        if error.code in {404, 410} and urlsplit(check_url).hostname.endswith(".jobs.feishu.cn"):
-            # Feishu position detail pages can return 404 to non-browser clients.
+        host = urlsplit(error.geturl()).hostname or ""
+        if error.code == 404 and (host.endswith(".jobs.feishu.cn") or host == "career.limxdynamics.com"):
+            # Recruiting portals on these hosts can return 404 to non-browser clients.
             status = "manual_check"
         elif error.code in {404, 410}:
             status = "invalid"
