@@ -29,7 +29,7 @@
 
     <section class="toolbar" aria-label="岗位筛选">
       <label class="search-box"><span class="sr-only">搜索岗位</span><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜岗位、公司、技术方向" autocomplete="off"></label>
-      <div class="select-wrap"><label class="sr-only" for="city">城市</label><select id="city"><option value="all">所有城市</option><option value="上海">上海优先</option><option value="北京">北京</option><option value="杭州">杭州</option><option value="其他">其他城市</option></select></div>
+      <div class="select-wrap"><label class="sr-only" for="city">城市</label><select id="city"><option value="all">所有城市</option></select></div>
       <div class="select-wrap"><label class="sr-only" for="direction">岗位方向</label><select id="direction"><option value="all">所有方向</option><option value="大模型">大模型</option><option value="Agent">Agent</option><option value="后训练">后训练 / RL</option><option value="具身">具身智能</option></select></div>
       <button id="saved-toggle" class="saved-toggle" type="button" aria-pressed="false"><span aria-hidden="true">☆</span> 我的收藏 <span id="saved-count" class="saved-count">0</span></button>
     </section>
@@ -43,16 +43,37 @@
         <div><p class="kicker">投递作战台</p><h2 id="company-heading">53 家垂直目标公司</h2><p class="company-intro">从大模型核心团队到具身智能种子团队，记录官网入口和你的投递进度。</p></div>
         <div class="audit-status" id="audit-status">官网巡检等待首次运行</div>
       </div>
+      <div id="company-progress" class="company-progress" aria-label="个人投递进度"></div>
       <div class="company-toolbar" aria-label="公司筛选">
         <label class="search-box"><span class="sr-only">搜索目标公司</span><span aria-hidden="true">⌕</span><input id="company-search" type="search" placeholder="搜公司、方向或关键词" autocomplete="off"></label>
-        <div class="select-wrap"><label class="sr-only" for="company-category">公司类别</label><select id="company-category"><option value="all">所有类别</option></select></div>
         <div class="select-wrap"><label class="sr-only" for="company-city">城市</label><select id="company-city"><option value="all">所有城市</option><option>上海</option><option>北京</option><option>杭州</option><option>深圳</option><option>其他</option></select></div>
         <div class="select-wrap"><label class="sr-only" for="company-status">投递状态</label><select id="company-status"><option value="all">所有状态</option><option>待投递</option><option>已投</option><option>约面</option><option>挂</option><option>练手优先</option></select></div>
+      </div>
+      <div id="company-tabs" class="company-tabs" role="tablist" aria-label="公司分类"></div>
+      <div class="company-actions">
+        <button id="add-company-button" class="action-button primary" type="button">新增公司</button>
+        <button id="export-data" class="action-button" type="button">导出 JSON 备份</button>
+        <button id="import-data-button" class="action-button" type="button">导入备份</button>
+        <input id="import-data" type="file" accept="application/json,.json" hidden>
       </div>
       <div class="company-results"><span id="company-count">53 家公司</span><span>投递状态和入口类型保存在此浏览器</span></div>
       <div id="company-list" class="company-list" aria-live="polite"></div>
       <div id="company-empty" class="empty-state" hidden><strong>没有匹配公司</strong><span>调整筛选条件后再试。</span></div>
     </section>
+
+    <dialog id="add-company-dialog" class="add-company-dialog">
+      <form id="add-company-form" method="dialog">
+        <div class="dialog-heading"><div><p class="kicker">本地清单</p><h2>新增目标公司</h2></div><button class="dialog-close" type="button" aria-label="关闭">×</button></div>
+        <label>公司名称<input name="name" required maxlength="80" placeholder="例如：AI 初创团队"></label>
+        <label>分类<select name="category" required></select></label>
+        <label>城市<input name="city" required maxlength="80" placeholder="上海 / 北京"></label>
+        <label>关注方向<input name="focus" maxlength="120" placeholder="Agent、RL、后训练"></label>
+        <label>投递入口类型<select name="entryType" required><option>官网</option><option>飞书招聘页</option><option>邮箱直投</option><option>建议内推</option></select></label>
+        <label>投递链接<input name="url" required type="text" placeholder="https://… 或 mailto:hr@example.com"></label>
+        <p id="add-company-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions"><button class="action-button" type="button" id="cancel-add-company">取消</button><button class="action-button primary" type="submit">保存公司</button></div>
+      </form>
+    </dialog>
 
     <section class="sources"><div><h2>数据来源</h2><p>招聘官网 · 实习平台 · 高校就业网 · 公开校招仓库</p></div><p id="source-note">岗位链接会带你前往原始发布页。</p></section>
   </main>

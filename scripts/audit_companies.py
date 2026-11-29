@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 KEYWORDS = [
@@ -20,6 +20,7 @@ KEYWORDS = [
     "后训练", "post-training", "sft", "grpo", "具身智能", "大模型", "algorithm",
 ]
 USER_AGENT = "InternRadar-SourceAudit/1.0 (+public career-link checker)"
+HTTP = build_opener(HTTPRedirectHandler())
 
 
 class VisibleText(HTMLParser):
@@ -57,7 +58,17 @@ def parse_page(raw: bytes, charset: str):
     parser = VisibleText()
     parser.feed(text)
     body = re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
-    return " ".join(parser.title), body
+    return " ".join(parser.title), body, text
+
+
+def is_client_rendered(page: str, visible_text: str):
+    short_page = len(re.sub(r"\s+", "", visible_text)) < 180
+    client_markers = re.search(
+        r"id=[\"'](?:root|app|__next|__nuxt)[\"']|__NEXT_DATA__|data-reactroot|webpack|vite/client",
+        page,
+        re.IGNORECASE,
+    )
+    return short_page and bool(client_markers)
 
 
 def check_company(company, previous, checked_at):
@@ -71,13 +82,24 @@ def check_company(company, previous, checked_at):
     check_url = urlunsplit((parts.scheme, parts.netloc, parts.path, parts.query, ""))
     request = Request(check_url, headers={"User-Agent": USER_AGENT})
     try:
-        with urlopen(request, timeout=12) as response:
+        with HTTP.open(request, timeout=12) as response:
             status = response.status
-            title, body = parse_page(response.read(2_000_000), response.headers.get_content_charset())
+            title, body, page = parse_page(response.read(2_000_000), response.headers.get_content_charset())
             result["httpStatus"] = status
             result["finalUrl"] = response.geturl()
     except HTTPError as error:
-        result.update({"status": "invalid" if error.code in {404, 410} else "blocked", "httpStatus": error.code, "error": str(error.reason)})
+        if error.code in {404, 410} and urlsplit(check_url).hostname.endswith(".jobs.feishu.cn"):
+            # Feishu position detail pages can return 404 to non-browser clients.
+            status = "manual_check"
+        elif error.code in {404, 410}:
+            status = "invalid"
+        elif error.code in {301, 302, 303, 307, 308}:
+            status = "redirect_loop"
+        elif error.code in {401, 403, 429}:
+            status = "blocked"
+        else:
+            status = "error"
+        result.update({"status": status, "httpStatus": error.code, "error": str(error.reason)})
         return result
     except (URLError, TimeoutError, ValueError, OSError) as error:
         result.update({"status": "error", "error": f"{type(error).__name__}: {error}"})
@@ -86,7 +108,9 @@ def check_company(company, previous, checked_at):
     lowered = body.lower()
     result["status"] = "ok" if 200 <= status < 400 else "blocked"
     result["title"] = title[:180]
-    result["matchedKeywords"] = [word for word in KEYWORDS if word.lower() in lowered]
+    client_rendered = is_client_rendered(page, body)
+    result["renderMode"] = "client" if client_rendered else "server"
+    result["matchedKeywords"] = [] if client_rendered else [word for word in KEYWORDS if word.lower() in lowered]
     digest = hashlib.sha256(body[:120_000].encode("utf-8")).hexdigest()
     result["contentHash"] = digest
     old = previous.get(company["id"], {})
