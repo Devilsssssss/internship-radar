@@ -9,6 +9,7 @@
   {"id":"jd","name":"京东 / 京东云","category":"一线大厂 & 核心 AI 实验室","city":"北京 / 上海","entryType":"官网","url":"https://campus.jd.com/","focus":"大模型、Agent、供应链算法、推荐"},
   {"id":"netease","name":"网易 / 网易伏羲","category":"一线大厂 & 核心 AI 实验室","city":"杭州 / 上海 / 北京","entryType":"官网","url":"https://campus.163.com/","focus":"大模型、游戏 AI、强化学习、智能体"},
   {"id":"pdd","name":"拼多多","category":"一线大厂 & 核心 AI 实验室","city":"上海","entryType":"官网","url":"https://careers.pinduoduo.com/","focus":"大模型、推荐、搜索、广告算法"},
+  {"id":"ant-group","name":"蚂蚁集团 / 百灵","category":"一线大厂 & 核心 AI 实验室","city":"杭州 / 上海 / 北京 / 深圳","entryType":"官网","url":"https://talent.antgroup.com/campus/home","focus":"大模型、Agent、金融与医疗 AI、机器学习工程"},
 
   {"id":"minimax","name":"MiniMax","category":"大模型 & Agent 明星初创","city":"上海 / 北京","entryType":"官网","url":"https://www.minimax.cn/careers","focus":"大模型算法、后训练、Agent、机器学习系统"},
   {"id":"moonshot","name":"月之暗面 / Kimi","category":"大模型 & Agent 明星初创","city":"北京","entryType":"官网","url":"https://www.moonshot.cn/","focus":"大模型、Agent、推理、后训练"},
@@ -20,6 +21,12 @@
   {"id":"shengshu","name":"生数科技","category":"大模型 & Agent 明星初创","city":"北京","entryType":"官网","url":"https://www.shengshu-ai.com/","focus":"多模态大模型、视频生成、具身智能"},
   {"id":"modelbest","name":"面壁智能","category":"大模型 & Agent 明星初创","city":"北京","entryType":"官网","url":"https://www.modelbest.cn/","focus":"端侧大模型、智能体、模型压缩"},
   {"id":"siliconflow","name":"硅基流动","category":"大模型 & Agent 明星初创","city":"北京 / 上海","entryType":"官网","url":"https://siliconflow.cn/","focus":"大模型推理、模型服务、AI Infra"},
+  {"id":"infinigence","name":"无问芯穹","category":"大模型 & Agent 明星初创","city":"上海 / 北京","entryType":"飞书招聘页","url":"https://infinigence.jobs.feishu.cn/","focus":"大模型微调、Agent 评测、推理优化、AI Infra"},
+  {"id":"liblib","name":"LiblibAI / 哩布哩布","category":"大模型 & Agent 明星初创","city":"上海 / 北京","entryType":"官网","url":"https://www.liblib.art/us/joinus","focus":"生成式 AI、Agent 算法、强化学习、图像生成"},
+  {"id":"lumicross","name":"光启无界 / Lumicross","category":"大模型 & Agent 明星初创","city":"上海 / 远程","entryType":"官网","url":"https://lumicross.ai/zh/careers","focus":"大模型应用、Agent 工作流、产品工程"},
+  {"id":"datagrand","name":"达观数据","category":"大模型 & Agent 明星初创","city":"上海","entryType":"官网","url":"https://datagrand.com/join-us/","focus":"自然语言处理、文档智能、检索与大模型应用"},
+  {"id":"deeplang","name":"深言科技 / DeepLang","category":"大模型 & Agent 明星初创","city":"北京","entryType":"飞书招聘页","url":"https://deeplang.jobs.feishu.cn/","focus":"语言模型、自然语言处理、AI 写作与知识检索"},
+  {"id":"kunlun","name":"昆仑万维 / 天工","category":"大模型 & Agent 明星初创","city":"北京","entryType":"官网","url":"https://www.kunlun.com/html/join/","focus":"大模型、多模态生成、AI 搜索与应用"},
 
   {"id":"msra","name":"微软亚洲研究院 MSRA","category":"外企 & 新型研发机构","city":"北京 / 上海","entryType":"官网","url":"https://www.microsoft.com/en-us/research/lab/microsoft-research-asia/","focus":"大模型、机器学习、强化学习、具身智能"},
   {"id":"nvidia","name":"NVIDIA 英伟达","category":"外企 & 新型研发机构","city":"上海 / 北京 / 深圳","entryType":"官网","url":"https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite","focus":"生成式 AI、机器人、自动驾驶、AI Infra"},
@@ -29,6 +36,9 @@
   {"id":"fudan-teai","name":"复旦大学可信具身智能研究院","category":"外企 & 新型研发机构","city":"上海","entryType":"官网","url":"https://teai.fudan.edu.cn/","focus":"具身智能、多模态模型、机器人学习"},
   {"id":"baai","name":"北京智源人工智能研究院","category":"外企 & 新型研发机构","city":"北京","entryType":"官网","url":"https://www.baai.ac.cn/","focus":"大模型、强化学习、多模态、具身智能"},
   {"id":"sjtu-ai","name":"上海交通大学人工智能研究院","category":"外企 & 新型研发机构","city":"上海","entryType":"官网 / 邮箱直投","url":"https://ai.sjtu.edu.cn/","focus":"大模型、机器人、智能计算、交叉研究"},
+  {"id":"apple","name":"Apple 苹果","category":"外企 & 新型研发机构","city":"上海","entryType":"官网","url":"https://jobs.apple.com/en-us/search?location=china-CHNC&team=tirocini-STDNT-INTRN","focus":"机器学习、端侧 AI、计算机视觉、实习岗位"},
+  {"id":"amd","name":"AMD 超威半导体","category":"外企 & 新型研发机构","city":"上海","entryType":"官网","url":"https://www.amd.com/en/corporate/careers/student-programs.html","focus":"GPU、AI 计算、编译器与算子优化"},
+  {"id":"intel","name":"Intel 英特尔","category":"外企 & 新型研发机构","city":"上海","entryType":"官网","url":"https://jobs.intel.com/","focus":"AI 软件、深度学习推理、硬件加速"},
 
   {"id":"xiaohongshu","name":"小红书","category":"练手中厂 & 垂直赛道","city":"上海 / 北京","entryType":"官网","url":"https://job.xiaohongshu.com/campus","focus":"大模型后训练、Agent、搜索、推荐、广告算法"},
   {"id":"bilibili","name":"哔哩哔哩","category":"练手中厂 & 垂直赛道","city":"上海","entryType":"官网","url":"https://jobs.bilibili.com/","focus":"大模型、推荐、搜索、视频理解"},
@@ -46,6 +56,12 @@
   {"id":"horizon","name":"地平线机器人","category":"练手中厂 & 垂直赛道","city":"北京 / 上海","entryType":"官网","url":"https://horizon-campus.hotjob.cn/","focus":"智能驾驶、机器人、大模型、AI 芯片"},
   {"id":"momenta","name":"Momenta","category":"练手中厂 & 垂直赛道","city":"上海 / 苏州 / 北京","entryType":"官网","url":"https://www.momenta.ai/","focus":"自动驾驶、多模态大模型、强化学习"},
   {"id":"tars","name":"它石智航","category":"练手中厂 & 垂直赛道","city":"上海","entryType":"飞书招聘页","url":"https://tarsrobot.jobs.feishu.cn/021343","focus":"具身世界模型、机器人操作、Real2Sim"},
+  {"id":"agibot","name":"智元机器人 / AGIBOT","category":"练手中厂 & 垂直赛道","city":"上海 / 深圳","entryType":"飞书招聘页","url":"https://agirobot.jobs.feishu.cn/internrecruitment/position","focus":"具身大模型、VLA、机器人学习与训练系统"},
+  {"id":"seer-group","name":"仙工智能 / SEER","category":"练手中厂 & 垂直赛道","city":"上海 / 杭州","entryType":"飞书招聘页","url":"https://seer-group.jobs.feishu.cn/campus/","focus":"Agent 开发、具身数据管线、运动控制与强化学习"},
+  {"id":"intsig","name":"合合信息","category":"练手中厂 & 垂直赛道","city":"上海","entryType":"官网","url":"https://intsig.zhiye.com/campus","focus":"文档理解、多模态视觉、OCR、AI 产品工程"},
+  {"id":"metax","name":"沐曦股份 / MetaX","category":"练手中厂 & 垂直赛道","city":"上海","entryType":"官网","url":"https://www.metax-tech.com/join","focus":"GPU、训推加速、算子与编译器"},
+  {"id":"galaxea","name":"星海图 / Galaxea AI","category":"练手中厂 & 垂直赛道","city":"北京 / 苏州 / 深圳","entryType":"官网","url":"https://galaxea.zhiye.com/intern","focus":"VLA、机器人学习、具身数据与模型部署"},
+  {"id":"qcraft","name":"轻舟智航 / QCraft","category":"练手中厂 & 垂直赛道","city":"北京 / 苏州","entryType":"官网","url":"https://www.qcraft.ai/careers","focus":"自动驾驶、端到端模型、规控、物理 AI"},
 
   {"id":"fourier","name":"傅利叶智能","category":"早期小厂 / 种子团队","city":"上海","entryType":"官网","url":"https://www.fftai.com/","focus":"人形机器人、康复机器人、具身智能"},
   {"id":"unitree","name":"宇树科技","category":"早期小厂 / 种子团队","city":"杭州","entryType":"官网","url":"https://www.unitree.com/","focus":"人形机器人、运动控制、强化学习"},
@@ -55,5 +71,16 @@
   {"id":"deeproute","name":"元戎启行","category":"早期小厂 / 种子团队","city":"深圳 / 上海","entryType":"官网","url":"https://www.deeproute.ai/careers","focus":"自动驾驶、大模型、强化学习"},
   {"id":"pony","name":"小马智行","category":"早期小厂 / 种子团队","city":"北京 / 上海 / 广州","entryType":"官网","url":"https://pony.ai/careers","focus":"自动驾驶、世界模型、强化学习"},
   {"id":"weride","name":"文远知行","category":"早期小厂 / 种子团队","city":"广州 / 北京 / 上海","entryType":"官网","url":"https://www.weride.ai/careers","focus":"自动驾驶、多模态、具身智能"},
-  {"id":"robosense","name":"速腾聚创","category":"早期小厂 / 种子团队","city":"深圳 / 上海","entryType":"官网","url":"https://www.robosense.ai/","focus":"机器人感知、具身智能、三维视觉"}
+  {"id":"robosense","name":"速腾聚创","category":"早期小厂 / 种子团队","city":"深圳 / 上海","entryType":"官网","url":"https://www.robosense.ai/","focus":"机器人感知、具身智能、三维视觉"},
+  {"id":"noematrix","name":"穹彻智能 / Noematrix","category":"早期小厂 / 种子团队","city":"上海","entryType":"官网","url":"https://www.noematrix.ai/join-us","focus":"具身算法、强化学习、模仿学习、机器人操作"},
+  {"id":"action-intelligence","name":"Action Intelligence","category":"早期小厂 / 种子团队","city":"上海 / 北京","entryType":"官网","url":"https://www.action-intelligence.ai/join-us/","focus":"世界动作模型、具身预训练与后训练、模型评测"},
+  {"id":"sunnymist","name":"晴岚视界 / Sunnymist World","category":"早期小厂 / 种子团队","city":"上海","entryType":"官网","url":"https://www.sunnymist.world/careers/","focus":"具身数据、视觉语言模型、三维视觉与部署"},
+  {"id":"dexmal","name":"原力灵机 / Dexmal","category":"早期小厂 / 种子团队","city":"北京 / 重庆","entryType":"飞书招聘页","url":"https://dexmal-inc.jobs.feishu.cn/","focus":"具身大模型、具身开发平台、机器人系统"},
+  {"id":"x-square-robot","name":"自变量机器人 / X Square Robot","category":"早期小厂 / 种子团队","city":"深圳 / 北京","entryType":"官网","url":"https://x2robot.com/join","focus":"具身基础模型、仿真、训练评测与真机部署"},
+  {"id":"robot-era","name":"星动纪元 / Robot Era","category":"早期小厂 / 种子团队","city":"北京","entryType":"飞书招聘页","url":"https://k0fqxcszc9.jobs.feishu.cn/","focus":"人形机器人、具身智能、全身控制"},
+  {"id":"ai2robotics","name":"智平方 / AI² Robotics","category":"早期小厂 / 种子团队","city":"深圳","entryType":"官网","url":"https://ai2robotics.com/joinus/","focus":"具身大模型、全身 VLA、自主操作"},
+  {"id":"spirit-ai","name":"千寻智能 / Spirit AI","category":"早期小厂 / 种子团队","city":"杭州 / 北京","entryType":"飞书招聘页","url":"https://nwd4iy9rd2s.jobs.feishu.cn/campusofSpiritAI","focus":"具身基座模型、VLA、机器人模仿学习"},
+  {"id":"linkerhand","name":"灵心巧手 / Linkerbot","category":"早期小厂 / 种子团队","city":"北京","entryType":"邮箱直投","url":"https://www.linkerhand.com/about/contact/","email":"hr@linkerbot.cn","focus":"灵巧手、具身操作、机器人软硬件"},
+  {"id":"limx","name":"逐际动力 / LimX Dynamics","category":"早期小厂 / 种子团队","city":"深圳","entryType":"官网","url":"https://career.limxdynamics.com/index/position/list","focus":"人形机器人、运动控制、具身学习"},
+  {"id":"deep-robotics","name":"云深处科技 / DEEP Robotics","category":"早期小厂 / 种子团队","city":"杭州","entryType":"官网","url":"https://www.deeprobotics.cn/join_us.html","focus":"四足与人形机器人、运动控制、感知算法"}
 ]
