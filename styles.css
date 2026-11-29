@@ -117,6 +117,7 @@ select {
 .company-controls .company-note-field { grid-column: 1 / -1; }
 .company-url-field.invalid input { border-color: #b85441; background: #fff9f7; }
 .url-error { display: block; margin-top: 4px; color: #a34b38; font-size: 9px; }
+.url-error[hidden] { display: none; }
 .company-apply[aria-disabled="true"] { color: #9a6259; pointer-events: none; }
 .company-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 11px; padding-top: 9px; border-top: 1px solid #edf0eb; }
 .company-apply { color: var(--deep); text-decoration: none; font-size: 10px; font-weight: 700; }
