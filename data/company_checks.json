@@ -461,15 +461,8 @@
     "name": "哔哩哔哩",
     "url": "https://jobs.bilibili.com/",
     "checkedAt": "2026-11-29",
-    "httpStatus": 200,
-    "finalUrl": "https://jobs.bilibili.com/",
-    "status": "ok",
-    "title": "哔哩哔哩-招聘",
-    "renderMode": "client",
-    "matchedKeywords": [],
-    "contentHash": "b29b139883dd46aa19099da061b93f64946dd31b059c916a81b1504407ceba8a",
-    "contentChanged": false,
-    "newKeywords": []
+    "status": "error",
+    "error": "URLError: <urlopen error timed out>"
   },
   {
     "id": "mihoyo",
@@ -780,7 +773,7 @@
       "intern"
     ],
     "contentHash": "08075b3cf0d20a0546601e3bdc791f94de260f63332200a7f27f9a05964df821",
-    "contentChanged": true,
+    "contentChanged": false,
     "newKeywords": []
   },
   {
