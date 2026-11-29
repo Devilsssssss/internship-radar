@@ -196,8 +196,15 @@ function renderProgress() {
 }
 
 function renderCompanyTabs() {
+  const categoryLabels = {
+    "一线大厂 & 核心 AI 实验室": "一线大厂",
+    "大模型 & Agent 明星初创": "明星初创",
+    "外企 & 新型研发机构": "外企与研究院",
+    "练手中厂 & 垂直赛道": "练手中厂",
+    "早期小厂 / 种子团队": "早期初创"
+  };
   const categories = [...new Set(state.companies.map((company) => company.category))];
-  const tabs = [{ value: "all", label: "全部" }, ...categories.map((category) => ({ value: category, label: category.replace(" & 核心 AI 实验室", "").replace("大模型 & Agent ", "").replace("外企 & 新型研发机构", "外企与研究院").replace("练手中厂 & ", "").replace("早期小厂 / ", "") }))];
+  const tabs = [{ value: "all", label: "全部" }, ...categories.map((category) => ({ value: category, label: categoryLabels[category] || category }))];
   const container = document.querySelector("#company-tabs");
   container.replaceChildren(...tabs.map((tab) => {
     const count = tab.value === "all" ? state.companies.length : state.companies.filter((company) => company.category === tab.value).length;
