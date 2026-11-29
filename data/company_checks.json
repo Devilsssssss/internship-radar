@@ -597,15 +597,8 @@
     "name": "小红书",
     "url": "https://job.xiaohongshu.com/campus",
     "checkedAt": "2026-11-29",
-    "httpStatus": 200,
-    "finalUrl": "https://job.xiaohongshu.com/campus",
-    "status": "ok",
-    "title": "小红书",
-    "renderMode": "client",
-    "matchedKeywords": [],
-    "contentHash": "d26c6a08a591011a3bf644f19678e44e102f8303afe1c15447109b24dc70d58f",
-    "contentChanged": false,
-    "newKeywords": []
+    "status": "error",
+    "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
     "id": "bilibili",
