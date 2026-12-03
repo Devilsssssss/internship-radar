@@ -1,0 +1,98 @@
+[
+  {
+    "id": "interview-public-bytedance-feishu-agent-20261130",
+    "kind": "collected",
+    "companyId": "bytedance",
+    "companyName": "字节跳动 / Seed",
+    "directions": ["Agent", "后训练", "RL", "手撕"],
+    "questions": "2026-11-30｜飞书 Agent 算法岗，一面、二面。公开记录提到：实操训练的基座模型规模和 GPU 配置；GRPO 训练监控指标及异常诊断；Skill 持续迭代与质量评估；Agent 交付校验和容错；手撕两个有序数组第 K 小元素。",
+    "notes": "牛客公开原帖的题目摘要。复习时可重点准备训练指标、Agent 评测与迭代治理。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/a20d6222f7dd41e28cf6bb6a96d11ab8",
+    "updatedAt": "2026-11-30T12:00:00.000Z"
+  },
+  {
+    "id": "interview-public-tencent-post-training-20261011",
+    "kind": "collected",
+    "companyId": "tencent",
+    "companyName": "腾讯 / 混元",
+    "directions": ["后训练", "RL", "大模型工程"],
+    "questions": "2026-10-11｜CSIG 后训练日常实习，一面、二面。涉及 SFT 与 RL 的业务场景、训练数据 Pipeline、奖励与熵/KL 监控、PPO/GRPO 细节及 Actor/Critic/Reward Model 分工，也问到 KV Cache、vLLM 与 SGLang、稀疏 Attention、量化和模型效果归因。",
+    "notes": "来自牛客公开面经原帖，覆盖后训练、推理与 VLM。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/6670c6dd7f654332b933d0c04e9b9631",
+    "updatedAt": "2026-10-11T12:00:00.000Z"
+  },
+  {
+    "id": "interview-public-nio-post-training-20260827",
+    "kind": "collected",
+    "companyId": "nio",
+    "companyName": "蔚来",
+    "directions": ["后训练", "大模型工程"],
+    "questions": "2026-08-27｜大模型后训练算法实习，一面、二面。重点包括训练项目背景、数据清洗与治理、人工轨迹对后训练的价值、训练问题排查、相对基座模型的能力评估、细粒度坏例分析，以及如何将评测结果转化为迭代方案。",
+    "notes": "来自牛客公开面经原帖。问题偏项目复盘和数据/评测闭环。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/9472977e4b2642d4af7a73fbfcec0eb8",
+    "updatedAt": "2026-08-27T12:00:00.000Z"
+  },
+  {
+    "id": "interview-public-didi-llm-20260829",
+    "kind": "collected",
+    "companyId": "",
+    "companyName": "滴滴",
+    "directions": ["RL", "Agent", "后训练", "大模型工程", "手撕"],
+    "questions": "2026-08-29｜大模型算法实习，一面、二面。RL 题涉及 PPO 与 GRPO、GRPO 不使用 Value Model 的原因、DAPO/GSPO 和训练初期不收敛；Agent 题涉及多轮任务记忆与自我改进；另有 Transformer 复杂度、vLLM/KV Cache、LoRA/QLoRA 和分类样本不均衡。",
+    "notes": "来自牛客公开面经原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/fa913116ceca495eb899fbdba189c531",
+    "updatedAt": "2026-08-29T12:00:00.000Z"
+  },
+  {
+    "id": "interview-public-alibaba-agent-20260610",
+    "kind": "collected",
+    "companyId": "alibaba",
+    "companyName": "阿里巴巴 / 通义",
+    "directions": ["Agent", "大模型工程"],
+    "questions": "2026-06-10｜Agent 面经。题目包括 Agent 幻觉与误调用工具的治理、Agent 评测指标、主 Agent 任务拆解与 Prompt 策略、子 Agent 间上下文传递、ReAct 的机制与优缺点、Function Calling 流程及异常 JSON 修复、多 Agent 协作模式，以及长文档 RAG 方案设计。",
+    "notes": "来自牛客公开面经原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/6b9dff54e53642efb6df764342569724",
+    "updatedAt": "2026-06-10T12:00:00.000Z"
+  },
+  {
+    "id": "interview-public-ant-agent-20261022",
+    "kind": "collected",
+    "companyId": "",
+    "companyName": "蚂蚁集团",
+    "directions": ["Agent", "大模型工程"],
+    "questions": "2026-10-22｜AI Agent 应用工程师面经。围绕代表性 Agent 项目与落地效果、Markdown 记忆和 RAG 的差异、多 Agent 与 Workflow 的取舍、无人审核场景下的执行稳定性、工具调用原理与选型展开。",
+    "notes": "来自牛客公开面经原帖。另有 MCP、失败重试/降级、任务调度、KV Cache 和手撕栈等延伸题。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/665333fc21e249579b34fdf3f87c1592",
+    "updatedAt": "2026-10-22T12:00:00.000Z"
+  },
+  {
+    "id": "interview-public-tencent-rl-20261009",
+    "kind": "collected",
+    "companyId": "tencent",
+    "companyName": "腾讯 / 混元",
+    "directions": ["RL", "后训练", "手撕"],
+    "questions": "2026-10-09｜WXG 大模型算法暑期实习面经。围绕论文和强化学习考察 GRPO、PPO、Reward Model 与 MDP；另问 BF16/FP16/FP32、LoRA 与量化、手撕 PPO、估算 SFT 参数量和显存利用率、链表相交，以及小模型强化学习训练的改动。",
+    "notes": "来自牛客公开面经原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/8a9a4c7bd9ef4a22982b30874339c926",
+    "updatedAt": "2026-10-09T12:00:00.000Z"
+  },
+  {
+    "id": "interview-public-baidu-llm-20260115",
+    "kind": "collected",
+    "companyId": "baidu",
+    "companyName": "百度 / 文心",
+    "directions": ["后训练", "大模型工程", "手撕"],
+    "questions": "2026-01-15｜文心代码大模型算法实习一面。包含表格数据分析与 RAG 检索设计、模型输出评估、预训练和后训练的区别、SFT/Freeze/LoRA、MHA/GQA/MLA、ZeRO 显存优化、推理能力数据构造，以及正整数拆分最大乘积手撕。",
+    "notes": "来自牛客公开面经原帖。原帖也记录了候选人答题中的误区，可用来练习辨析和追问。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/discuss/841325970928697344",
+    "updatedAt": "2026-01-15T12:00:00.000Z"
+  }
+]

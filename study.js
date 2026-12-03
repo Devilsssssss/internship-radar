@@ -469,3 +469,23 @@ fetch("data/questions.json?v=1")
   })
   .catch(() => { study.seedStatus = "unavailable"; })
   .finally(renderQuestions);
+
+fetch("data/interviews.json?v=1")
+  .then((response) => {
+    if (!response.ok) throw new Error("公开面经未载入");
+    return response.json();
+  })
+  .then((interviews) => {
+    if ((state.personal.publicInterviewSeedVersion || 0) >= 1) return;
+    const knownIds = new Set(state.personal.interviews.map(({ id }) => id));
+    const additions = interviews.filter((record) => !knownIds.has(record.id));
+    if (!savePersonalData({
+      ...state.personal,
+      interviews: [...state.personal.interviews, ...additions],
+      publicInterviewSeedVersion: 1
+    })) return;
+    populateCompanyFilter();
+    renderInterviews();
+    renderCompanies();
+  })
+  .catch(() => {});
