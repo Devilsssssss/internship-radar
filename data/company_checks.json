@@ -90,7 +90,7 @@
       "大模型"
     ],
     "contentHash": "bba610de960019fcae814bd9dafcfb3e4174cddbf8ae40edf477c90a9c74063a",
-    "contentChanged": true,
+    "contentChanged": false,
     "newKeywords": []
   },
   {
@@ -275,11 +275,7 @@
     ],
     "contentHash": "6fa22cc50f4c201eeee0b574a680b778f67760154f2c79d589149b72017061ae",
     "contentChanged": false,
-    "newKeywords": [
-      "agent",
-      "智能体",
-      "大模型"
-    ]
+    "newKeywords": []
   },
   {
     "id": "shengshu",
@@ -553,7 +549,7 @@
       "agent"
     ],
     "contentHash": "44db501fe8697a710480b4cf865ff5290bb3db722aec982a311ac592b5bf39a5",
-    "contentChanged": true,
+    "contentChanged": false,
     "newKeywords": []
   },
   {
@@ -587,15 +583,8 @@
     "name": "小红书",
     "url": "https://job.xiaohongshu.com/campus",
     "checkedAt": "2026-12-03",
-    "httpStatus": 200,
-    "finalUrl": "https://job.xiaohongshu.com/campus",
-    "status": "ok",
-    "title": "小红书",
-    "renderMode": "client",
-    "matchedKeywords": [],
-    "contentHash": "d26c6a08a591011a3bf644f19678e44e102f8303afe1c15447109b24dc70d58f",
-    "contentChanged": false,
-    "newKeywords": []
+    "status": "error",
+    "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
   },
   {
     "id": "bilibili",
@@ -937,7 +926,7 @@
       "intern"
     ],
     "contentHash": "462edbd4034b62c0ab197a00085bfc9ad6d4b9f684bf61454a8814dcb554a00f",
-    "contentChanged": true,
+    "contentChanged": false,
     "newKeywords": []
   },
   {
@@ -1107,7 +1096,7 @@
       "大模型"
     ],
     "contentHash": "4ce3085f851cc48a22ec3e3bdc6feb09f06712c8f9d53fdaf86ab1498b5e0717",
-    "contentChanged": true,
+    "contentChanged": false,
     "newKeywords": []
   },
   {
