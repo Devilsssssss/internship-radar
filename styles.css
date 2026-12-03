@@ -163,6 +163,11 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .study-segments button[aria-pressed="true"] { border-color: #9eb3a4; background: #e6eee4; color: var(--deep); font-weight: 600; }
 .study-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .study-count { margin: 13px 0; color: var(--muted); font-size: 12px; }
+.question-progress { display: grid; grid-template-columns: minmax(0, 1fr) minmax(90px, 180px); align-items: center; gap: 14px; margin: 17px 0 4px; padding: 11px 13px; border: 1px solid var(--rule); border-left: 3px solid #65836f; border-radius: 6px; background: #f3f5ef; }
+.question-progress-copy { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 15px; color: var(--muted); font-size: 12px; }
+.question-progress-copy strong { color: var(--deep); font-size: 13px; }
+.question-progress-track { height: 7px; overflow: hidden; border-radius: 20px; background: #dfe6dd; }
+.question-progress-track span { display: block; height: 100%; border-radius: inherit; background: #55765f; transition: width 180ms ease-out; }
 .interview-list { display: grid; gap: 19px; }
 .interview-group { min-width: 0; border-top: 2px solid #8ea79a; }
 .interview-group > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; padding: 12px 2px 8px; }
@@ -183,14 +188,22 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .record-footer select { height: 33px; min-width: 92px; font-size: 12px; }
 .question-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 12px; }
 .question-list > .empty-state { grid-column: 1 / -1; }
+.question-categories { margin-top: 13px; }
+.question-categories button { display: inline-flex; align-items: center; gap: 7px; }
+.question-categories button:disabled { opacity: .48; cursor: default; }
+.category-count { display: inline-grid; min-width: 19px; height: 19px; place-items: center; padding: 0 4px; border-radius: 10px; background: rgba(42, 72, 56, .08); color: var(--deep); font-size: 11px; font-variant-numeric: tabular-nums; }
 .question-card summary { position: relative; display: block; padding: 0 23px 0 0; list-style: none; cursor: pointer; }
 .question-card summary::-webkit-details-marker { display: none; }
 .question-card summary::after { position: absolute; top: 3px; right: 2px; content: "+"; color: var(--deep); font-size: 20px; line-height: 1; }
 .question-card details[open] summary::after { content: "−"; }
 .question-card summary:hover .question-title { color: var(--deep); }
 .question-title { display: block; margin-top: 8px; min-height: 1.55em; font-size: 16px; line-height: 1.55; font-weight: 700; }
+.answer-hint { display: block; margin-top: 7px; color: var(--muted); font-size: 11px; }
+.question-answer-toggle[open] .answer-hint { display: none; }
 .question-answer { margin-top: 12px; padding-top: 1px; border-top: 1px solid var(--rule); }
-.question-note { display: block; margin-top: 9px; color: var(--muted); font-size: 12px; }
+.question-note { margin-top: 9px; padding-top: 8px; border-top: 1px solid #e8ece6; color: var(--muted); font-size: 12px; }
+.question-note summary { width: fit-content; padding-right: 20px; color: var(--deep); }
+.question-note summary::after { top: 7px; font-size: 16px; }
 .question-note textarea, .study-fields :is(input:not([type="checkbox"]), textarea) { display: block; width: 100%; margin-top: 5px; padding: 7px 9px; border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--ink); font: inherit; line-height: 1.5; }
 .question-note textarea, .study-fields textarea { resize: vertical; }
 .study-dialog { width: min(680px, calc(100vw - 28px)); max-height: 90vh; padding: 21px; border-radius: 10px; }
@@ -217,6 +230,7 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
   .backup-actions { grid-column: 2; grid-row: 1; }
   .study-heading { padding-top: 24px; }
   .study-filters .select-wrap { flex: 1 1 120px; }
+  .question-progress { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (max-width: 460px) {
   h1 { font-size: 36px; }

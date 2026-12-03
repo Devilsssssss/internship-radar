@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=study-1">
+  <link rel="stylesheet" href="styles.css?v=study-2">
 </head>
 <body>
   <header class="topbar">
@@ -87,9 +87,10 @@
 
     <section id="questions" class="study-panel" role="tabpanel" aria-labelledby="tab-questions" hidden>
       <header class="study-heading">
-        <div><h1>高频八股 &amp; 手撕</h1><p>先尝试口述或手写，再翻开参考答案和追问。</p></div>
-        <button id="add-question" class="action-button primary" type="button" aria-haspopup="dialog">新增题卡</button>
+        <div><h1>高频八股 &amp; 手撕</h1><p>先口述或动手写，再展开答案。掌握度和自测记录会自动保存。</p></div>
+        <div class="study-actions"><button id="random-question" class="action-button" type="button">抽一题</button><button id="add-question" class="action-button primary" type="button" aria-haspopup="dialog">新增题卡</button></div>
       </header>
+      <div id="question-progress" class="question-progress" aria-label="题库掌握进度"></div>
       <div id="question-categories" class="study-segments question-categories" role="group" aria-label="题卡分类"></div>
       <div class="study-filters" role="group" aria-label="题卡筛选">
         <label class="search-box"><span class="sr-only">搜索题卡</span><span aria-hidden="true">⌕</span><input id="question-search" type="search" placeholder="搜题目、知识点或笔记"></label>
@@ -131,7 +132,7 @@
     <p id="board-feedback" class="board-feedback" role="status" hidden></p>
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
-  <script src="app.js?v=study-1" defer></script>
-  <script src="study.js?v=study-1" defer></script>
+  <script src="app.js?v=study-2" defer></script>
+  <script src="study.js?v=study-2" defer></script>
 </body>
 </html>

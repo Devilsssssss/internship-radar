@@ -10,7 +10,7 @@ const studyFields = {
   collected: { questions: "核心题目列表", notes: "个人笔记" },
   question: { answer: "参考答案要点", followups: "常见深挖追问" }
 };
-const study = { view: "review", category: "", seeds: [], seedStatus: "loading", editor: null };
+const study = { view: "review", category: "", seeds: [], filteredQuestions: [], seedStatus: "loading", editor: null };
 const get = (id) => document.getElementById(id);
 const mainTabs = [...get("main-tabs").querySelectorAll("[role=tab]")];
 
@@ -197,23 +197,31 @@ function renderQuestions() {
   const list = [...study.seeds, ...state.personal.customQuestions];
   const query = get("question-search").value;
   const level = get("question-mastery").value;
-  const openCards = new Set([...get("question-list").querySelectorAll("details[open]")].map((card) => card.dataset.question));
-  for (const button of get("question-categories").querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(button.dataset.questionCategory === study.category));
-  }
+  const openCards = new Set([...get("question-list").querySelectorAll("details[data-question][open]")].map((card) => card.dataset.question));
+  const openNotes = new Set([...get("question-list").querySelectorAll("details[data-question-note][open]")].map((card) => card.dataset.questionNote));
+  const counts = Object.fromEntries(masteryLevels.map((mastery) => [mastery, 0]));
+  for (const card of list) counts[state.personal.questionPrefs[card.id]?.mastery || "未看"]++;
+  const mastered = list.length ? Math.round(counts["已掌握"] / list.length * 100) : 0;
+  get("question-progress").innerHTML = `<div class="question-progress-copy"><strong>${list.length} 道题</strong><span>未看 ${counts["未看"]}</span><span>模糊 ${counts["模糊"]}</span><span>已掌握 ${counts["已掌握"]}</span></div><div class="question-progress-track" role="img" aria-label="${mastered}% 已掌握"><span style="width:${mastered}%"></span></div>`;
+  get("question-categories").innerHTML = [["", "全部"], ...questionCategories.map((category) => [category, category])]
+    .map(([value, label]) => {
+      const count = value ? list.filter((card) => card.category === value).length : list.length;
+      return `<button type="button" data-question-category="${escapeHtml(value)}" aria-pressed="${value === study.category}"${count ? "" : " disabled"}>${escapeHtml(label)}<span class="category-count">${count}</span></button>`;
+    }).join("");
   const filtered = list.filter((card) => {
     const { mastery = "未看", note = "" } = state.personal.questionPrefs[card.id] || {};
     const matchesLevel = !level || (level === "unmastered" ? mastery !== "已掌握" : mastery === level);
     return matchesLevel && (!study.category || study.category === card.category) &&
       searchMatches(query, [card.title, card.category, card.answer, card.followups, note]);
   });
+  study.filteredQuestions = filtered;
   get("question-count").textContent = `显示 ${filtered.length} / ${list.length} 道题`;
   const empty = { loading: "正在载入种子题库…", unavailable: "种子题库载入失败，刷新后可重试。", ready: "没有匹配题卡，试试其他筛选条件。" };
   get("question-list").innerHTML = filtered.map((card) => {
     const { mastery = "未看", note = "" } = state.personal.questionPrefs[card.id] || {};
     return `<article class="question-card">
-      <details data-question="${card.id}" ${openCards.has(card.id) ? "open" : ""}>
-        <summary><span class="tag city">${escapeHtml(card.category)}</span><span class="question-title">${escapeHtml(card.title)}</span></summary>
+      <details class="question-answer-toggle" data-question="${card.id}" ${openCards.has(card.id) ? "open" : ""}>
+        <summary><span class="tag city">${escapeHtml(card.category)}</span><span class="question-title">${escapeHtml(card.title)}</span><span class="answer-hint">展开答案与追问</span></summary>
         <div class="question-answer">
           ${studyContent("参考答案要点", card.answer)}
           ${studyContent("常见深挖追问", card.followups)}
@@ -223,13 +231,14 @@ function renderQuestions() {
         <label>掌握度 <select data-question-level="${card.id}">${optionMarkup(masteryLevels, mastery)}</select></label>
         ${card.id.startsWith("question-") ? `<button type="button" class="action-button" data-edit-question="${card.id}">编辑</button>` : ""}
       </div>
-      <label class="question-note">个人笔记<textarea rows="2" data-question-note="${card.id}" placeholder="记下易错点或自己的解法">\n${escapeHtml(note)}</textarea></label>
+      <details class="question-note" data-question-note="${card.id}" ${openNotes.has(card.id) || note ? "open" : ""}>
+        <summary>${note ? "自测记录与个人笔记 · 已记录" : "添加自测记录或个人笔记"}</summary>
+        <textarea rows="3" data-question-note-input="${card.id}" aria-label="${escapeHtml(card.title)}的自测记录与个人笔记" placeholder="先写自己的解释、代码思路或易错点">${escapeHtml(note)}</textarea>
+      </details>
     </article>`;
   }).join("") || `<div class="empty-state"><strong>${empty[study.seedStatus]}</strong></div>`;
 }
 
-get("question-categories").innerHTML = [["", "全部"], ...questionCategories.map((category) => [category, category])]
-  .map(([value, label]) => `<button type="button" data-question-category="${escapeHtml(value)}" aria-pressed="false">${escapeHtml(label)}</button>`).join("");
 get("question-categories").addEventListener("click", (event) => {
   const button = event.target.closest("[data-question-category]");
   if (!button) return;
@@ -238,6 +247,17 @@ get("question-categories").addEventListener("click", (event) => {
 });
 get("question-search").addEventListener("input", renderQuestions);
 get("question-mastery").addEventListener("change", renderQuestions);
+get("random-question").addEventListener("click", () => {
+  if (!study.filteredQuestions.length) {
+    showFeedback("当前筛选没有可抽取的题目。", true);
+    return;
+  }
+  const card = study.filteredQuestions[Math.floor(Math.random() * study.filteredQuestions.length)];
+  const details = get("question-list").querySelector(`[data-question="${card.id}"]`);
+  details.open = false;
+  details.scrollIntoView({ behavior: "smooth", block: "center" });
+  details.querySelector("summary")?.focus();
+});
 
 function saveQuestionPref(id, key, value) {
   const questionPrefs = state.personal.questionPrefs;
@@ -245,8 +265,11 @@ function saveQuestionPref(id, key, value) {
 }
 
 get("question-list").addEventListener("input", (event) => {
-  const note = event.target.closest("[data-question-note]");
-  if (note) saveQuestionPref(note.dataset.questionNote, "note", note.value);
+  const note = event.target.closest("[data-question-note-input]");
+  if (!note) return;
+  saveQuestionPref(note.dataset.questionNoteInput, "note", note.value);
+  note.closest(".question-note").querySelector("summary").textContent = note.value.trim()
+    ? "自测记录与个人笔记 · 已记录" : "添加自测记录或个人笔记";
 });
 get("question-list").addEventListener("change", (event) => {
   const select = event.target.closest("[data-question-level]");
