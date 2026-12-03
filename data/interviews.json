@@ -94,5 +94,397 @@
     "mastery": "未看",
     "sourceUrl": "https://www.nowcoder.com/discuss/841325970928697344",
     "updatedAt": "2026-01-15T12:00:00.000Z"
+  },
+  {
+    "id": "interview-public-xiaohongshu-multimodal",
+    "kind": "collected",
+    "companyId": "xiaohongshu",
+    "companyName": "小红书",
+    "directions": [
+      "Agent",
+      "后训练",
+      "RL",
+      "多模态",
+      "手撕"
+    ],
+    "questions": "多模态算法日常实习\n• 结合项目解释 Agent 和强化学习的技术选型。\n• 比较 PPO、DPO、GRPO 的训练信号及适用任务。\n• 解释 GAE 中的折扣与平滑参数，以及 Monte Carlo 和 TD 的偏差与方差。\n• 代码题涉及二分查找。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/af39cddf1c2d40738269b866cb7bc776",
+    "updatedAt": "2026-08-17T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-xiaohongshu-base-posttrain",
+    "kind": "collected",
+    "companyId": "xiaohongshu",
+    "companyName": "小红书",
+    "directions": [
+      "后训练",
+      "RL",
+      "大模型工程",
+      "手撕"
+    ],
+    "questions": "基座大模型后训练｜一、二面\n• 一面讨论论文工作，以及多约束任务的奖励设计、GRPO 和 DAPO。\n• 二面讨论 Dropout 和注意力分数的缩放，要求实现多头注意力。",
+    "notes": "博客园公开汇编，按该帖的小红书后训练段落整理。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.cnblogs.com/hhdom/p/19792831",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-stepfun-intern",
+    "kind": "collected",
+    "companyId": "stepfun",
+    "companyName": "阶跃星辰 / StepFun",
+    "directions": [
+      "后训练",
+      "RL",
+      "大模型工程",
+      "手撕"
+    ],
+    "questions": "大模型算法实习｜一面\n• 从回报估计推到 GAE，并比较 Monte Carlo 与 TD。\n• 解释 GRPO 的组内基线，以及 MoE 训练中 GSPO 的思路。\n• 追问 Adam 的两组统计量和 BF16、FP16 的差异。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/428b48e3eb9f46d689617a3e6b00d227",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-minimax-agent",
+    "kind": "collected",
+    "companyId": "minimax",
+    "companyName": "MiniMax",
+    "directions": [
+      "Agent",
+      "后训练",
+      "RL",
+      "大模型工程"
+    ],
+    "questions": "大模型算法\n• 拆解多步规划项目，说明失败回退、规划质量及幻觉怎么评估。\n• 讨论 RAG 评测和 SFT 数据构造，比较 PPO、DPO、GRPO。\n• 分析三个工具并发时的高延迟，说明 LoRA 权重如何合并。",
+    "notes": "牛客公开面经。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/0380bd3ab1ba40f48865eeff2d15d746",
+    "updatedAt": "2026-05-06T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-minimax-posttrain",
+    "kind": "collected",
+    "companyId": "minimax",
+    "companyName": "MiniMax",
+    "directions": [
+      "后训练",
+      "RL",
+      "手撕"
+    ],
+    "questions": "大模型后训练｜候选人案例\n• 说明 SFT 数据的质量控制、覆盖面和配比。\n• 讨论偏好标注一致性、奖励模型泛化和 PPO 训练波动。\n• 在算力有限时安排训练与验证，并练习实现注意力、估算显存。",
+    "notes": "牛客公开的第三方个案整理。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/discuss/944684898370019328",
+    "updatedAt": "2026-10-27T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-moonshot-grpo",
+    "kind": "collected",
+    "companyId": "moonshot",
+    "companyName": "月之暗面 / Kimi",
+    "directions": [
+      "后训练",
+      "RL",
+      "大模型工程"
+    ],
+    "questions": "大模型算法｜一面\n• 讨论 GRPO 的组大小、显存压力、奖励无方差时的处理和 KL 项的放置。\n• 比较拒绝采样冷启动、DAPO 动态采样和 GSPO 序列级重要性比率。\n• 排查训练侧与推理侧的 log probability 偏差及长度偏差。",
+    "notes": "牛客一、二面帖子的一面公开摘要。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/discuss/947983031250251776",
+    "updatedAt": "2026-11-05T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-moonshot-memory",
+    "kind": "collected",
+    "companyId": "moonshot",
+    "companyName": "月之暗面 / Kimi",
+    "directions": [
+      "Agent",
+      "大模型工程",
+      "手撕"
+    ],
+    "questions": "Agent 记忆系统\n• 说明短期记忆保留哪些信息，以及在什么条件下触发上下文压缩。\n• 讨论向量检索怎么接入记忆系统。\n• 手撕题涉及重排链表（LeetCode 143）。",
+    "notes": "AgentAlpha 公开复盘整理，页面注明为 2026 年 7 月。",
+    "mastery": "未看",
+    "sourceUrl": "https://agentalpha.top/mianjing/moonshot-agent-memory-2026",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-kuaishou-agent-rl",
+    "kind": "collected",
+    "companyId": "kuaishou",
+    "companyName": "快手 / 可灵",
+    "directions": [
+      "Agent",
+      "后训练",
+      "RL",
+      "手撕"
+    ],
+    "questions": "大模型应用算法实习｜一、二面\n• 说明 PPO、DPO、GRPO 的差别，以及开放式任务的奖励如何贴近业务指标。\n• 讨论如何做离线模拟，以及长轨迹 Agent rollout 的问题。\n• 手撕题以麻将规则为背景。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/5084f996705a476893b6af96e185a82c",
+    "updatedAt": "2026-08-25T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-sensetime-agent",
+    "kind": "collected",
+    "companyId": "sensetime",
+    "companyName": "商汤科技",
+    "directions": [
+      "Agent",
+      "后训练",
+      "大模型工程",
+      "多模态"
+    ],
+    "questions": "大模型应用算法实习｜一、二面\n• 介绍 LoRA、PPO 中涉及的模型和 ZeRO。\n• 讨论 RAG 分块、多 Agent 编排和冲突处理。\n• 以多模态场景说明模型路由、校验冲突和失败回退。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/2762070c2c52472da06bf9ee59518d79",
+    "updatedAt": "2026-07-18T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-meituan-agent-intern",
+    "kind": "collected",
+    "companyId": "meituan",
+    "companyName": "美团",
+    "directions": [
+      "Agent",
+      "大模型工程"
+    ],
+    "questions": "Agent 开发实习｜一面\n• 比较知识库文档分块策略。\n• 设计多 Agent 的任务分发与结果汇总，说明如何处理并发和上下文。\n• 说明 Java、Python 中的异步或并发实践。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/1d067ce539c64d3988eabb9b646ef8a0",
+    "updatedAt": "2026-08-25T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-meituan-agent-campus",
+    "kind": "collected",
+    "companyId": "meituan",
+    "companyName": "美团",
+    "directions": [
+      "Agent",
+      "大模型工程"
+    ],
+    "questions": "Agent 秋招｜一面\n• 讨论长任务里如何识别幻觉，何时按置信度让用户确认。\n• 比较直接实现 Agent 与用框架的取舍。\n• 解释知识库内容过期时的更新策略，以及如何监控 Agent。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b",
+    "updatedAt": "2026-09-16T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-modelbest-eval",
+    "kind": "collected",
+    "companyId": "modelbest",
+    "companyName": "面壁智能",
+    "directions": [
+      "Agent",
+      "RL",
+      "大模型工程"
+    ],
+    "questions": "大模型评测算法实习｜二面\n• 如何测量模型输出的事实正确性？\n• 如何把自研 Agent 和已有系统做可比较的评测？\n• 追问 GRPO 与 PPO 在数学任务中的差别，以及对 Agentic RL 的理解。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/1cee5bf1915d42f091054916b4022650",
+    "updatedAt": "2026-11-26T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-xiaomi-vla",
+    "kind": "collected",
+    "companyId": "xiaomi",
+    "companyName": "小米 / MiMo",
+    "directions": [
+      "具身智能",
+      "多模态",
+      "RL"
+    ],
+    "questions": "具身算法实习｜一面\n• 从零设计 VLA 方案，说明如何调研 VLA 与强化学习结合的工作。\n• 比较 VLA 与世界模型的建模目标，并讨论方向的长期难点。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/1e392445e9ce4dfc8da287ff285c1d71",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-agibot-motion",
+    "kind": "collected",
+    "companyId": "agibot",
+    "companyName": "智元机器人 / AGIBOT",
+    "directions": [
+      "具身智能",
+      "RL",
+      "多模态"
+    ],
+    "questions": "上纬启元运控算法\n• 讨论 LADRC 与 PID 的取舍，以及强化学习和 MPC 在控制系统里的分工。\n• 结合项目说明多模态特征对齐、仿真环境及控制验证。",
+    "notes": "牛客候选人原帖，作者称面试官来自上纬启元。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/9c20d3202b6f49639ece48a1a5e62edb",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-galaxea-robotics",
+    "kind": "collected",
+    "companyId": "galaxea",
+    "companyName": "星海图 / Galaxea AI",
+    "directions": [
+      "具身智能",
+      "RL",
+      "手撕"
+    ],
+    "questions": "机器人系统实习｜一、二面\n• 解释机器人强化学习项目与仿真器的耦合，说明机械臂坐标系和接口设计。\n• 代码题涉及括号匹配及统计满足目标和的组合。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/9ce6a4286f804b4faa9864639db3bdaa",
+    "updatedAt": "2025-07-01T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-galbot-robotics",
+    "kind": "collected",
+    "companyId": "",
+    "companyName": "银河通用机器人",
+    "directions": [
+      "具身智能"
+    ],
+    "questions": "机器人开发实习\n• 比较 C++ union 与 struct、内存对齐和线程 detach。\n• 解释 Python 协程与装饰器，以及 ROS 1 的通信方式和选型。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/f0952c423047415abdb88c1b5e1d37ca",
+    "updatedAt": "2025-02-26T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-xpeng-autodrive-vla",
+    "kind": "collected",
+    "companyId": "xpeng",
+    "companyName": "小鹏汽车",
+    "directions": [
+      "具身智能",
+      "多模态",
+      "大模型工程"
+    ],
+    "questions": "智驾 VLA｜秋招二面\n• 沿计算机视觉和深度学习项目追问实现。\n• 讨论 ZeRO-3 和 offload 的作用。\n• 说明如何用扩散模型生成多样化驾驶轨迹。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/b90058324202489cbecea425e2946989",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-unitree-control",
+    "kind": "collected",
+    "companyId": "unitree",
+    "companyName": "宇树科技",
+    "directions": [
+      "具身智能"
+    ],
+    "questions": "运控算法｜二面\n• 讨论足式步态、MPC 调参及全身控制。\n• 说明 IMU 与编码器信号如何用于运动状态估计。",
+    "notes": "据牛客面经的公开摘要整理。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/discuss/940358304847441920",
+    "updatedAt": "2026-10-15T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-bytedance-llm-rl",
+    "kind": "collected",
+    "companyId": "bytedance",
+    "companyName": "字节跳动 / Seed",
+    "directions": [
+      "后训练",
+      "RL",
+      "多模态",
+      "手撕"
+    ],
+    "questions": "大模型算法实习\n• 比较 DPO、PPO 和 GRPO，解释 GRPO 中的裁剪与聚合。\n• 讨论奖励坍缩、多个优化目标的奖励冲突，以及在线和离线 RL。\n• 追问视觉语言模型、QKV 计算，并实现多头注意力。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/0fcc42da3b12418d9fb40b27f76893de",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-bytedance-agent-dev",
+    "kind": "collected",
+    "companyId": "bytedance",
+    "companyName": "字节跳动 / Seed",
+    "directions": [
+      "Agent",
+      "后训练",
+      "RL",
+      "大模型工程"
+    ],
+    "questions": "大模型 Agent 业务开发实习\n• 按业务条件选择 SFT、DPO 或 GRPO，并解释训练流程。\n• 设计多轮对话的记忆写入和读取，说明 MCP 在工具接入中的作用。\n• 比较 ReAct、Plan-and-Execute 和图式编排的适用任务。",
+    "notes": "牛客候选人原帖。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/feed/main/detail/a33ec661501441d0a93c43790161a741",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-mihoyo-npc-agent",
+    "kind": "collected",
+    "companyId": "mihoyo",
+    "companyName": "米哈游",
+    "directions": [
+      "Agent",
+      "大模型工程",
+      "多模态"
+    ],
+    "questions": "NPC Agent 开发实习｜一面\n• 如何让角色行为在对话中保持一致，并按玩家进度过滤未解锁剧情？\n• 玩家记忆写错后怎么修正？\n• 讨论语音和表情同步、流式输出审核与响应延迟。",
+    "notes": "牛客候选人原帖，作者称 11 月 10 日参加一面。",
+    "mastery": "未看",
+    "sourceUrl": "https://www.nowcoder.com/discuss/950396618505768960?sourceSSR=home",
+    "updatedAt": "2026-11-12T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-unitree-vla-data",
+    "kind": "collected",
+    "companyId": "unitree",
+    "companyName": "宇树科技",
+    "directions": [
+      "具身智能",
+      "多模态"
+    ],
+    "questions": "VLA 数据算法面\n• 用什么条件判断机器人演示轨迹能进入训练集？\n• 真机成功率下降时，怎样区分数据、模型和执行的问题？",
+    "notes": "RoboPrep 公开投稿摘要，来源页注明为 2026 年秋季。",
+    "mastery": "未看",
+    "sourceUrl": "https://robo-prep.vercel.app/interviews/unitree-2026-09-user-report",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
+  },
+  {
+    "id": "interview-public-xpeng-world-model",
+    "kind": "collected",
+    "companyId": "xpeng",
+    "companyName": "小鹏汽车",
+    "directions": [
+      "具身智能",
+      "多模态"
+    ],
+    "questions": "世界模型与跨地域泛化\n• 世界模型如何同时支持动作可控、多视角一致和长时序稳定？\n• 国内数据训练的 VLA 迁移到海外交通场景时，怎么分析失效原因？",
+    "notes": "RoboPrep 公开投稿摘要，来源页注明为 2026 年秋季。",
+    "mastery": "未看",
+    "sourceUrl": "https://robo-prep.vercel.app/interviews/xpeng-2026-09-user-report",
+    "updatedAt": "2026-12-03T12:00:00.000Z",
+    "firstSeedVersion": 2
   }
 ]

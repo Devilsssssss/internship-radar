@@ -1,5 +1,5 @@
 const masteryLevels = ["未看", "模糊", "已掌握"];
-const interviewDirections = ["Agent", "后训练", "RL", "大模型工程", "手撕"];
+const interviewDirections = ["Agent", "后训练", "RL", "大模型工程", "多模态", "具身智能", "手撕"];
 const interviewRounds = ["一面", "二面", "三面", "HR面"];
 const interviewResults = ["待定", "通过", "挂"];
 const questionCategories = ["LLM 基础", "后训练 SFT·LoRA", "RL·GRPO", "Agent·Tool Use", "高频手撕", "工程与统计"];
@@ -493,19 +493,23 @@ fetch("data/questions.json?v=1")
   .catch(() => { study.seedStatus = "unavailable"; })
   .finally(renderQuestions);
 
-fetch("data/interviews.json?v=1")
+const publicInterviewSeedVersion = 2;
+fetch(`data/interviews.json?v=${publicInterviewSeedVersion}`)
   .then((response) => {
     if (!response.ok) throw new Error("公开面经未载入");
     return response.json();
   })
   .then((interviews) => {
-    if ((state.personal.publicInterviewSeedVersion || 0) >= 1) return;
+    const previousVersion = state.personal.publicInterviewSeedVersion || 0;
+    if (previousVersion >= publicInterviewSeedVersion) return;
     const knownIds = new Set(state.personal.interviews.map(({ id }) => id));
-    const additions = interviews.filter((record) => !knownIds.has(record.id));
+    const additions = interviews
+      .filter(({ id, firstSeedVersion = 1 }) => firstSeedVersion > previousVersion && !knownIds.has(id))
+      .map(({ firstSeedVersion, ...record }) => record);
     if (!savePersonalData({
       ...state.personal,
       interviews: [...state.personal.interviews, ...additions],
-      publicInterviewSeedVersion: 1
+      publicInterviewSeedVersion
     })) return;
     populateCompanyFilter();
     renderInterviews();
