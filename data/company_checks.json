@@ -89,8 +89,8 @@
       "agent",
       "大模型"
     ],
-    "contentHash": "bba610de960019fcae814bd9dafcfb3e4174cddbf8ae40edf477c90a9c74063a",
-    "contentChanged": false,
+    "contentHash": "7e045c2acea7ffa67854ada6934457484eee991604d256bc16054ef4b1796523",
+    "contentChanged": true,
     "newKeywords": []
   },
   {
@@ -409,8 +409,15 @@
     "name": "昆仑万维 / 天工",
     "url": "https://www.kunlun.com/html/join/",
     "checkedAt": "2026-12-03",
-    "status": "error",
-    "error": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
+    "httpStatus": 200,
+    "finalUrl": "https://www.kunlun.com/html/join/",
+    "status": "ok",
+    "title": "昆仑万维集团官方网站",
+    "renderMode": "server",
+    "matchedKeywords": [],
+    "contentHash": "3a9ed2ab103da86bf17155f5d1c7523c1fdd9a78ff02e1753c1bac3dae916475",
+    "contentChanged": false,
+    "newKeywords": []
   },
   {
     "id": "msra",
@@ -774,8 +781,8 @@
     "title": "",
     "renderMode": "server",
     "matchedKeywords": [],
-    "contentHash": "c9c9fa0a93d05ee63283913b9f7646d7e377f1a7cc01f64bf7f8a9694623fed1",
-    "contentChanged": false,
+    "contentHash": "59bb96024b7cac1e7ae98ccee2f06f23afcf265815e01bdc00f8c75479516f19",
+    "contentChanged": true,
     "newKeywords": []
   },
   {
@@ -1158,9 +1165,8 @@
     "name": "逐际动力 / LimX Dynamics",
     "url": "https://career.limxdynamics.com/index/position/list",
     "checkedAt": "2026-12-03",
-    "status": "manual_check",
-    "httpStatus": 404,
-    "error": "Not Found"
+    "status": "error",
+    "error": "URLError: <urlopen error timed out>"
   },
   {
     "id": "deep-robotics",
