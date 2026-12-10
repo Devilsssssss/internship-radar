@@ -104,7 +104,7 @@ def collect_huggingface(items, errors):
             paper = entry.get("paper", entry)
             paper_id = paper.get("id")
             title = paper.get("title") or entry.get("title")
-            summary = paper.get("ai_summary") or paper.get("summary") or entry.get("summary", "")
+            summary = paper.get("summary") or entry.get("summary", "")
             category = classify(f"{title} {summary} {' '.join(paper.get('ai_keywords') or [])}")
             if not category:
                 continue
