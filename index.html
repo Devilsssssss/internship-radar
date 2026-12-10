@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=study-7">
+  <link rel="stylesheet" href="styles.css?v=study-8">
 </head>
 <body>
   <header class="topbar">
@@ -17,6 +17,7 @@
       <button id="tab-applications" type="button" role="tab" aria-selected="true" aria-controls="applications">投递作战台</button>
       <button id="tab-interviews" type="button" role="tab" aria-selected="false" aria-controls="interviews" tabindex="-1">面经库</button>
       <button id="tab-questions" type="button" role="tab" aria-selected="false" aria-controls="questions" tabindex="-1">高频八股 &amp; 手撕</button>
+      <button id="tab-frontier" type="button" role="tab" aria-selected="false" aria-controls="frontier" tabindex="-1">前沿资讯</button>
     </nav>
     <div class="backup-actions" role="group" aria-label="统一 JSON 备份">
       <button id="export-data" class="action-button" type="button">导出 JSON</button>
@@ -116,6 +117,26 @@
       </div>
     </section>
 
+    <section id="frontier" class="study-panel" role="tabpanel" aria-labelledby="tab-frontier" hidden>
+      <header class="study-heading">
+        <div><h1>AI 前沿资讯</h1><p>研究论文、Agent 与 RL、模型和开源工程动态。每天更新。</p></div>
+      </header>
+      <aside class="frontier-rsi-note"><strong>RSI</strong><span>递归自我改进，关注系统如何利用自己的输出改进代码、实验或后续模型。这里展示相关论文与项目动态，打开原文查看具体定义和证据。</span></aside>
+      <div class="frontier-toolbar">
+        <div id="news-categories" class="study-segments" role="group" aria-label="资讯主题">
+          <button type="button" data-news-category="all" aria-pressed="true">全部</button>
+          <button type="button" data-news-category="RSI" aria-pressed="false">RSI</button>
+          <button type="button" data-news-category="Agent 与工具" aria-pressed="false">Agent 与工具</button>
+          <button type="button" data-news-category="后训练与强化学习" aria-pressed="false">后训练与强化学习</button>
+          <button type="button" data-news-category="多模态与具身" aria-pressed="false">多模态与具身</button>
+          <button type="button" data-news-category="模型与工程" aria-pressed="false">模型与工程</button>
+        </div>
+        <label class="search-box"><span class="sr-only">搜索资讯</span><span aria-hidden="true">⌕</span><input id="news-search" type="search" placeholder="搜索标题、摘要或来源" autocomplete="off"></label>
+      </div>
+      <p id="news-status" class="study-count" role="status">正在载入资讯…</p>
+      <div id="news-list" class="news-list"></div>
+    </section>
+
     <dialog id="study-dialog" class="study-dialog" aria-labelledby="study-dialog-heading">
       <form id="study-form" method="dialog">
         <div class="dialog-heading"><h2 id="study-dialog-heading"></h2><button class="dialog-close" type="button" aria-label="关闭">×</button></div>
@@ -149,6 +170,7 @@
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
   <script src="app.js?v=study-2" defer></script>
-  <script src="study.js?v=study-7" defer></script>
+  <script src="study.js?v=study-8" defer></script>
+  <script src="news.js?v=news-1" defer></script>
 </body>
 </html>
