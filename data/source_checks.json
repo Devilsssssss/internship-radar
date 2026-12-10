@@ -1,6 +1,6 @@
 {
   "seed-attention": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -19,7 +19,7 @@
     ]
   },
   "seed-gqa": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 3,
     "unavailable": 0,
     "sources": [
@@ -44,7 +44,7 @@
     ]
   },
   "seed-rope": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -63,7 +63,7 @@
     ]
   },
   "seed-kv-cache": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -82,13 +82,13 @@
     ]
   },
   "seed-rmsnorm": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-sft-mask": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -107,7 +107,7 @@
     ]
   },
   "seed-lora": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -126,19 +126,19 @@
     ]
   },
   "seed-qlora": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-packing": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-dpo": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -157,7 +157,7 @@
     ]
   },
   "seed-ppo": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -176,7 +176,7 @@
     ]
   },
   "seed-grpo": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 3,
     "unavailable": 0,
     "sources": [
@@ -201,7 +201,7 @@
     ]
   },
   "seed-gae": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -220,19 +220,19 @@
     ]
   },
   "seed-rollouts": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-reward-diagnostics": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-tool-calling": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -251,31 +251,31 @@
     ]
   },
   "seed-agent-retry": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-rag": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-agent-state": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-agent-metrics": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-stable-softmax": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -294,7 +294,7 @@
     ]
   },
   "seed-gqa-code": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -313,7 +313,7 @@
     ]
   },
   "seed-lora-code": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -332,7 +332,7 @@
     ]
   },
   "seed-rl-loss-code": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -351,13 +351,13 @@
     ]
   },
   "seed-top-k": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-paired-bootstrap": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 1,
     "unavailable": 0,
     "sources": [
@@ -370,31 +370,31 @@
     ]
   },
   "seed-judge": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-serving": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-data-splits": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-mixed-precision": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-bpe": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -413,7 +413,7 @@
     ]
   },
   "seed-moe": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -432,7 +432,7 @@
     ]
   },
   "seed-sampling": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -451,7 +451,7 @@
     ]
   },
   "seed-flash-attention": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -470,7 +470,7 @@
     ]
   },
   "seed-sft-data-quality": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -489,7 +489,7 @@
     ]
   },
   "seed-distillation": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -508,7 +508,7 @@
     ]
   },
   "seed-preference-noise": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -527,7 +527,7 @@
     ]
   },
   "seed-adapter-deploy": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -546,7 +546,7 @@
     ]
   },
   "seed-rlvr": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -565,7 +565,7 @@
     ]
   },
   "seed-dapo": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -584,7 +584,7 @@
     ]
   },
   "seed-gspo": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -603,7 +603,7 @@
     ]
   },
   "seed-rollout-drift": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -622,7 +622,7 @@
     ]
   },
   "seed-react-planning": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -641,7 +641,7 @@
     ]
   },
   "seed-mcp-boundary": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -660,7 +660,7 @@
     ]
   },
   "seed-agent-checkpoint": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -679,7 +679,7 @@
     ]
   },
   "seed-agent-budget": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -698,7 +698,7 @@
     ]
   },
   "seed-rag-chunking": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -717,7 +717,7 @@
     ]
   },
   "seed-hybrid-search": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -736,7 +736,7 @@
     ]
   },
   "seed-rag-failure": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -755,7 +755,7 @@
     ]
   },
   "seed-rag-or-sft": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -774,7 +774,7 @@
     ]
   },
   "seed-vlm-architecture": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -793,7 +793,7 @@
     ]
   },
   "seed-vla-actions": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 3,
     "unavailable": 0,
     "sources": [
@@ -818,7 +818,7 @@
     ]
   },
   "seed-act-diffusion": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -837,7 +837,7 @@
     ]
   },
   "seed-sim-to-real": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -856,7 +856,7 @@
     ]
   },
   "seed-world-model-eval": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -875,7 +875,7 @@
     ]
   },
   "seed-lru-cache": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 1,
     "unavailable": 0,
     "sources": [
@@ -888,7 +888,7 @@
     ]
   },
   "seed-binary-boundary": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 1,
     "unavailable": 0,
     "sources": [
@@ -901,7 +901,7 @@
     ]
   },
   "seed-online-mean-variance": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -920,7 +920,7 @@
     ]
   },
   "seed-paged-attention": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -939,7 +939,7 @@
     ]
   },
   "seed-zero-parallel": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -958,7 +958,7 @@
     ]
   },
   "seed-pass-at-k": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -977,7 +977,7 @@
     ]
   },
   "seed-quantization": {
-    "checkedAt": "2026-12-10T14:05:48+00:00",
+    "checkedAt": "2026-12-10T14:50:27+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -990,6 +990,652 @@
       {
         "label": "vLLM",
         "url": "https://github.com/vllm-project/vllm",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-rl-reward-model": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face TRL Reward Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/reward_trainer.md",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "InstructGPT 论文",
+        "url": "https://github.com/openai/following-instructions-human-feedback",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-reward-hacking": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face TRL Reward Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/reward_trainer.md",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "InstructGPT 论文",
+        "url": "https://github.com/openai/following-instructions-human-feedback",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-process-reward": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "DeepSeekMath 论文与实现",
+        "url": "https://github.com/deepseek-ai/DeepSeek-Math",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "verl GRPO 文档",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-grpo-loss-aggregation": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "DAPO 官方实现",
+        "url": "https://github.com/BytedTsinghua-SIA/DAPO",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "verl GRPO 文档",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-rollout-offpolicy": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face TRL GRPO Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "verl GRPO 文档",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-async-rollout-staleness": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face TRL AsyncGRPO Trainer",
+        "url": "https://github.com/huggingface/trl",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "verl 项目",
+        "url": "https://github.com/verl-project/verl",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-agentic-credit-assignment": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face TRL GRPO Environments",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "OpenEnv",
+        "url": "https://github.com/meta-pytorch/OpenEnv",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-grpo-entropy-collapse": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face TRL GRPO Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "verl GRPO 文档",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-kto-orpo": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "ORPO 论文与实现",
+        "url": "https://github.com/xfactlab/orpo",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-sft-catastrophic-forgetting": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face TRL SFT Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/sft_trainer.md",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "LIMA 论文与数据",
+        "url": "https://arxiv.org/abs/2305.11206",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-data-contamination": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Stanford CS336 Assignment 4 Data",
+        "url": "https://github.com/stanford-cs336/assignment4-data",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "lm-evaluation-harness",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-rag-reranker": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "BEIR Benchmark",
+        "url": "https://github.com/beir-cellar/beir",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "Sentence Transformers Cross-Encoder",
+        "url": "https://github.com/UKPLab/sentence-transformers",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-rag-context-budget": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Lost in the Middle",
+        "url": "https://github.com/nelson-liu/lost-in-the-middle",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "RAGAS",
+        "url": "https://github.com/explodinggradients/ragas",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-rag-citation-eval": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "ARES RAG Evaluation",
+        "url": "https://github.com/stanford-futuredata/ARES",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "RAGAS",
+        "url": "https://github.com/explodinggradients/ragas",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-vlm-resolution-budget": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "LLaVA 官方实现",
+        "url": "https://github.com/haotian-liu/LLaVA",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "Qwen2.5-VL 官方实现",
+        "url": "https://github.com/QwenLM/Qwen2.5-VL",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-video-temporal-sampling": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Qwen2.5-VL 官方实现",
+        "url": "https://github.com/QwenLM/Qwen2.5-VL",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "Video-MME Benchmark",
+        "url": "https://github.com/BradyFU/Video-MME",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-embodied-covariate-shift": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "DAgger 论文实现材料",
+        "url": "https://github.com/HumanCompatibleAI/imitation/blob/master/docs/algorithms/dagger.rst",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "LeRobot ACT 文档",
+        "url": "https://github.com/huggingface/lerobot/blob/main/docs/source/act.mdx",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-embodied-action-chunk": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "LeRobot ACT 文档",
+        "url": "https://github.com/huggingface/lerobot/blob/main/docs/source/act.mdx",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "OpenVLA",
+        "url": "https://github.com/openvla/openvla",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-speculative-decoding": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Transformers Assisted Generation",
+        "url": "https://github.com/huggingface/transformers",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "vLLM Speculative Decoding 文档",
+        "url": "https://github.com/vllm-project/vllm/tree/main/docs/features",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-prefix-cache": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "vLLM Automatic Prefix Caching",
+        "url": "https://github.com/vllm-project/vllm/blob/main/docs/features/automatic_prefix_caching.md",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "vLLM PagedAttention",
+        "url": "https://github.com/vllm-project/vllm",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-llm-serving-queueing": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "GenAI-Perf",
+        "url": "https://github.com/triton-inference-server/perf_analyzer",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "vLLM Benchmark 文档",
+        "url": "https://github.com/vllm-project/vllm/tree/main/benchmarks",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-quantization-calibration": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "AWQ",
+        "url": "https://github.com/mit-han-lab/llm-awq",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "GPTQ",
+        "url": "https://github.com/IST-DASLab/gptq",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-diffusion-policy": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Diffusion Policy",
+        "url": "https://github.com/real-stanford/diffusion_policy",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "LeRobot Diffusion 文档",
+        "url": "https://github.com/huggingface/lerobot",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-tool-injection": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Model Context Protocol",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "OWASP Top 10 for LLM Applications",
+        "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-agent-memory": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "LangGraph Persistence",
+        "url": "https://github.com/langchain-ai/langgraph",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "MemGPT / Letta",
+        "url": "https://github.com/letta-ai/letta",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-agent-eval-reproducibility": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "BrowserGym",
+        "url": "https://github.com/ServiceNow/BrowserGym",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "τ-bench",
+        "url": "https://github.com/sierra-research/tau2-bench",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-llm-eval-bootstrap": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "lm-evaluation-harness",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "scipy bootstrap",
+        "url": "https://github.com/scipy/scipy",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-tokenizer-extension": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face Transformers Tokenizer",
+        "url": "https://github.com/huggingface/transformers",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "SentencePiece",
+        "url": "https://github.com/google/sentencepiece",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-rope-scaling": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Transformers RoPE Utilities",
+        "url": "https://github.com/huggingface/transformers",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "YaRN",
+        "url": "https://github.com/jquesnelle/yarn",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-rlvr-verifier": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "DAPO 官方实现",
+        "url": "https://github.com/BytedTsinghua-SIA/DAPO",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "DeepSeekMath",
+        "url": "https://github.com/deepseek-ai/DeepSeek-Math",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-vla-action-representation": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "OpenVLA",
+        "url": "https://github.com/openvla/openvla",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "RT-1",
+        "url": "https://github.com/google-research/robotics_transformer",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-multimodal-alignment": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "CLIP 官方实现",
+        "url": "https://github.com/openai/CLIP",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "OpenCLIP",
+        "url": "https://github.com/mlfoundations/open_clip",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-kv-cache-memory-estimation": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "Hugging Face Transformers Cache",
+        "url": "https://github.com/huggingface/transformers",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "vLLM PagedAttention",
+        "url": "https://github.com/vllm-project/vllm",
+        "status": "ok",
+        "statusCode": 206
+      }
+    ]
+  },
+  "seed-attention-mask-semantics": {
+    "checkedAt": "2026-12-10T14:50:27+00:00",
+    "ok": 2,
+    "unavailable": 0,
+    "sources": [
+      {
+        "label": "PyTorch SDPA",
+        "url": "https://github.com/pytorch/pytorch",
+        "status": "ok",
+        "statusCode": 206
+      },
+      {
+        "label": "Stanford CS336 Assignment 1",
+        "url": "https://github.com/stanford-cs336/assignment1-basics",
         "status": "ok",
         "statusCode": 206
       }

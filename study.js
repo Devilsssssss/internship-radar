@@ -4,11 +4,11 @@ const interviewRounds = ["一面", "二面", "三面", "HR面"];
 const interviewResults = ["待定", "通过", "挂"];
 const questionCategories = ["LLM 基础", "后训练 SFT·LoRA", "RL·GRPO", "Agent·Tool Use", "RAG 与搜索", "多模态与具身", "高频手撕", "工程与统计"];
 const learningPaths = [
-  { id: "foundation", title: "LLM 基础", description: "注意力、位置编码、推理与缓存", ids: ["seed-attention", "seed-gqa", "seed-rope", "seed-kv-cache", "seed-rmsnorm", "seed-bpe", "seed-moe", "seed-sampling", "seed-flash-attention"] },
-  { id: "post-training", title: "后训练", description: "SFT 数据、LoRA、偏好优化", ids: ["seed-sft-mask", "seed-lora", "seed-qlora", "seed-packing", "seed-sft-data-quality", "seed-distillation", "seed-preference-noise", "seed-dpo", "seed-adapter-deploy"] },
-  { id: "rl-agent", title: "RL 与 Agent", description: "PPO、GRPO 到可靠工具调用", ids: ["seed-gae", "seed-ppo", "seed-grpo", "seed-rlvr", "seed-dapo", "seed-gspo", "seed-rollouts", "seed-reward-diagnostics", "seed-tool-calling", "seed-agent-retry", "seed-react-planning", "seed-agent-state", "seed-agent-budget"] },
-  { id: "retrieval-multimodal", title: "RAG 与多模态", description: "检索、VLM、VLA 与具身评测", ids: ["seed-rag", "seed-rag-chunking", "seed-hybrid-search", "seed-rag-failure", "seed-rag-or-sft", "seed-vlm-architecture", "seed-vla-actions", "seed-act-diffusion", "seed-sim-to-real", "seed-world-model-eval"] },
-  { id: "coding-systems", title: "手撕与工程", description: "张量实现、统计与在线服务", ids: ["seed-stable-softmax", "seed-gqa-code", "seed-lora-code", "seed-rl-loss-code", "seed-top-k", "seed-lru-cache", "seed-binary-boundary", "seed-online-mean-variance", "seed-paired-bootstrap", "seed-serving", "seed-paged-attention", "seed-zero-parallel", "seed-quantization"] }
+  { id: "foundation", title: "LLM 基础", description: "注意力、位置编码、推理与缓存", ids: ["seed-attention", "seed-gqa", "seed-rope", "seed-kv-cache", "seed-rmsnorm", "seed-bpe", "seed-moe", "seed-sampling", "seed-flash-attention", "seed-tokenizer-extension", "seed-rope-scaling", "seed-kv-cache-memory-estimation"] },
+  { id: "post-training", title: "后训练", description: "SFT 数据、LoRA、偏好优化", ids: ["seed-sft-mask", "seed-lora", "seed-qlora", "seed-packing", "seed-sft-data-quality", "seed-distillation", "seed-preference-noise", "seed-dpo", "seed-adapter-deploy", "seed-kto-orpo", "seed-sft-catastrophic-forgetting", "seed-reward-model"] },
+  { id: "rl-agent", title: "RL 与 Agent", description: "PPO、GRPO 到可靠工具调用", ids: ["seed-gae", "seed-ppo", "seed-grpo", "seed-rlvr", "seed-dapo", "seed-gspo", "seed-rollouts", "seed-reward-diagnostics", "seed-tool-calling", "seed-agent-retry", "seed-react-planning", "seed-agent-state", "seed-agent-budget", "seed-reward-model", "seed-reward-hacking", "seed-process-reward", "seed-grpo-loss-aggregation", "seed-rollout-offpolicy", "seed-async-rollout-staleness", "seed-agentic-credit-assignment", "seed-grpo-entropy-collapse", "seed-rlvr-verifier", "seed-tool-injection", "seed-agent-memory"] },
+  { id: "retrieval-multimodal", title: "RAG 与多模态", description: "检索、VLM、VLA 与具身评测", ids: ["seed-rag", "seed-rag-chunking", "seed-hybrid-search", "seed-rag-failure", "seed-rag-or-sft", "seed-vlm-architecture", "seed-vla-actions", "seed-act-diffusion", "seed-sim-to-real", "seed-world-model-eval", "seed-rag-reranker", "seed-rag-context-budget", "seed-rag-citation-eval", "seed-vlm-resolution-budget", "seed-video-temporal-sampling", "seed-embodied-covariate-shift", "seed-embodied-action-chunk", "seed-diffusion-policy", "seed-vla-action-representation", "seed-multimodal-alignment"] },
+  { id: "coding-systems", title: "手撕与工程", description: "张量实现、统计与在线服务", ids: ["seed-stable-softmax", "seed-gqa-code", "seed-lora-code", "seed-rl-loss-code", "seed-top-k", "seed-lru-cache", "seed-binary-boundary", "seed-online-mean-variance", "seed-paired-bootstrap", "seed-serving", "seed-paged-attention", "seed-zero-parallel", "seed-quantization", "seed-data-contamination", "seed-speculative-decoding", "seed-prefix-cache", "seed-llm-serving-queueing", "seed-quantization-calibration", "seed-agent-eval-reproducibility", "seed-llm-eval-bootstrap", "seed-attention-mask-semantics"] }
 ];
 const interviewGuides = {
   "seed-attention": ["先说明独立零均值、单位方差假设，再写 Var(q·k)=dₖ 与 1/√dₖ 缩放。", "若分量方差为 σ²，点积方差约 dₖσ⁴，缩放依据是 logits 方差而非头数。"],
@@ -28,7 +28,18 @@ const interviewGuides = {
   "seed-rl-loss-code": ["逐步构造 old/new logprob、ratio、advantage、clip、mask 与归约。", "单元测试 padding、全 mask、正负 advantage、ratio 边界和梯度有限性。"],
   "seed-paired-bootstrap": ["对同一批样本的成对差值重采样，报告区间、重复次数和随机种子。", "样本必须按配对单位抽取；数据有用户或任务簇时应按簇 bootstrap。"],
   "seed-judge": ["先定义评分维度与 rubric，再测重复性、位置偏差、长度偏差和人工一致性。", "judge 分数是带噪测量，需盲化候选顺序，并对关键结论做人工抽检。"],
-  "seed-zero-parallel": ["按参数、梯度、优化器状态逐阶段列出切分对象与通信代价。", "训练状态显存之外还要算激活、临时 buffer、碎片和 checkpoint 重组。"]
+  "seed-zero-parallel": ["按参数、梯度、优化器状态逐阶段列出切分对象与通信代价。", "训练状态显存之外还要算激活、临时 buffer、碎片和 checkpoint 重组。"],
+  "seed-grpo-loss-aggregation": ["先用符号写出 token-mean 与 sequence-mean 两个分母，再分析长短回答的权重。", "核对 padding mask 是否进入分子与分母，并记录训练框架的真实归约实现。"],
+  "seed-async-rollout-staleness": ["把 rollout 版本、入队延迟、ratio 分布和 clip fraction 连成一条诊断链。", "更高生成吞吐若来自超龄轨迹，可能降低有效梯度比例。"],
+  "seed-agentic-credit-assignment": ["区分模型动作、工具观测和环境终局，用一次状态变更例子说明奖励落在哪些 token。", "工具返回文本不等于状态成功，优先使用可复现的环境校验。"],
+  "seed-grpo-entropy-collapse": ["同时画组内奖励分布、唯一回答率、熵、KL 与成功率，不单看均值奖励。", "恒定奖励可能是全成功、全失败、采样塌缩或 verifier 故障，逐项做独立核验。"],
+  "seed-rag-reranker": ["先画 Bi-Encoder 召回 top-k，再画 Cross-Encoder 重排小候选集。", "评估排序指标之外还需报告 p95 延迟和端到端答案质量。"],
+  "seed-vlm-resolution-budget": ["从 patch 或视觉 token 数解释分辨率如何影响多模态序列长度。", "对细节敏感任务和粗粒度任务分开测准确率、TTFT 与显存。"],
+  "seed-video-temporal-sampling": ["用一个短暂事件说明稀疏均匀采样为何会漏帧，再比较二阶段片段检索。", "同时报告事件召回、时间定位误差、帧数和 token 预算。"],
+  "seed-embodied-covariate-shift": ["沿专家状态分布、策略访问状态、误差累积三步解释 covariate shift。", "离线动作误差与闭环任务成功率要分开报告。"],
+  "seed-speculative-decoding": ["按 draft 提议、target 验证、拒绝修正的顺序讲清目标分布保持。", "比较接受长度分布和验证开销，不能只报告 draft 命中率。"],
+  "seed-prefix-cache": ["明确缓存的是相同模型前缀的逐层 K/V，并区分 prefill 节省与 decode 成本。", "模型版本、适配器、位置配置与租户隔离都属于缓存键或访问边界。"],
+  "seed-tool-injection": ["区分不可信工具数据、模型提出的动作和应用层授权。", "Prompt 提醒不是权限边界，写操作要在工具执行层做独立校验。"]
 };
 const studyFields = {
   review: {
@@ -753,7 +764,7 @@ function refreshStudy() {
 document.addEventListener("companies-updated", refreshStudy);
 refreshStudy();
 
-fetch("data/questions.json?v=3")
+fetch("data/questions.json?v=4")
   .then((response) => {
     if (!response.ok) throw new Error("题库未载入");
     return response.json();

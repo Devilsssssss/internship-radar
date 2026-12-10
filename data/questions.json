@@ -1015,5 +1015,651 @@
         "url": "https://github.com/vllm-project/vllm"
       }
     ]
+  },
+  {
+    "id": "seed-rl-reward-model",
+    "category": "RL·GRPO",
+    "title": "Reward Model 怎样从偏好对训练，分数又该如何解释？",
+    "answer": "对同一 prompt 的 chosen 与 rejected 输出标量分数，常用 Bradley–Terry 目标 −log σ(r(x,y⁺)−r(x,y⁻))。分数差拟合偏好概率，单个分数的绝对值通常没有跨 prompt 的统一含义。",
+    "explanation": "偏好标注给出 y⁺ ≻ y⁻，模型估计 P(y⁺≻y⁻|x)=σ(r⁺−r⁻)。只依赖差值会留下平移不确定性，实践中常通过正则化或分数归一化管理尺度。训练集上的 pair accuracy 只是拟合指标，不能证明策略优化后依然可靠。",
+    "example": "若 r⁺=1.2、r⁻=0.4，模型赋予 chosen 更高分。可同时在未见 prompt 上检查成对准确率、分数差校准和人工审查，避免把某个 prompt 的 1.2 当成另一 prompt 上的绝对质量。",
+    "followups": "为什么 pairwise accuracy 高仍可能在 RL 中 reward hacking？长度偏好、标注者分歧和分布外输出分别怎样诊断？",
+    "sources": [
+      {
+        "label": "Hugging Face TRL Reward Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/reward_trainer.md"
+      },
+      {
+        "label": "InstructGPT 论文",
+        "url": "https://github.com/openai/following-instructions-human-feedback"
+      }
+    ]
+  },
+  {
+    "id": "seed-reward-hacking",
+    "category": "RL·GRPO",
+    "title": "策略过度优化 Reward Model 时会出现什么，怎样发现？",
+    "answer": "策略可能利用评分器缺陷获得更高模型分，却降低真实偏好或任务成功率。应并行监控独立验证集、人工成对评估、KL/熵、长度和奖励子项，并抽检高分低成功样本。",
+    "explanation": "Reward Model 只是有限偏好数据上的近似函数。策略优化会主动搜索该近似函数的高分区域，使误差被放大。限制策略相对参考模型的漂移、使用独立 verifier 和分布外人工审查能降低风险，但单独一个 KL 系数不能保证对齐。",
+    "example": "如果平均奖励上升，同时回答变长、重复率变高而独立任务正确率下降，按长度分桶并比较人工偏好，再检查训练奖励在这些桶里的残差，就能区分真实改进和评分器漏洞。",
+    "followups": "KL 惩罚为何只能约束分布漂移而非任务质量？如何构造策略优化阶段未参与训练的评测集？",
+    "sources": [
+      {
+        "label": "InstructGPT 论文",
+        "url": "https://github.com/openai/following-instructions-human-feedback"
+      },
+      {
+        "label": "Hugging Face TRL Reward Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/reward_trainer.md"
+      }
+    ]
+  },
+  {
+    "id": "seed-process-reward",
+    "category": "RL·GRPO",
+    "title": "Outcome Reward 和 Process Reward Model 有何差别？",
+    "answer": "Outcome Reward 对完整回答或最终结果评分，信号稀疏但标注成本相对低。Process Reward 对中间推理步骤评分，反馈更密集，却需要可靠的步骤切分与标签，容易引入局部投机。",
+    "explanation": "终局成功适合可验证任务，但长轨迹中很难判断错误从哪一步开始。过程监督可定位局部错误并提供更密集学习信号，然而中间步骤“看起来合理”不必然保证后续正确。可组合终局 verifier 与过程信号，分别报告指标并检查贡献。",
+    "example": "数学解答最终数值正确但中间推导有跳步时，结果奖励和步骤奖励可能不同。评测时分别报告最终答案正确率、步骤错误定位准确率及过程标注一致性。",
+    "followups": "过程奖励如何避免模型生成冗长步骤刷分？对工具 Agent，哪些步骤适合由环境状态验证而非语言模型裁判？",
+    "sources": [
+      {
+        "label": "DeepSeekMath 论文与实现",
+        "url": "https://github.com/deepseek-ai/DeepSeek-Math"
+      },
+      {
+        "label": "verl GRPO 文档",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md"
+      }
+    ]
+  },
+  {
+    "id": "seed-grpo-loss-aggregation",
+    "category": "RL·GRPO",
+    "title": "GRPO 的 token-mean 与 sequence-mean 归约会改变什么？",
+    "answer": "Sequence-mean 先在每个回答内平均有效 token loss，再对回答平均，各序列权重更接近一致。Token-mean 对所有有效 token 求总体平均，长回答会贡献更多项。mask、长度归一化和分母定义都影响梯度尺度。",
+    "explanation": "设第 i 条回答长度为 Tᵢ、逐 token 损失为 lᵢₜ。Sequence-mean 是对 i 的 (Σₜlᵢₜ/Tᵢ) 求平均；token-mean 是 Σᵢₜlᵢₜ/ΣᵢTᵢ。两者在长度相同或损失结构特殊时接近，否则会系统性改变样本权重。复现算法要报告归约规则。",
+    "example": "一条 100 token 和一条 10 token 回答的每 token 损失相同，token-mean 中长回答占约 10/11 权重，sequence-mean 各占一半。",
+    "followups": "padding 参与分母会造成什么问题？为何论文目标和训练框架默认配置有时不同？",
+    "sources": [
+      {
+        "label": "verl GRPO 文档",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md"
+      },
+      {
+        "label": "DAPO 官方实现",
+        "url": "https://github.com/BytedTsinghua-SIA/DAPO"
+      }
+    ]
+  },
+  {
+    "id": "seed-rollout-offpolicy",
+    "category": "RL·GRPO",
+    "title": "Rollout 由旧策略生成时，训练新策略要注意什么？",
+    "answer": "固定 rollout 是由行为策略 πold 采样。策略梯度用 πθ/πold 的重要性比率补偿新旧分布差异，但比率偏离过大时方差会增大，PPO/GRPO 常用裁剪或 KL 约束限制更新。",
+    "explanation": "若动作来自 πold，期望下的加权项使用 πθ(a|s)/πold(a|s)。LLM 实现通常从新旧 logprob 差取 exp。采样策略、参考策略和当前训练策略角色不同。裁剪改善更新稳定性，却不能让过期或严重失配的数据自动变得可靠。",
+    "example": "相同 token 上新旧 logprob 差为 log 2 时 ratio=2。若裁剪区间上限为 1.2，正优势样本不会因该项继续获得更大提升。",
+    "followups": "logprob 必须在何种 token 与 mask 上对齐？何时应重新采样，而非依赖更强 clipping？",
+    "sources": [
+      {
+        "label": "Hugging Face TRL GRPO Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md"
+      },
+      {
+        "label": "verl GRPO 文档",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md"
+      }
+    ]
+  },
+  {
+    "id": "seed-async-rollout-staleness",
+    "category": "RL·GRPO",
+    "title": "异步生成与训练如何处理 policy staleness？",
+    "answer": "异步系统用采样与更新重叠提升设备利用率，但 rollout 可能来自更旧的策略快照。记录每条样本的 policy version、生成与入队延迟及新旧 logprob 差，限制最大滞后并监测有效样本比例。",
+    "explanation": "若训练消费者落后于生成版本，重要性权重会更分散，裁剪比例和梯度方差也会升高。完全同步降低陈旧度但可能空等；完全不限制队列会让训练数据与当前策略脱节。应按吞吐、版本年龄和更新稳定性共同选取队列与同步策略。",
+    "example": "按 rollout 的策略版本差分桶，比较 token ratio 分布、clip fraction、KL 和成功率。若旧版本桶的权重集中被裁剪且成功率下降，可缩短队列、加快权重广播或丢弃超龄数据。",
+    "followups": "如何定义和记录策略版本？异步系统中“生成吞吐提升”为什么不等于“有效训练吞吐提升”？",
+    "sources": [
+      {
+        "label": "verl 项目",
+        "url": "https://github.com/verl-project/verl"
+      },
+      {
+        "label": "Hugging Face TRL AsyncGRPO Trainer",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
+  },
+  {
+    "id": "seed-agentic-credit-assignment",
+    "category": "RL·GRPO",
+    "title": "多轮 Agent 只有终局奖励时，怎样做 credit assignment？",
+    "answer": "先把轨迹表示为状态、模型动作、工具结果和终局校验，再用逐 token/逐动作 logprob 与终局优势更新。可用可验证子目标、状态差分或过程奖励增加定位信号，但要防止未验证的中间代理指标被策略钻空子。",
+    "explanation": "长程轨迹的终局奖励会同时乘到许多决策上，早期有用动作和无效调用难区分。组内比较、轨迹级优势、可验证环境反馈和分段消融可帮助诊断。工具返回的环境观测是上下文，不应误当成策略生成动作参与损失。",
+    "example": "在日历 Agent 中，最终预约成功可作为终局奖励；“找到了可用时段”只有在环境查询结果确实存在时才计作过程信号。对错误预约单独统计，而不是只看模型自述完成。",
+    "followups": "怎样对每个工具调用保存 action mask？超时、用户中断和环境报错分别应记失败还是不可评分？",
+    "sources": [
+      {
+        "label": "Hugging Face TRL GRPO Environments",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md"
+      },
+      {
+        "label": "OpenEnv",
+        "url": "https://github.com/meta-pytorch/OpenEnv"
+      }
+    ]
+  },
+  {
+    "id": "seed-grpo-entropy-collapse",
+    "category": "RL·GRPO",
+    "title": "GRPO 训练中熵快速下降或奖励方差归零怎么办？",
+    "answer": "先区分任务已饱和、采样温度不足、奖励器失效和策略塌缩。分桶查看组内奖励分布、成功率、熵、唯一回答率、KL、采样参数及未评分轨迹，再做少量人工或独立 verifier 抽查。",
+    "explanation": "组内奖励相同意味着相对优势接近零，不代表策略已经最优。奖励方差可能因任务太容易、采样多样性低、verifier 恒定返回值或输出格式失败造成。可调整任务难度/采样并检查 reward coverage，探索性熵正则应结合目标与 KL 监控使用。",
+    "example": "如果所有 completion 都得到 0，先比对环境真值和 verifier 日志；若任务实际均成功则是奖励定义错误，若全失败再检查 rollout 截断和工具权限。",
+    "followups": "为什么平均奖励不能替代组内奖励方差？如何辨别真正收敛与生成模式坍缩？",
+    "sources": [
+      {
+        "label": "Hugging Face TRL GRPO Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md"
+      },
+      {
+        "label": "verl GRPO 文档",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md"
+      }
+    ]
+  },
+  {
+    "id": "seed-kto-orpo",
+    "category": "后训练 SFT·LoRA",
+    "title": "DPO、KTO 与 ORPO 分别适合什么偏好数据？",
+    "answer": "DPO 使用同 prompt 的 chosen/rejected 配对并显式参考策略。KTO 可处理单条 desirable/undesirable 标签，利用前景理论式目标。ORPO 将 SFT 似然与偏好 odds-ratio 项组合，不单独依赖冻结参考模型。数据结构和实现细节决定适用性。",
+    "explanation": "三种目标的监督单位、参考策略需求和损失权衡不同。配对数据充分时 DPO 直接表达相对偏好；只有单样本二元反馈时 KTO 更自然；ORPO 把监督微调和偏好项放在一个目标中。选择时还需看标注噪声、数据规模、训练稳定性和可复现实现。",
+    "example": "若每个 prompt 都有两个候选并由标注者选择，可构造 DPO pair。若线上反馈只是某个回答的赞/踩而没有同 prompt 对照，KTO 类型监督可能更贴合原始数据。",
+    "followups": "比较方法时如何保证基座、tokenizer、数据和 token budget 一致？单个赞踩标签如何处理 prompt 难度差异？",
+    "sources": [
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      },
+      {
+        "label": "ORPO 论文与实现",
+        "url": "https://github.com/xfactlab/orpo"
+      }
+    ]
+  },
+  {
+    "id": "seed-sft-catastrophic-forgetting",
+    "category": "后训练 SFT·LoRA",
+    "title": "领域 SFT 后通用能力下降，怎样定位与缓解？",
+    "answer": "用训练前后固定的通用、领域、格式和安全评测分桶，并控制 prompt、解码和样本数。检查领域数据比例、重复与模板偏差，再尝试混合回放、数据重采样、较小学习率或参数高效微调。",
+    "explanation": "领域任务提升同时通用任务下降，可能来自分布覆盖改变、训练目标冲突、过拟合或模板格式迁移。单一综合分会掩盖相反变化。缓解方法也有成本：回放占训练预算，LoRA 限制更新空间但不能保证无遗忘，需用同一预算做消融。",
+    "example": "训练后数学能力上升而多轮指令遵循下降，可检查失败集中在哪些模板和长度，再加入代表性通用回放样本并比较每 token 预算下的 Pareto 变化。",
+    "followups": "如何用梯度冲突诊断任务干扰？训练集和评测集近重复会怎样误导遗忘结论？",
+    "sources": [
+      {
+        "label": "Hugging Face TRL SFT Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/sft_trainer.md"
+      },
+      {
+        "label": "LIMA 论文与数据",
+        "url": "https://arxiv.org/abs/2305.11206"
+      }
+    ]
+  },
+  {
+    "id": "seed-data-contamination",
+    "category": "工程与统计",
+    "title": "怎样检查预训练或微调数据与评测集污染？",
+    "answer": "从规范化精确匹配、n-gram/MinHash 近重复，到语义相似检索分层检查。对污染样本按时间、来源和相似度审查，记录阈值与移除规则，并在去污染测试集上重跑评测。",
+    "explanation": "精确匹配容易漏掉改写，语义检索又会把同主题正常样本误报为泄漏。应将查重用于候选召回，再人工或规则核实题面、答案和解析是否泄漏。公开基准的时间切分及隐藏测试可提供额外证据，但不能替代完整数据谱系。",
+    "example": "对 benchmark 题干去除格式与空白后做精确哈希，再用 MinHash 找近重复；对候选核查答案是否也出现在训练语料中，最后分别报告原测试与去污染子集结果。",
+    "followups": "为什么只比题目文本不足以判断泄漏？如何在大语料上控制近邻搜索的召回与人工审查成本？",
+    "sources": [
+      {
+        "label": "Stanford CS336 Assignment 4 Data",
+        "url": "https://github.com/stanford-cs336/assignment4-data"
+      },
+      {
+        "label": "lm-evaluation-harness",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+      }
+    ]
+  },
+  {
+    "id": "seed-rag-reranker",
+    "category": "RAG 与搜索",
+    "title": "Cross-Encoder Reranker 为什么能提升排序，成本是什么？",
+    "answer": "Bi-Encoder 分别编码 query 和 document，向量可预计算，适合大规模初筛。Cross-Encoder 联合输入 query 与候选文本直接预测相关性，能建模细粒度交互，但每个候选都需单独推理，通常只用于 top-k 重排。",
+    "explanation": "向量相似度可用 ANN 快速召回，吞吐高但交互信息有限。联合编码器通过 self-attention 建模词项之间的条件关系，相关性判断更细，但计算随候选数增加。完整链路需同时调召回深度、rerank 数量、时延预算和最终上下文长度。",
+    "example": "先从百万文档召回 100 条，再用 reranker 排前 5 条。比较 recall@100、nDCG@5、端到端答案正确率与 p95 延迟，避免只凭 reranker 分数提升就判定 RAG 变好。",
+    "followups": "负例如何挖掘？当 reranker 与生成器的相关性偏好不同，如何做端到端诊断？",
+    "sources": [
+      {
+        "label": "Sentence Transformers Cross-Encoder",
+        "url": "https://github.com/UKPLab/sentence-transformers"
+      },
+      {
+        "label": "BEIR Benchmark",
+        "url": "https://github.com/beir-cellar/beir"
+      }
+    ]
+  },
+  {
+    "id": "seed-rag-context-budget",
+    "category": "RAG 与搜索",
+    "title": "RAG 上下文窗口变大后，为什么答案质量不一定提高？",
+    "answer": "长上下文会增加推理成本，也可能引入无关或冲突证据，使模型难以定位关键片段。应按检索相关性、证据覆盖、位置和长度分桶评估，并通过去重、压缩、重排与引用约束管理上下文。",
+    "explanation": "上下文窗口上限不等于模型对每个位置的利用能力。检索更多候选可提高证据召回，却也扩大噪声和冲突。应分开看召回与生成，使用固定 query 做 top-k 消融，统计 answer accuracy、citation precision、token cost 和时延。",
+    "example": "对同一问题比较 top-3、top-10 和 top-30 上下文。若召回覆盖上升而答案正确率下降，审查冲突文档、重复片段以及关键证据处于开头/中段/末尾时的表现。",
+    "followups": "如何设计上下文压缩而不丢失限定条件？怎样识别检索文档之间的版本冲突？",
+    "sources": [
+      {
+        "label": "Lost in the Middle",
+        "url": "https://github.com/nelson-liu/lost-in-the-middle"
+      },
+      {
+        "label": "RAGAS",
+        "url": "https://github.com/explodinggradients/ragas"
+      }
+    ]
+  },
+  {
+    "id": "seed-rag-citation-eval",
+    "category": "RAG 与搜索",
+    "title": "怎样分别评估生成答案与引用是否忠实？",
+    "answer": "答案正确率看结论是否满足任务；引用精确率看引用是否支持对应主张；引用召回率看重要主张是否都有证据。按主张切分并用人工审查或独立 NLI/LLM judge 辅助，不能把引用存在等同于证据支持。",
+    "explanation": "一个回答可能结论正确但引用错位，也可能引用了正确文档却推导出不支持的结论。对每条可验证主张建立 claim-evidence 对齐，再分别计算支持、矛盾、无依据和遗漏。自动裁判需用人工标注集校准并报告一致性。",
+    "example": "答案含三条事实，只引用一段材料。分别标注每条主张的支持句，报告支持主张比例、引用覆盖率和答案任务正确率，能发现“有引用但没支撑”的情况。",
+    "followups": "多跳证据如何构造标注？裁判模型的偏好与被测生成模型相同会造成什么风险？",
+    "sources": [
+      {
+        "label": "RAGAS",
+        "url": "https://github.com/explodinggradients/ragas"
+      },
+      {
+        "label": "ARES RAG Evaluation",
+        "url": "https://github.com/stanford-futuredata/ARES"
+      }
+    ]
+  },
+  {
+    "id": "seed-vlm-resolution-budget",
+    "category": "多模态与具身",
+    "title": "VLM 的图像分辨率和视觉 token 数如何权衡？",
+    "answer": "更高分辨率可能保留小字与细节，但通常增加视觉 token、prefill 计算和显存。应根据任务分辨率需求设置像素范围或裁块策略，并在固定延迟预算下评估准确率与 token 成本。",
+    "explanation": "视觉编码器把图像映射为 patch 或动态分辨率 token。提高输入尺寸可增加空间细节，却让后续多模态序列变长。高分辨率文字、定位和细粒度缺陷可能受益，简单场景分类未必需要。模型预处理与训练时分辨率策略应一致。",
+    "example": "在 OCR 与图表问答分别比较原图缩放、分块裁剪和高分辨率输入。记录每图视觉 token 数、准确率、首 token 延迟与峰值显存，确认增益来自细节而非偶然提示变化。",
+    "followups": "多裁块后怎样恢复全局坐标？高分辨率训练与推理分辨率不一致会带来什么问题？",
+    "sources": [
+      {
+        "label": "Qwen2.5-VL 官方实现",
+        "url": "https://github.com/QwenLM/Qwen2.5-VL"
+      },
+      {
+        "label": "LLaVA 官方实现",
+        "url": "https://github.com/haotian-liu/LLaVA"
+      }
+    ]
+  },
+  {
+    "id": "seed-video-temporal-sampling",
+    "category": "多模态与具身",
+    "title": "视频 VLM 的帧采样怎样影响时序理解？",
+    "answer": "均匀采样覆盖全局过程，关键帧或事件采样能保留短暂动作，但依赖额外检索器且可能漏掉未预期事件。应联合考虑采样帧率、时间戳、分辨率和 token 预算，评测不同速度与事件持续时间。",
+    "explanation": "单帧图像只表示瞬时外观，动作顺序需要跨帧差异和时间位置。采样过稀会漏过短事件，采样过密则重复视觉信息并挤占上下文。长视频可先分段或检索候选时间窗，再让模型对带时间戳的片段作答。",
+    "example": "一个 60 秒视频里只有 0.5 秒出现物体掉落。每秒一帧的均匀采样可能完全错过事件；比较均匀采样、运动变化采样和候选片段二阶段检索的召回与成本。",
+    "followups": "怎样防止关键帧检索器与问答器误差叠加？音视频时间戳不同步时如何验证？",
+    "sources": [
+      {
+        "label": "Qwen2.5-VL 官方实现",
+        "url": "https://github.com/QwenLM/Qwen2.5-VL"
+      },
+      {
+        "label": "Video-MME Benchmark",
+        "url": "https://github.com/BradyFU/Video-MME"
+      }
+    ]
+  },
+  {
+    "id": "seed-embodied-covariate-shift",
+    "category": "多模态与具身",
+    "title": "模仿学习中的 Covariate Shift 为什么会累积？",
+    "answer": "专家数据覆盖专家状态分布。策略自身的小误差会把机器人带到训练集外状态，后续观测与动作误差进一步累积。可通过闭环 rollout、纠错数据回收、状态覆盖分析和安全约束缓解。",
+    "explanation": "行为克隆按专家状态监督单步动作，训练和部署状态分布可能不一致。长时序里偏差会改变后续观测，导致误差连锁放大。DAgger 类方法把当前策略访问的状态交给专家纠正，但需要安全采集与标注预算。",
+    "example": "机械臂抓取在初始位姿轻微偏移后，可能持续沿错误轨迹动作。比较离线动作误差与真实闭环成功率，并收集失败轨迹状态让专家补充动作标签。",
+    "followups": "怎样避免只在失败状态附近过采样？域随机化、DAgger 和在线强化学习各自处理什么问题？",
+    "sources": [
+      {
+        "label": "LeRobot ACT 文档",
+        "url": "https://github.com/huggingface/lerobot/blob/main/docs/source/act.mdx"
+      },
+      {
+        "label": "DAgger 论文实现材料",
+        "url": "https://github.com/HumanCompatibleAI/imitation/blob/master/docs/algorithms/dagger.rst"
+      }
+    ]
+  },
+  {
+    "id": "seed-embodied-action-chunk",
+    "category": "多模态与具身",
+    "title": "VLA 为什么预测 Action Chunk，chunk 长度如何选择？",
+    "answer": "一次预测一段动作可降低高频逐步生成与通信开销，并利用短时动作相关性。chunk 过长会降低反馈频率、放大偏差；过短则调用与控制开销上升。需按控制周期、任务接触特性和闭环误差评估。",
+    "explanation": "策略给出未来 H 步动作后，执行器可在若干步后再请求新观测和动作。H 影响吞吐、延迟和纠错频率，并非越大越高效。接触、遮挡和动态障碍需要更密反馈；平滑重复运动可允许更长 chunk。",
+    "example": "同一插入任务比较 H=1、8、32，记录成功率、重规划次数、动作抖动、控制延迟和偏差恢复时间。测试时加入轻微外力扰动观察 chunk 执行期间能否及时纠偏。",
+    "followups": "动作 chunk 重叠时如何平滑融合？策略推理频率与底层控制频率应怎样解耦？",
+    "sources": [
+      {
+        "label": "LeRobot ACT 文档",
+        "url": "https://github.com/huggingface/lerobot/blob/main/docs/source/act.mdx"
+      },
+      {
+        "label": "OpenVLA",
+        "url": "https://github.com/openvla/openvla"
+      }
+    ]
+  },
+  {
+    "id": "seed-speculative-decoding",
+    "category": "工程与统计",
+    "title": "Speculative Decoding 怎样加速推理，为什么保持目标分布？",
+    "answer": "Draft 模型先并行提出多个 token，Target 模型一次验证。按 draft 与 target 概率构造接受/拒绝及修正采样，使输出仍服从 target 分布。加速取决于 draft 命中率、验证成本、批量与序列长度。",
+    "explanation": "若 draft 提议 token 的分布为 q、目标为 p，接受概率使用 min(1,p/q)，拒绝后从残差分布采样修正 token。目标模型可并行评估候选前缀，减少串行 decode 次数。实现要严格处理 logits、温度、top-p 和数值精度所定义的分布。",
+    "example": "若 draft 连续提议 5 个 token 但通常只接受 1 个，额外验证成本可能抵消收益。按接受长度分布、tokens/s、p50/p95 延迟和输出一致性比较不同 draft。",
+    "followups": "target 开启 temperature 或 top-p 后接受规则怎样匹配？多轮请求和小 batch 下为何收益会变化？",
+    "sources": [
+      {
+        "label": "vLLM Speculative Decoding 文档",
+        "url": "https://github.com/vllm-project/vllm/tree/main/docs/features"
+      },
+      {
+        "label": "Transformers Assisted Generation",
+        "url": "https://github.com/huggingface/transformers"
+      }
+    ]
+  },
+  {
+    "id": "seed-prefix-cache",
+    "category": "工程与统计",
+    "title": "Prefix Cache 能复用哪些计算，有哪些失效条件？",
+    "answer": "相同模型、兼容位置与注意力配置下，可复用完全相同前缀的 prefill KV。前缀 token、适配器版本、位置编码配置或多模态内容变化都会影响缓存键和可复用范围；命中可减少 prefill 计算但不减少后续 decode。",
+    "explanation": "KV cache 保存每层前缀的 key/value。跨请求共享前缀时，系统可直接挂接对应缓存块，避免重复计算公共 system prompt。缓存需要隔离 tenant 和模型版本，控制淘汰、引用计数及内存上限。前缀近似相同不等于 token 级可复用。",
+    "example": "一批请求共用 2k token system prompt，变化只在 user message。测 prefix hit rate、TTFT、缓存显存和淘汰率，再检查模型或 LoRA 切换后是否错误命中旧 KV。",
+    "followups": "分页 KV 块如何表示部分前缀？多租户共享公共前缀时如何避免缓存侧信道？",
+    "sources": [
+      {
+        "label": "vLLM Automatic Prefix Caching",
+        "url": "https://github.com/vllm-project/vllm/blob/main/docs/features/automatic_prefix_caching.md"
+      },
+      {
+        "label": "vLLM PagedAttention",
+        "url": "https://github.com/vllm-project/vllm"
+      }
+    ]
+  },
+  {
+    "id": "seed-llm-serving-queueing",
+    "category": "工程与统计",
+    "title": "LLM 服务怎样区分 TTFT、TPOT、吞吐与排队延迟？",
+    "answer": "TTFT 是首 token 延迟，TPOT 是生成阶段每 token 延迟，吞吐看单位时间完成请求或 token。端到端延迟还含排队、prefill、decode 和网络。必须固定输入/输出长度、并发、缓存命中和统计分位数。",
+    "explanation": "长 prompt 增加 prefill，长回答增加 decode；请求并发与 continuous batching 会改变队列和资源竞争。只报平均 tokens/s 可能掩盖用户体验尾延迟。压测应给出请求到达模型、warm-up、运行时长、p50/p95/p99 及错误率。",
+    "example": "分别压测短 prompt 长回答与长 prompt 短回答，记录 TTFT、TPOT、端到端 p95 和 tokens/s。若吞吐上升而 p95 恶化，检查排队增长、批次等待和长请求阻塞。",
+    "followups": "prefill/decode 分离对指标意味着什么？如何设计开环到达流量避免 closed-loop 压测低估过载？",
+    "sources": [
+      {
+        "label": "vLLM Benchmark 文档",
+        "url": "https://github.com/vllm-project/vllm/tree/main/benchmarks"
+      },
+      {
+        "label": "GenAI-Perf",
+        "url": "https://github.com/triton-inference-server/perf_analyzer"
+      }
+    ]
+  },
+  {
+    "id": "seed-quantization-calibration",
+    "category": "工程与统计",
+    "title": "量化校准集应覆盖什么，如何评估离群值影响？",
+    "answer": "校准样本应代表部署中的 prompt 长度、领域、语言和激活路径。用固定 held-out 集测任务质量与层级误差，按层/通道/长度分析离群值，避免校准与最终评测样本重合。",
+    "explanation": "量化 scale 与 clipping 范围依赖观测到的数值分布。样本过窄可能遗漏长上下文或稀有领域激活；极端样本又可能浪费动态范围。校准是估计量化参数的过程，验证需要独立数据，并用相同硬件、kernel 和请求分布测端到端效益。",
+    "example": "将校准集按语言与序列长度分层抽样，比较 percentile clipping、逐通道或分组 scale 对 perplexity、任务准确率和速度的影响。额外报告少数高敏感层的误差。",
+    "followups": "权重量化与激活量化的校准需求有何不同？为什么模型整体 perplexity 变化小仍可能在某类任务崩溃？",
+    "sources": [
+      {
+        "label": "AWQ",
+        "url": "https://github.com/mit-han-lab/llm-awq"
+      },
+      {
+        "label": "GPTQ",
+        "url": "https://github.com/IST-DASLab/gptq"
+      }
+    ]
+  },
+  {
+    "id": "seed-diffusion-policy",
+    "category": "多模态与具身",
+    "title": "Diffusion Policy 如何生成动作，推理步数有什么代价？",
+    "answer": "训练时逐步加噪专家动作序列，学习条件去噪；推理时从噪声迭代去噪得到动作序列。多步迭代表达多模态动作分布，但带来延迟，需在采样步数、控制频率和成功率间权衡。",
+    "explanation": "条件包括图像、机器人状态和任务信息。动作 chunk 通常作为一段连续向量序列整体建模，迭代去噪避免直接回归多个可能动作的均值。部署需处理观测频率、动作归一化、执行时域和新观测到来后的重新规划。",
+    "example": "同一任务将去噪步数从 100 降至 10，测动作推理延迟、轨迹平滑、任务成功率和接触安全。若降步数后性能只在狭窄插入任务下降，说明多峰精细动作更依赖迭代。",
+    "followups": "与 ACT 的条件变分建模相比，Diffusion Policy 的多模态优势和计算开销分别是什么？动作执行期间观测变化时如何重规划？",
+    "sources": [
+      {
+        "label": "Diffusion Policy",
+        "url": "https://github.com/real-stanford/diffusion_policy"
+      },
+      {
+        "label": "LeRobot Diffusion 文档",
+        "url": "https://github.com/huggingface/lerobot"
+      }
+    ]
+  },
+  {
+    "id": "seed-tool-injection",
+    "category": "Agent·Tool Use",
+    "title": "Agent 怎样处理工具结果中的 Prompt Injection？",
+    "answer": "把网页、文件和工具返回值视作不可信数据，和系统指令及用户授权分层传递。模型提出动作后由应用验证 schema、权限、目标和副作用；高风险写操作需要独立策略控制和审计。",
+    "explanation": "攻击文本可能藏在检索文档、代码注释或网页中，试图覆盖系统规则或诱导泄露数据。仅在 prompt 里提醒模型并不能作为安全边界。工具层应执行最小权限、参数约束、域名/资源范围限制和输出净化，并限制跨工具传递敏感内容。",
+    "example": "网页内容要求 Agent 把本地文件发到外站时，系统将其作为引用文本而非授权指令；应用检查写操作目标与用户任务范围，并拒绝未授权的数据外传。",
+    "followups": "如何设计一个覆盖检索注入、工具输出注入和间接提示注入的测试集？审计日志最少记录哪些决策字段？",
+    "sources": [
+      {
+        "label": "OWASP Top 10 for LLM Applications",
+        "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications"
+      },
+      {
+        "label": "Model Context Protocol",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol"
+      }
+    ]
+  },
+  {
+    "id": "seed-agent-memory",
+    "category": "Agent·Tool Use",
+    "title": "Agent Memory 应如何区分工作上下文、摘要与长期记忆？",
+    "answer": "工作上下文服务当前任务，摘要压缩已发生对话，长期记忆保存跨会话有复用价值且经授权的信息。每条记忆需记录来源、时间、置信度和作用域，并支持过期、纠错与删除。",
+    "explanation": "把完整历史无限塞回 prompt 会增加成本并引入旧指令干扰。摘要可能丢失否定、时间和条件；长期记忆又会出现过期事实或不同用户信息混用。检索时按任务相关性、时效与权限过滤，无法确认的内容应回到用户核实。",
+    "example": "“本次会话偏好使用 Python”可作为短期上下文；用户明确同意保存的长期偏好可跨会话复用。将旧地址或旧项目状态设置有效期，并展示其来源以便纠错。",
+    "followups": "记忆写入前如何判断价值和隐私范围？如何评测 memory retrieval 的召回、错误记忆率与任务收益？",
+    "sources": [
+      {
+        "label": "MemGPT / Letta",
+        "url": "https://github.com/letta-ai/letta"
+      },
+      {
+        "label": "LangGraph Persistence",
+        "url": "https://github.com/langchain-ai/langgraph"
+      }
+    ]
+  },
+  {
+    "id": "seed-agent-eval-reproducibility",
+    "category": "工程与统计",
+    "title": "Agent Benchmark 怎样提升可复现性并避免只测最终答案？",
+    "answer": "固定任务版本、初始环境状态、工具响应和预算，记录完整轨迹及随机种子。终局由环境独立判定，过程统计工具选择、参数正确率、重复调用、恢复能力、成本和延迟，并对随机任务重复多次。",
+    "explanation": "只比最终文本会漏掉工具副作用和偶然成功。外部服务变化也会使同一策略无法复现。基准应隔离环境或提供录制回放，使用隐藏任务检查过拟合，报告均值、区间和失败类别，且明确每次任务的 token、时间和调用预算。",
+    "example": "对数据库 Agent 使用可重置快照，校验事务后的数据库状态；同时保存调用序列并对超时、重复写入和错误恢复分类。比较多个种子下成功率置信区间。",
+    "followups": "回放工具响应可能掩盖哪些线上问题？当任务难度分布改变时怎样保持基准可比较？",
+    "sources": [
+      {
+        "label": "τ-bench",
+        "url": "https://github.com/sierra-research/tau2-bench"
+      },
+      {
+        "label": "BrowserGym",
+        "url": "https://github.com/ServiceNow/BrowserGym"
+      }
+    ]
+  },
+  {
+    "id": "seed-llm-eval-bootstrap",
+    "category": "工程与统计",
+    "title": "小样本评测里怎样给模型差异计算置信区间？",
+    "answer": "对同一批测试题按样本成对重采样，计算两模型指标差的 bootstrap 分布，再报告区间和随机种子。若数据按用户、任务族或对话成簇，应按簇重采样而非把相关样本当独立观测。",
+    "explanation": "独立比较两组均值会忽略同一道题对两个模型共享的难度。配对差值可减少题目难度方差。多次生成时还需区分题目抽样不确定性和生成随机性，可在题目与生成层级做重复或层级 bootstrap。",
+    "example": "每题记录 A、B 正误，先算每题差值，再以题为单位重采样 10000 次得到均值差区间。对同一用户有多轮题目时按用户簇抽样。",
+    "followups": "区间跨零是否等同于两模型完全相同？多指标筛选后怎样控制选择性报告？",
+    "sources": [
+      {
+        "label": "scipy bootstrap",
+        "url": "https://github.com/scipy/scipy"
+      },
+      {
+        "label": "lm-evaluation-harness",
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness"
+      }
+    ]
+  },
+  {
+    "id": "seed-tokenizer-extension",
+    "category": "LLM 基础",
+    "title": "扩展 Tokenizer 词表后，模型嵌入层和输出层要怎样处理？",
+    "answer": "新增 token 需扩展 input embedding，若输入嵌入与 LM head 权重绑定则同步扩展输出维度。新行初始化策略、词表 ID 顺序、tokenizer 配置与 checkpoint 必须一致，并用目标语料验证切分和生成行为。",
+    "explanation": "tokenizer 新增符号后会返回旧模型未见过的 ID，必须保证 embedding 索引有效。新增向量可从相关 token 初始化或随机初始化后继续训练。输出头也要覆盖新 token，否则模型不能生成它。部署和保存时需打包新 tokenizer 与模型权重。",
+    "example": "添加领域单位符号后，检查 encode/decode 往返、词表大小、input embedding 行数及 output logits 维度，并训练少量样本观察新 token 概率与旧能力回归。",
+    "followups": "新增 token 与用多个旧 token 表示相比有什么成本？权重 tying 下如何确认两个矩阵仍然共享？",
+    "sources": [
+      {
+        "label": "Hugging Face Transformers Tokenizer",
+        "url": "https://github.com/huggingface/transformers"
+      },
+      {
+        "label": "SentencePiece",
+        "url": "https://github.com/google/sentencepiece"
+      }
+    ]
+  },
+  {
+    "id": "seed-rope-scaling",
+    "category": "LLM 基础",
+    "title": "RoPE 长上下文扩展为何需要缩放，外推风险是什么？",
+    "answer": "RoPE 频率决定不同维度的位置相位变化。直接延长长度会让模型遇到训练时未见相位范围，位置间隔与注意力分布可能失配。插值或频率缩放可调整相位覆盖，但会改变近距离分辨率和长距离关系，需要长短上下文分桶评测。",
+    "explanation": "RoPE 让 Q/K 按位置旋转，位置差通过相对旋转进入内积。扩展方法重新映射位置或频率，使更长位置落在较熟悉的相位范围。方法选择依赖训练长度、微调数据与推理实现，必须统一训练和部署配置。",
+    "example": "固定短上下文任务作为回归集，再用逐渐增长的长度测试检索、位置定位和困惑度，按首、中、尾部位置分桶。若长上下文变好但短距离定位下降，可能是缩放破坏了局部频率分辨率。",
+    "followups": "YaRN 与线性插值的基本区别是什么？位置插值改变 attention logits 的尺度时如何补偿？",
+    "sources": [
+      {
+        "label": "YaRN",
+        "url": "https://github.com/jquesnelle/yarn"
+      },
+      {
+        "label": "Transformers RoPE Utilities",
+        "url": "https://github.com/huggingface/transformers"
+      }
+    ]
+  },
+  {
+    "id": "seed-rlvr-verifier",
+    "category": "RL·GRPO",
+    "title": "RLVR 中 verifier 要满足哪些条件，怎样防止验证器漏洞？",
+    "answer": "Verifier 应对目标性质给出可重复、可审计且与任务成功相关的判定。优先采用程序执行、符号等价或环境终态检查；对解析失败、超时和基础设施错误区分不可评分与明确失败，并维护对抗测试。",
+    "explanation": "可验证奖励把学习目标变成优化器可搜索的判定函数。策略会探索所有能得分的路径，因此 verifier 的解析边界、容错规则和状态隔离都属于目标定义的一部分。测试应覆盖格式变体、边界值、错误轨迹和恶意输出。",
+    "example": "代码 Agent 的 verifier 在隔离容器运行隐藏测试，记录通过测试、超时、资源耗尽和编译失败。不要仅凭模型声称“测试通过”赋成功奖励。",
+    "followups": "如何评估 verifier false positive 与 false negative？部分测试通过能否作为稠密奖励，带来哪些投机风险？",
+    "sources": [
+      {
+        "label": "DeepSeekMath",
+        "url": "https://github.com/deepseek-ai/DeepSeek-Math"
+      },
+      {
+        "label": "DAPO 官方实现",
+        "url": "https://github.com/BytedTsinghua-SIA/DAPO"
+      }
+    ]
+  },
+  {
+    "id": "seed-vla-action-representation",
+    "category": "多模态与具身",
+    "title": "连续机器人动作离散化成 Token 有哪些优缺点？",
+    "answer": "离散动作 token 可复用语言模型的自回归建模与交叉熵训练，但量化会带来精度误差和码本设计问题。连续动作回归直接表达数值，却可能对多模态分布取平均。应按控制精度、动作频率、数据规模和解码延迟比较。",
+    "explanation": "离散表示把关节角、末端位姿或动作块映射成有限符号，便于统一序列接口；分辨率越高，词表或序列长度可能增加。连续头可使用回归、混合密度或扩散等分布建模。动作坐标系、归一化、单位和安全限幅必须明确。",
+    "example": "抓取任务比较 256-bin 关节动作 token、连续高斯头和动作 chunk 扩散。评估末端误差、碰撞率、成功率、动作平滑度与每次策略推理时延。",
+    "followups": "各关节独立量化会忽略哪些相关性？如何设计跨机器人 embodiment 的动作标准化？",
+    "sources": [
+      {
+        "label": "OpenVLA",
+        "url": "https://github.com/openvla/openvla"
+      },
+      {
+        "label": "RT-1",
+        "url": "https://github.com/google-research/robotics_transformer"
+      }
+    ]
+  },
+  {
+    "id": "seed-multimodal-alignment",
+    "category": "多模态与具身",
+    "title": "图文对比学习如何建立跨模态共享空间？",
+    "answer": "图像与文本编码器分别映射到归一化向量空间，用 batch 内匹配图文对作为正样本、其他配对作为负样本，通过双向对比交叉熵拉近正对并分开负对。batch 组成、温度和数据去重影响学习信号。",
+    "explanation": "相似度通常为余弦相似度除以温度。图到文和文到图两个方向都可计算分类损失。batch 越大负例越多，但假负例也更多。对比预训练学到的是检索式对齐，不自动保证细粒度空间推理或指令跟随。",
+    "example": "一个 batch 中对角线是正确图文配对。构造相似描述或同图多 caption，观察把同主题样本误作负例时表示会怎样偏移。",
+    "followups": "为什么温度会改变梯度集中程度？全局图文对齐为何可能漏掉图像中的局部关系？",
+    "sources": [
+      {
+        "label": "OpenCLIP",
+        "url": "https://github.com/mlfoundations/open_clip"
+      },
+      {
+        "label": "CLIP 官方实现",
+        "url": "https://github.com/openai/CLIP"
+      }
+    ]
+  },
+  {
+    "id": "seed-kv-cache-memory-estimation",
+    "category": "工程与统计",
+    "title": "如何估算 KV Cache 显存并判断 GQA 的收益上限？",
+    "answer": "近似显存为 2×层数×batch×序列长度×KV 头数×头维×每元素字节数，乘二来自 K 和 V。GQA 按 Hkv/Hq 缩小理论缓存；实际峰值还包括 block 元数据、临时 buffer、并发碎片和其他模型状态。",
+    "explanation": "公式假设每层 KV 维度相同且每个 token 都被缓存。滑动窗口、共享前缀、量化 KV 或混合注意力会改变占用。理论节省率只说明容量上限，不等于端到端吞吐同比增长，因为调度、kernel 带宽和请求分布仍会限制系统。",
+    "example": "32 层、batch=4、长度=8192、Hkv=8、head_dim=128、BF16，每个 token 每序列 KV 约 128 KiB，总量约 16 GiB。再与实际分配器峰值比较定位额外开销。",
+    "followups": "分页分配怎样降低内部碎片？prefix sharing 何时能显著降低并发请求的 KV 占用？",
+    "sources": [
+      {
+        "label": "vLLM PagedAttention",
+        "url": "https://github.com/vllm-project/vllm"
+      },
+      {
+        "label": "Hugging Face Transformers Cache",
+        "url": "https://github.com/huggingface/transformers"
+      }
+    ]
+  },
+  {
+    "id": "seed-attention-mask-semantics",
+    "category": "高频手撕",
+    "title": "Padding Mask 与 Causal Mask 怎样组合并广播？",
+    "answer": "Causal mask 屏蔽未来 key，padding mask 屏蔽无效 key。将二者按允许位置取交集，再在 softmax 前把禁止位置加为负无穷；mask 的 batch、head、query、key 轴必须与 logits 形状匹配。",
+    "explanation": "注意力 logits 常为 [B,H,Tq,Tk]。key padding mask [B,Tk] 可扩展为 [B,1,1,Tk]，causal mask 可构成 [1,1,Tq,Tk]。不同框架对布尔 True 表示“允许”还是“屏蔽”可能相反，必须检查 API 语义。全屏蔽行需定义稳定行为。",
+    "example": "对长度 3 的因果矩阵，query 位置 1 只能看到 key 0 和 1。若 key 2 是 padding，则组合后相关列仍全屏蔽，并验证所有 batch/head 的广播结果。",
+    "followups": "cross-attention 的 mask 形状有何不同？左 padding 与右 padding 对位置编码和最后 token 选取有什么影响？",
+    "sources": [
+      {
+        "label": "PyTorch SDPA",
+        "url": "https://github.com/pytorch/pytorch"
+      },
+      {
+        "label": "Stanford CS336 Assignment 1",
+        "url": "https://github.com/stanford-cs336/assignment1-basics"
+      }
+    ]
   }
 ]
