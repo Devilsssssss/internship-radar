@@ -168,6 +168,32 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .question-progress-copy strong { color: var(--deep); font-size: 13px; }
 .question-progress-track { height: 7px; overflow: hidden; border-radius: 20px; background: #dfe6dd; }
 .question-progress-track span { display: block; height: 100%; border-radius: inherit; background: #55765f; transition: width 180ms ease-out; }
+.study-tools { margin-top: 14px; padding: 15px; border: 1px solid var(--rule); border-radius: 8px; background: #f0f1e8; }
+.study-tool-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 11px; }
+.study-tool-heading h2 { margin: 0; color: var(--deep); font-size: 17px; }
+.study-tool-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.learning-paths { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.path-option { display: flex; min-width: 0; min-height: 83px; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 6px; padding: 9px 10px; border: 1px solid #d7ddd2; border-radius: 5px; background: #fafaf5; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.path-option strong { color: var(--deep); font-size: 13px; }
+.path-option span, .path-option small { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.path-option[aria-pressed="true"] { border-color: #688875; background: #e2eadf; box-shadow: inset 0 -2px #55765f; }
+.review-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 11px; border-top: 1px solid #d7ddd2; }
+.review-toolbar > div { display: grid; flex: 1 1 220px; gap: 2px; }
+.review-toolbar strong { color: var(--deep); font-size: 13px; }
+.review-toolbar span { color: var(--muted); font-size: 11px; }
+.review-toolbar .select-wrap select { min-height: 36px; }
+.mock-session { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 10px; padding: 10px; border-left: 3px solid #55765f; background: #e4eadf; }
+.mock-session-copy { display: grid; flex: 1 1 220px; gap: 3px; }
+.mock-session-copy strong { color: var(--deep); font-size: 13px; }
+.mock-session-copy span { color: var(--muted); font-size: 12px; }
+.review-grades { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--rule); }
+.review-grades > span { margin-right: auto; color: var(--deep); font-size: 12px; font-weight: 600; }
+.review-next-date { flex-basis: 100%; color: var(--muted); font-size: 11px; }
+.review-grades .action-button { min-height: 34px; padding-inline: 9px; font-size: 12px; }
+.lesson-guide p + p { margin-top: 8px; }
+.lesson-guide p strong { display: inline-block; min-width: 6em; color: var(--deep); }
+.source-audit { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: 11px; }
+.source-audit a { color: #8a4436; }
 .interview-list { display: grid; gap: 19px; }
 .interview-group { min-width: 0; border-top: 2px solid #8ea79a; }
 .interview-group > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; padding: 12px 2px 8px; }
@@ -254,6 +280,8 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
   .study-heading { padding-top: 24px; }
   .study-filters .select-wrap { flex: 1 1 120px; }
   .question-progress { grid-template-columns: 1fr; gap: 8px; }
+  .learning-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .review-toolbar > div { flex-basis: 100%; }
   .question-workspace { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .question-index { position: static; }
   .question-list { max-height: 156px; }
@@ -261,6 +289,8 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
   .lesson-index-link { display: inline-flex; }
   .question-categories button, #questions .action-button, .lesson-review select { min-height: 44px; }
   .lesson-section p { font-size: 16px; }
+  .review-grades { align-items: stretch; }
+  .review-grades > span { flex-basis: 100%; }
 }
 @media (max-width: 460px) {
   h1 { font-size: 36px; }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=study-4">
+  <link rel="stylesheet" href="styles.css?v=study-5">
 </head>
 <body>
   <header class="topbar">
@@ -91,6 +91,17 @@
         <div class="study-actions"><button id="random-question" class="action-button" type="button">抽一题</button><button id="add-question" class="action-button primary" type="button" aria-haspopup="dialog">新增题卡</button></div>
       </header>
       <div id="question-progress" class="question-progress" aria-label="题库掌握进度"></div>
+      <section class="study-tools" aria-label="学习安排">
+        <div class="study-tool-heading"><h2>按路线学习</h2><p>从基础概念逐步走到训练、Agent 和系统实践。</p></div>
+        <div id="learning-paths" class="learning-paths" role="group" aria-label="学习路线"></div>
+        <div class="review-toolbar">
+          <div><strong id="review-due-count">今日复习 0 题</strong><span id="review-next-due">记下掌握度后自动安排复习</span></div>
+          <button id="start-due-review" class="action-button" type="button">开始今日复习</button>
+          <label class="select-wrap"><span class="sr-only">模拟面试时长</span><select id="mock-duration" aria-label="模拟面试时长"><option value="10">10 分钟</option><option value="20" selected>20 分钟</option><option value="30">30 分钟</option></select></label>
+          <button id="start-mock-interview" class="action-button primary" type="button">开始模拟面试</button>
+        </div>
+        <div id="mock-session" class="mock-session" hidden aria-live="polite"></div>
+      </section>
       <div class="question-workspace">
         <aside class="question-index" aria-label="题目目录">
           <div class="study-filters" role="group" aria-label="题卡筛选">
@@ -138,6 +149,6 @@
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
   <script src="app.js?v=study-2" defer></script>
-  <script src="study.js?v=study-4" defer></script>
+  <script src="study.js?v=study-5" defer></script>
 </body>
 </html>

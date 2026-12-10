@@ -3,6 +3,33 @@ const interviewDirections = ["Agent", "后训练", "RL", "大模型工程", "多
 const interviewRounds = ["一面", "二面", "三面", "HR面"];
 const interviewResults = ["待定", "通过", "挂"];
 const questionCategories = ["LLM 基础", "后训练 SFT·LoRA", "RL·GRPO", "Agent·Tool Use", "RAG 与搜索", "多模态与具身", "高频手撕", "工程与统计"];
+const learningPaths = [
+  { id: "foundation", title: "LLM 基础", description: "注意力、位置编码、推理与缓存", ids: ["seed-attention", "seed-gqa", "seed-rope", "seed-kv-cache", "seed-rmsnorm", "seed-bpe", "seed-moe", "seed-sampling", "seed-flash-attention"] },
+  { id: "post-training", title: "后训练", description: "SFT 数据、LoRA、偏好优化", ids: ["seed-sft-mask", "seed-lora", "seed-qlora", "seed-packing", "seed-sft-data-quality", "seed-distillation", "seed-preference-noise", "seed-dpo", "seed-adapter-deploy"] },
+  { id: "rl-agent", title: "RL 与 Agent", description: "PPO、GRPO 到可靠工具调用", ids: ["seed-gae", "seed-ppo", "seed-grpo", "seed-rlvr", "seed-dapo", "seed-gspo", "seed-rollouts", "seed-reward-diagnostics", "seed-tool-calling", "seed-agent-retry", "seed-react-planning", "seed-agent-state", "seed-agent-budget"] },
+  { id: "retrieval-multimodal", title: "RAG 与多模态", description: "检索、VLM、VLA 与具身评测", ids: ["seed-rag", "seed-rag-chunking", "seed-hybrid-search", "seed-rag-failure", "seed-rag-or-sft", "seed-vlm-architecture", "seed-vla-actions", "seed-act-diffusion", "seed-sim-to-real", "seed-world-model-eval"] },
+  { id: "coding-systems", title: "手撕与工程", description: "张量实现、统计与在线服务", ids: ["seed-stable-softmax", "seed-gqa-code", "seed-lora-code", "seed-rl-loss-code", "seed-top-k", "seed-lru-cache", "seed-binary-boundary", "seed-online-mean-variance", "seed-paired-bootstrap", "seed-serving", "seed-paged-attention", "seed-zero-parallel", "seed-quantization"] }
+];
+const interviewGuides = {
+  "seed-attention": ["先说明独立零均值、单位方差假设，再写 Var(q·k)=dₖ 与 1/√dₖ 缩放。", "若分量方差为 σ²，点积方差约 dₖσ⁴，缩放依据是 logits 方差而非头数。"],
+  "seed-gqa": ["先比较 Hq 与 Hkv，再估算每层 KV 字节数 2×B×T×Hkv×d×bytes。", "关注实际 kernel 是否重复加载或展开 KV，峰值吞吐还受带宽、batch 和缓存布局影响。"],
+  "seed-kv-cache": ["区分 prefill 的并行计算与 decode 的逐 token 读缓存，给出含 batch、层数、精度的显存公式。", "分页、共享前缀、beam 重排和长上下文带宽都会改变真实显存与延迟。"],
+  "seed-sft-mask": ["画出 input token、shift 后 label、ignore_index 三行，对齐 role 边界后再解释 loss。", "检查截断、packing、EOS、全 mask 样本以及 padding 对归约分母的影响。"],
+  "seed-lora": ["写 ΔW=(α/r)BA，标明 A∈R^{r×d_in}、B∈R^{d_out×r}，说明初始化为何让初始增量为零。", "rank、alpha、dropout 和 target modules 共同决定效果，合并前核对权重转置与缩放约定。"],
+  "seed-dpo": ["从偏好对的策略/参考模型 log-ratio 写出 sigmoid 目标，解释 beta 控制偏离参考策略的尺度。", "注意 chosen/rejected 顺序、token logprob 求和或平均、长度偏置和参考模型冻结。"],
+  "seed-ppo": ["定义 ratio、advantage，再写 min(rA, clip(r)A)；解释正负 advantage 两侧的截断效果。", "逐 token 与整序列 ratio、padding mask、KL 项和 batch 归约都可能造成实现差异。"],
+  "seed-grpo": ["按 prompt 分组采样，写组内 reward 标准化的 advantage，再说明 clipped policy objective。", "组内奖励方差为零、长度偏置、KL 约束与 token/sequence 归约是常见失效边界。"],
+  "seed-tool-calling": ["讲清模型产出结构化动作、参数校验、权限检查、执行、结果回填与停止条件。", "工具输出是不可信输入；为超时、重复调用、幂等性和副作用设置边界。"],
+  "seed-rag-failure": ["按 query、召回、排序、上下文组装、生成和引用逐层切分指标定位。", "用固定样本和 oracle 上下文做消融，区分知识缺失、检索错配与生成不忠实。"],
+  "seed-vla-actions": ["分别说明视觉/语言编码、动作表示、时序 chunk 和控制频率，并标注张量维度。", "离线动作误差不等于闭环成功率，关注延迟、观测分布漂移和安全约束。"],
+  "seed-stable-softmax": ["按行减最大值、指数化、mask、归一化，交代全 mask 行如何定义。", "在 FP16/BF16 中用更高精度累加，验证大 logits、极小温度和 mask 广播形状。"],
+  "seed-gqa-code": ["标注 Q[B,Hq,T,D]、K/V[B,Hkv,T,D]，明确 Hq 能被 Hkv 整除及分组映射。", "先做小张量与 MHA 等价性测试，再处理 causal mask、非连续内存和梯度。"],
+  "seed-lora-code": ["写出线性层主分支与低秩分支的前向，说明初始化、缩放、dtype 和 merge。", "比较 merge 前后输出，测试 bias、训练/推理模式与权重冻结。"],
+  "seed-rl-loss-code": ["逐步构造 old/new logprob、ratio、advantage、clip、mask 与归约。", "单元测试 padding、全 mask、正负 advantage、ratio 边界和梯度有限性。"],
+  "seed-paired-bootstrap": ["对同一批样本的成对差值重采样，报告区间、重复次数和随机种子。", "样本必须按配对单位抽取；数据有用户或任务簇时应按簇 bootstrap。"],
+  "seed-judge": ["先定义评分维度与 rubric，再测重复性、位置偏差、长度偏差和人工一致性。", "judge 分数是带噪测量，需盲化候选顺序，并对关键结论做人工抽检。"],
+  "seed-zero-parallel": ["按参数、梯度、优化器状态逐阶段列出切分对象与通信代价。", "训练状态显存之外还要算激活、临时 buffer、碎片和 checkpoint 重组。"]
+};
 const studyFields = {
   review: {
     coding: "手撕算法题", theory: "八股与理论问题", projects: "项目追问与卡壳点", reflection: "复盘与标准回答"
@@ -12,7 +39,8 @@ const studyFields = {
 };
 const study = {
   view: "review", category: "", seeds: [], filteredQuestions: [], seedStatus: "loading",
-  questionId: null, selfTest: false, editor: null
+  questionId: null, selfTest: false, editor: null, pathId: "", dueOnly: false,
+  sourceChecks: {}, mockSession: null, mockTimer: null
 };
 const get = (id) => document.getElementById(id);
 const mainTabs = [...get("main-tabs").querySelectorAll("[role=tab]")];
@@ -207,6 +235,9 @@ function renderQuestions() {
   const counts = Object.fromEntries(masteryLevels.map((mastery) => [mastery, 0]));
   for (const card of list) counts[state.personal.questionPrefs[card.id]?.mastery || "未看"]++;
   const mastered = list.length ? Math.round(counts["已掌握"] / list.length * 100) : 0;
+  renderLearningPaths(list);
+  renderDueReviews(list);
+  renderMockSession();
   get("question-progress").innerHTML = `<div class="question-progress-copy"><strong>${list.length} 道题</strong><span>未看 ${counts["未看"]}</span><span>模糊 ${counts["模糊"]}</span><span>已掌握 ${counts["已掌握"]}</span></div><div class="question-progress-track" role="img" aria-label="${mastered}% 已掌握"><span style="width:${mastered}%"></span></div>`;
   get("question-categories").innerHTML = [["", "全部"], ...questionCategories.map((category) => [category, category])]
     .map(([value, label]) => {
@@ -217,7 +248,10 @@ function renderQuestions() {
   const filtered = list.filter((card) => {
     const { mastery = "未看", note = "" } = state.personal.questionPrefs[card.id] || {};
     const matchesLevel = !level || (level === "unmastered" ? mastery !== "已掌握" : mastery === level);
-    return matchesLevel && (!study.category || study.category === card.category) &&
+    const path = learningPaths.find(({ id }) => id === study.pathId);
+    const dueAt = state.personal.questionPrefs[card.id]?.dueAt;
+    const isDue = Boolean(dueAt && new Date(dueAt).getTime() <= Date.now());
+    return (!study.dueOnly || isDue) && (!path || path.ids.includes(card.id)) && matchesLevel && (!study.category || study.category === card.category) &&
       searchMatches(query, [card.title, card.category, card.answer, card.explanation, card.example, card.followups, note]);
   });
   study.filteredQuestions = filtered;
@@ -231,7 +265,136 @@ function renderQuestions() {
     </button>`;
   }).join("");
   renderQuestionReader();
+  renderReviewControls();
 }
+
+function renderReviewControls() {
+  const review = questionReader.querySelector(".lesson-review");
+  if (!review || questionReader.querySelector(".review-grades")) return;
+  const group = document.createElement("div");
+  group.className = "review-grades";
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "复习结果");
+  const dueAt = state.personal.questionPrefs[study.questionId]?.dueAt;
+  const nextReview = dueAt ? "下次复习 " + formatDate(dueAt) : "首次评分后加入复习计划";
+  group.innerHTML = "<span>复习结果</span><button type=\"button\" class=\"action-button\" data-review-grade=\"again\">需要重学 · 10 分钟</button><button type=\"button\" class=\"action-button\" data-review-grade=\"hard\">有点模糊 · 1 天</button><button type=\"button\" class=\"action-button\" data-review-grade=\"good\">已掌握 · 3 天起</button><small class=\"review-next-date\">" + escapeHtml(nextReview) + "</small>";
+  review.insertAdjacentElement("afterend", group);
+}
+
+function renderLearningPaths(list) {
+  const container = get("learning-paths");
+  const paths = learningPaths.map((path) => {
+    const questions = path.ids.map((id) => list.find((card) => card.id === id)).filter(Boolean);
+    const mastered = questions.filter(({ id }) => state.personal.questionPrefs[id]?.mastery === "已掌握").length;
+    return "<button type=\"button\" class=\"path-option\" data-learning-path=\"" + path.id + "\" aria-pressed=\"" + (path.id === study.pathId) + "\"><strong>" + path.title + "</strong><span>" + path.description + "</span><small>" + mastered + " / " + questions.length + " 已掌握</small></button>";
+  }).join("");
+  container.innerHTML = "<button type=\"button\" class=\"path-option\" data-learning-path=\"\" aria-pressed=\"" + (!study.pathId) + "\"><strong>自由浏览</strong><span>全部专题</span></button>" + paths;
+}
+
+function renderDueReviews(list) {
+  const due = list.filter(({ id }) => {
+    const dueAt = state.personal.questionPrefs[id]?.dueAt;
+    return dueAt && new Date(dueAt).getTime() <= Date.now();
+  });
+  get("review-due-count").textContent = "今日复习 " + due.length + " 题";
+  get("review-next-due").textContent = study.dueOnly ? "正在查看到期题目" : due.length ? "复习后按掌握情况自动安排下次出现" : "没有到期题目，按路线继续学习";
+  const button = get("start-due-review");
+  button.textContent = study.dueOnly ? "退出今日复习" : "开始今日复习";
+  button.disabled = due.length === 0 && !study.dueOnly;
+}
+
+function renderMockSession() {
+  const panel = get("mock-session");
+  const session = study.mockSession;
+  panel.hidden = !session;
+  if (!session) return;
+  if (session.finished) {
+    panel.innerHTML = "<div class=\"mock-session-copy\"><strong>本轮模拟完成</strong><span>共抽到 " + session.ids.length + " 道题。建议回看模糊题，并将掌握度记录到题卡。</span></div><button class=\"action-button\" type=\"button\" data-mock-end>关闭</button>";
+    return;
+  }
+  const seconds = Math.max(0, Math.ceil((session.endsAt - Date.now()) / 1000));
+  const current = session.index + 1;
+  const clock = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+  panel.innerHTML = "<div class=\"mock-session-copy\"><strong>模拟面试 · " + current + " / " + session.ids.length + "</strong><span>剩余 <b class=\"mock-clock\">" + clock + "</b> · 先口述思路，再展开参考答案</span></div><button class=\"action-button\" type=\"button\" data-mock-reveal>显示参考答案</button><button class=\"action-button\" type=\"button\" data-mock-next>下一题</button><button class=\"action-button\" type=\"button\" data-mock-end>结束</button>";
+}
+
+get("learning-paths").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-learning-path]");
+  if (!button) return;
+  study.pathId = button.dataset.learningPath;
+  study.category = "";
+  study.dueOnly = false;
+  get("question-search").value = "";
+  get("question-mastery").value = "";
+  renderQuestions();
+  get("learning-paths").querySelector("[aria-pressed=\"true\"]").focus();
+});
+
+get("start-due-review").addEventListener("click", () => {
+  study.dueOnly = !study.dueOnly;
+  study.pathId = "";
+  study.category = "";
+  get("question-search").value = "";
+  get("question-mastery").value = "";
+  renderQuestions();
+  const first = study.filteredQuestions[0];
+  if (first) openQuestion(first.id, true);
+});
+
+get("start-mock-interview").addEventListener("click", () => {
+  const all = [...study.seeds, ...state.personal.customQuestions];
+  const duration = Number(get("mock-duration").value);
+  const count = duration === 10 ? 3 : duration === 20 ? 5 : 8;
+  const pool = study.filteredQuestions.length ? study.filteredQuestions : all;
+  const ids = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(count, pool.length)).map(({ id }) => id);
+  if (!ids.length) return;
+  clearInterval(study.mockTimer);
+  study.mockSession = { ids, index: 0, endsAt: Date.now() + duration * 60_000, finished: false };
+  study.selfTest = true;
+  renderQuestions();
+  openQuestion(ids[0], true);
+  study.mockTimer = setInterval(() => {
+    if (!study.mockSession || study.mockSession.finished) return;
+    if (Date.now() >= study.mockSession.endsAt) finishMockInterview();
+    else updateMockClock();
+  }, 1000);
+});
+
+function updateMockClock() {
+  const clock = get("mock-session").querySelector(".mock-clock");
+  if (!clock || !study.mockSession) return;
+  const seconds = Math.max(0, Math.ceil((study.mockSession.endsAt - Date.now()) / 1000));
+  clock.textContent = String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+function finishMockInterview() {
+  clearInterval(study.mockTimer);
+  if (!study.mockSession) return;
+  study.mockSession.finished = true;
+  study.selfTest = false;
+  renderQuestions();
+}
+
+get("mock-session").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button || !study.mockSession) return;
+  if (button.hasAttribute("data-mock-end")) {
+    if (study.mockSession.finished) study.mockSession = null;
+    else finishMockInterview();
+  } else if (button.hasAttribute("data-mock-reveal")) {
+    study.selfTest = false;
+    const answer = questionReader.querySelector("[data-question-answer]");
+    if (answer) answer.open = true;
+  } else if (button.hasAttribute("data-mock-next")) {
+    const nextIndex = study.mockSession.index + 1;
+    if (nextIndex >= study.mockSession.ids.length) finishMockInterview();
+    else {
+      study.mockSession.index = nextIndex;
+      openQuestion(study.mockSession.ids[nextIndex], true);
+    }
+  }
+  renderQuestions();
+});
 
 function renderQuestionReader(resetAnswer = false) {
   const index = study.filteredQuestions.findIndex(({ id }) => id === study.questionId);
@@ -250,9 +413,14 @@ function renderQuestionReader(resetAnswer = false) {
     const href = httpSource(url);
     return href ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>` : "";
   }).join("");
+  const sourceCheck = study.sourceChecks[card.id];
+  const sourceProblems = (sourceCheck?.sources || []).filter((source) => source.status !== "ok");
+  const sourceAudit = sourceCheck ? "<div class=\"source-audit\"><span>链接巡检 " + escapeHtml(formatDate(sourceCheck.checkedAt)) + " · " + sourceCheck.ok + " 可访问 · " + sourceCheck.unavailable + " 需复核</span>" + sourceProblems.map((source) => "<a href=\"" + escapeHtml(httpSource(source.url)) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + escapeHtml(source.label) + " · " + escapeHtml(source.status === "missing" ? "404" : "暂无法核实") + "</a>").join("") + "</div>" : "";
+  const guide = interviewGuides[card.id];
   const sections = [
     ["回答要点", card.answer], ["原理与推导", card.explanation], ["例子与验证", card.example], ["面试追问", card.followups]
   ];
+  if (guide) sections.push(["面试表达与边界", "表达顺序 " + guide[0] + "\n\n边界检查 " + guide[1]]);
   const content = sections.filter(([, value]) => value).map(([label, value]) => {
     const paragraphs = value.split(/\n{2,}/).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("");
     return `<section class="lesson-section"><h3>${label}</h3>${paragraphs}</section>`;
@@ -269,7 +437,7 @@ function renderQuestionReader(resetAnswer = false) {
       <div class="lesson-body">
         ${content}
         ${card.code ? `<section class="lesson-section"><h3>参考实现</h3><pre tabindex="0" aria-label="参考实现代码"><code>${escapeHtml(card.code)}</code></pre></section>` : ""}
-        ${sources ? `<section class="lesson-section lesson-sources"><h3>参考资料</h3><div>${sources}</div></section>` : ""}
+        ${sources ? `<section class="lesson-section lesson-sources"><h3>参考资料</h3><div>${sources}</div>${sourceAudit}</section>` : ""}
       </div>
     </details>
     <div class="lesson-review">
@@ -295,6 +463,7 @@ function openQuestion(id, selfTest = study.selfTest) {
     if (active && !mobile) button.scrollIntoView({ block: "nearest" });
   }
   renderQuestionReader(true);
+  renderReviewControls();
   const title = get("question-title");
   title.focus({ preventScroll: true });
   (mobile ? questionReader : title).scrollIntoView({ block: mobile ? "start" : "nearest" });
@@ -304,6 +473,8 @@ get("question-categories").addEventListener("click", (event) => {
   const button = event.target.closest("[data-question-category]");
   if (!button) return;
   study.category = button.dataset.questionCategory;
+  study.pathId = "";
+  study.dueOnly = false;
   renderQuestions();
   get("question-categories").querySelector('[aria-pressed="true"]').focus();
 });
@@ -327,6 +498,19 @@ function saveQuestionPref(id, key, value) {
   return savePersonalData({ ...state.personal, questionPrefs: { ...questionPrefs, [id]: { ...questionPrefs[id], [key]: value } } });
 }
 
+function saveReviewResult(id, grade) {
+  const previous = state.personal.questionPrefs[id] || {};
+  const now = new Date();
+  const count = grade === "again" ? 0 : (previous.reviewCount || 0) + 1;
+  const delayMinutes = grade === "again" ? 10 : grade === "hard" ? 24 * 60 : count === 1 ? 24 * 60 : count === 2 ? 3 * 24 * 60 : 7 * 24 * 60;
+  const mastery = grade === "again" ? "未看" : grade === "hard" ? "模糊" : "已掌握";
+  const questionPrefs = {
+    ...state.personal.questionPrefs,
+    [id]: { ...previous, mastery, reviewCount: count, lastReviewedAt: now.toISOString(), dueAt: new Date(now.getTime() + delayMinutes * 60_000).toISOString() }
+  };
+  return savePersonalData({ ...state.personal, questionPrefs });
+}
+
 questionReader.addEventListener("input", (event) => {
   const note = event.target.closest("[data-question-note-input]");
   if (note) saveQuestionPref(note.dataset.questionNoteInput, "note", note.value);
@@ -335,7 +519,10 @@ questionReader.addEventListener("change", (event) => {
   const select = event.target.closest("[data-question-level]");
   if (!select) return;
   const id = select.dataset.questionLevel;
-  if (!saveQuestionPref(id, "mastery", select.value)) {
+  const nextDue = new Date(Date.now() + (select.value === "未看" ? 0 : select.value === "模糊" ? 24 * 60 * 60_000 : 3 * 24 * 60 * 60_000)).toISOString();
+  const existing = state.personal.questionPrefs[id] || {};
+  const saved = savePersonalData({ ...state.personal, questionPrefs: { ...state.personal.questionPrefs, [id]: { ...existing, mastery: select.value, lastReviewedAt: new Date().toISOString(), dueAt: nextDue } } });
+  if (!saved) {
     select.value = state.personal.questionPrefs[id]?.mastery || "未看";
     return;
   }
@@ -345,6 +532,11 @@ questionReader.addEventListener("change", (event) => {
 questionReader.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
+  const grade = button.dataset.reviewGrade;
+  if (grade) {
+    if (saveReviewResult(study.questionId, grade)) renderQuestions();
+    return;
+  }
   if (button.id === "question-mode") {
     study.selfTest = !study.selfTest;
     button.setAttribute("aria-pressed", String(study.selfTest));
@@ -526,13 +718,16 @@ function validateStudyBackup({ interviews, customQuestions, questionPrefs }) {
     allText(record, ["title", "answer", "followups"]) && record.title.trim() && record.answer.trim());
   const validPrefs = isRecord(questionPrefs) && Object.entries(questionPrefs).every(([id, prefs]) =>
     (safeId(id, "seed-") || safeId(id, "question-")) && isRecord(prefs) &&
-    (prefs.mastery === undefined || masteryLevels.includes(prefs.mastery)) && (prefs.note === undefined || typeof prefs.note === "string"));
+    (prefs.mastery === undefined || masteryLevels.includes(prefs.mastery)) && (prefs.note === undefined || typeof prefs.note === "string") &&
+    (prefs.reviewCount === undefined || Number.isInteger(prefs.reviewCount) && prefs.reviewCount >= 0) &&
+    (prefs.lastReviewedAt === undefined || Boolean(formatDate(prefs.lastReviewedAt))) &&
+    (prefs.dueAt === undefined || Boolean(formatDate(prefs.dueAt))));
   if (!validInterviews || !validQuestions || !validPrefs) throw new Error("备份包含无效或重复的面经或题卡记录");
   return {
     interviews: interviews.map((record) => record.kind === "collected" ? { ...record, sourceUrl: httpSource(record.sourceUrl) } : { ...record, sourceUrl: "" }),
     customQuestions,
-    questionPrefs: Object.fromEntries(Object.entries(questionPrefs).map(([id, { mastery, note }]) =>
-      [id, { ...(mastery === undefined ? {} : { mastery }), ...(note === undefined ? {} : { note }) }]))
+    questionPrefs: Object.fromEntries(Object.entries(questionPrefs).map(([id, prefs]) =>
+      [id, Object.fromEntries(["mastery", "note", "reviewCount", "lastReviewedAt", "dueAt"].filter((key) => prefs[key] !== undefined).map((key) => [key, prefs[key]]))]))
   };
 }
 
@@ -558,7 +753,7 @@ function refreshStudy() {
 document.addEventListener("companies-updated", refreshStudy);
 refreshStudy();
 
-fetch("data/questions.json?v=2")
+fetch("data/questions.json?v=3")
   .then((response) => {
     if (!response.ok) throw new Error("题库未载入");
     return response.json();
@@ -569,6 +764,14 @@ fetch("data/questions.json?v=2")
   })
   .catch(() => { study.seedStatus = "unavailable"; })
   .finally(renderQuestions);
+
+fetch("data/source_checks.json?v=1")
+  .then((response) => response.ok ? response.json() : {})
+  .then((checks) => {
+    study.sourceChecks = checks || {};
+    if (study.questionId) renderQuestionReader();
+  })
+  .catch(() => {});
 
 const publicInterviewSeedVersion = 2;
 fetch(`data/interviews.json?v=${publicInterviewSeedVersion}`)

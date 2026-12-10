@@ -356,7 +356,7 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
 
 function downloadBackup() {
   const backup = {
-    version: 3,
+    version: 4,
     exportedAt: new Date().toISOString(),
     ...state.personal
   };
@@ -374,7 +374,7 @@ function isRecord(value) {
 }
 
 function validateBackup(backup) {
-  if (!isRecord(backup) || ![1, 2, 3].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+  if (!isRecord(backup) || ![1, 2, 3, 4].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
     throw new Error("请选择实习雷达导出的 JSON 备份");
   }
   const customIds = new Set();
@@ -409,7 +409,7 @@ function validateBackup(backup) {
       applicationUrl: prefs.applicationUrl, statusHistory: prefs.statusHistory
     }];
   }));
-  const study = backup.version === 3 ? validateStudyBackup(backup) : {};
+  const study = backup.version >= 3 ? validateStudyBackup(backup) : {};
   return { companyPrefs, customCompanies, study };
 }
 
