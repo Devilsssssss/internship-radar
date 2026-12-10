@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T16:11:14+00:00",
+  "generatedAt": "2026-12-10T16:18:43+00:00",
   "windowDays": 60,
   "sourceErrors": [],
   "items": [
@@ -51,7 +51,17 @@
       "kind": "研究论文",
       "category": "Agent 与工具",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Action Decision Models learn reusable action preferences from privileged teacher lookahead to improve computer-use task success and support test-time scaling and actor learning."
+      "summary": "Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and actor improvement. A teacher uses privileged lookahead to compare short continuations of competing actions; a student learns these preferences from the current observation and interaction history alone. Across three web benchmarks, ADM-based decisions improve mean task success by over 5% with local browsers and 7.2%% under stealth browsers, including about 10%% on WebVoyager. Qwen3.5-9B SFT with ADM reaches 60.1%% success on OSWorld-Verified. A compact 4M-parameter head matches the 4B decoder's web success with about 40%% fewer system FLOPs. Reusing the preferences for actor learning improves success by 5.7%% through offline preference training and by up to 8% over outcome-only baselines in…"
+    },
+    {
+      "id": "hf:2612.11940",
+      "title": "Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?",
+      "url": "https://huggingface.co/papers/2612.11940",
+      "source": "Hugging Face Daily Papers",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-10T00:00:00+00:00",
+      "summary": "Temporal video benchmarks are meant to reward models that watch the video. We show that, to a large degree, they reward two statistics of the annotations instead: how long the annotated moments last, and how evenly event boundaries are spaced. A predictor that never reads a frame (returning the whole video, a fixed window, or a regular grid of boundaries) earns 79% of the best published score on the median of nine main grounding benchmarks (47% across all 15 with a published comparison), is at or above most published video LLMs on six of nine, and ties a strong supervised boundary detector on Avg F1. In our own runs, three of eight open video LLMs score below predicting the whole video on ActivityNet Captions, and in an exploratory control two frontier models are only 3 to 4 points above it, although shuffling their frames costs them 12 to 19. The labels also decide which models rank…"
     },
     {
       "id": "hf:2612.13385",
@@ -71,7 +81,7 @@
       "kind": "研究论文",
       "category": "Agent 与工具",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "SpatialRT decouples physics from rendering to enable massive concurrent photorealistic embodied simulation, accelerating reinforcement learning, imitation, and world-action model training with zero-shot transfer to Unreal Engine."
+      "summary": "Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall: opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters. We present SpatialRT, a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors. SpatialRT compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents stepped by any physics backend. Compatible…"
     },
     {
       "id": "hf:2611.37825",
@@ -81,7 +91,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "SimShoot improves portrait aesthetics by using a vision-language planner to propose one photographic action at a time, a video diffusion simulator to generate gradual transitions, and a vision-language selector to choose or reject frames in a closed loop."
+      "summary": "Aesthetic portrait reshooting aims to improve portrait aesthetics through adjustments available during a photoshoot, including camera control, pose, expression, and lighting. Existing image editors can produce appealing outputs without realizing the requested photographic changes, and their single-image outputs make the extent of each adjustment hard to control. We propose SimShoot, a framework that edits the shoot rather than the shot by decoupling which adjustment to make from how far to execute it. A vision-language planner proposes one photographic action at a time; a video diffusion model, adapted as an action simulator, generates it as a gradual transition whose frames expose increasing extents; and a vision-language selector keeps the most suitable frame or rejects the action, informing the next round of planning in a closed loop. To ensure faithful and isolated action execution,…"
     },
     {
       "id": "hf:2611.37830",
@@ -91,7 +101,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Metric-VLA closes the loop between 3D object pose and action by converting metric instructions into a goal pose, tracking object motion, and feeding current and residual pose to an action expert, achieving large gains on simulated and real robot benchmarks."
+      "summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\". Following these commands requires tracking the object's motion and determining how much remains to reach the target, quantities that current VLAs typically leave implicit. We present Metric-VLA, which closes the loop directly between 3D object pose and action. A goal reasoner combines visual grounding with geometric composition to translate the instruction into a 3D object goal pose. Two continuous pose tokens provide the action expert with the current pose of the commanded object and its remaining residual to the goal. After each action chunk, a CAD-free tracker fuses visual tracks with gripper kinematics to update the object pose and goal residual. The consequence of acting becomes…"
     },
     {
       "id": "hf:2612.14592",
@@ -111,7 +121,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "GraphSteer guides text-to-video diffusion generation using scene graphs and cross-attention-based scoring to satisfy multiple object relations without predefined layouts, improving multi-relation accuracy and transferring zero-shot across video generation architectures."
+      "summary": "Text-to-video diffusion models can generate remarkable videos, but still struggle when prompts involve multiple relations between objects, often missing or misplacing some of them. Existing approaches tackle this problem using box-based guidance to enforce the desired relations. However, this requires defining the scene layout in advance, manually or using an LLM, for every prompt. This makes the process impractical when scaling to more complex scenes, as it relies on a fixed layout that does not account for what the generator actually produces. We address these limitations by introducing GraphSteer, a plug-and-play method that uses scene graphs to guide generation towards satisfying multiple relations, without requiring any predefined layout. GraphSteer represents the prompt as a scene graph, whose nodes are objects and whose edges describe their spatial relations. We design a Graph…"
     },
     {
       "id": "hf:2612.15336",
@@ -121,7 +131,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Weight pruning for vision-language models benefits from treating calibration data as an optimization dimension, where module-specific calibration choices exploit cross-modal heterogeneity to improve compressed model quality."
+      "summary": "Weight pruning provides an effective means of deploying vision-language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked design space and explore two fundamental questions: what calibration data should be used, and how should it be used across heterogeneous VLM modules? Specifically, across five VLM backbones spanning frozen and multimodally adapted language models, representative pruning families, and four evaluation benchmarks, we establish three key findings. First, task matching is an unreliable calibration-source heuristic. Input-representation proximity to the evaluation data does not predict post-pruning…"
     },
     {
       "id": "hf:2612.13810",
@@ -171,7 +181,7 @@
       "kind": "研究论文",
       "category": "后训练与强化学习",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "A reinforcement-learning prompt rewriter enables text-to-image models to generate anti-aesthetic images without negative prompts, improving anti-aesthetic strength and generalizing across styles and generators."
+      "summary": "Text-to-image (T2I) models tuned for mainstream beauty often block users from making raw or ``ugly'' (anti-aesthetic) images, a form of aesthetic censorship. Existing fixes need negative prompts or model edits, which many APIs and distilled models do not support. We build ACC-Bench (17 anti-aesthetic dimensions) and A^2-R1, a prompt rewriter trained with reinforcement learning (DAPO) to turn user requests into positive-only prompts for a frozen generator. On Z-Image-Turbo, A^2-R1 gets the highest dimension score (4.124) and lowest HPSv3 (7.898), beating base rewriters and fixed negative guidance (NAG) on anti-aesthetic strength; pairing it with NAG brings further gains where supported. It also generalizes to unseen styles, transfers across generators to varying degrees, and does not spontaneously generate unsafe images."
     },
     {
       "id": "hf:2609.27461",
@@ -191,7 +201,7 @@
       "kind": "研究论文",
       "category": "模型与工程",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "ProofKV builds a reusable evidence index to compose complete evidence chains within a KV-byte budget, improving compact long-context question answering over independent token scoring and prompt compression."
+      "summary": "KV-cache eviction and prompt compression decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. Multi-hop questions break that assumption: the answer needs every link of an evidence chain. On MuSiQue, SnapKV keeps 90.5% of gold-evidence tokens across its caches yet answers at 14.3 F1: no cache holds a complete chain. ProofKV reads a document once into a reusable evidence index, composes evidence chains for each question with a small scorer, and prefills the decoder only over the chains that fit a KV-byte budget. On a held-out MuSiQue test (n=500), 46.0% of questions keep a complete gold chain at 512 tokens, against 27.0% when the same scorer ranks spans independently. On five structured-evidence QA tasks with two decoders and exact 128/256/512-token caps, ProofKV is the best compact method in every cell: +13.32 F1 over same-scorer independent ranking…"
     },
     {
       "id": "hf:2612.10052",
@@ -201,7 +211,7 @@
       "kind": "研究论文",
       "category": "Agent 与工具",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "A refreshable memory mechanism re-evaluates key-value pairs at window boundaries to form an adaptive recurrent KV cache, enabling long-context training and inference with accuracy comparable to full memory and improved efficiency."
+      "summary": "Memory in Transformers is passively retained: key-value pairs grow linearly with context, dominating peak memory and latency in training and inference. Human and chip memory, by contrast, survives only when actively refreshed. Existing methods either re-assess the whole memory at every step, which does not scale, or evict tokens regardless of future information. We propose Refreshable Memory (RefMem): every key-value pair is re-assessed against the latest query, per layer and head, each time it crosses a window boundary. This turns the KV cache into an adaptive-size recurrent state, with a policy learnt first by self-distillation and then from task rewards, under a penalty enforcing sub-linear memory growth. The same recurrence applies in training: sequences are processed chunk by chunk and the compressed memory is carried across them, while the gradient flows throughout the sequence.…"
     },
     {
       "id": "hf:2612.15467",
@@ -211,7 +221,7 @@
       "kind": "研究论文",
       "category": "模型与工程",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "MixLoop enables efficient serving of looped language models across heterogeneous compute budgets by training depth-specific low-rank adapters on a shared recurrent backbone and co-designing scheduling and memory management."
+      "summary": "Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recent looped architectures realize this paradigm by recurrently applying the same stack of Transformer layers before generating each token, decoupling the amount of computation from the number of parameters. We observe that varying recurrence depth offers a range of accuracy-latency trade-offs, creating an opportunity to accommodate requests with diverse compute budgets. Exploiting this flexibility requires improving both model quality at target recurrence depths and system efficiency when serving requests with heterogeneous compute budgets. This paper presents MixLoop, a system for mixed-depth serving of looped language models (LoopLMs) that efficiently serves requests with heterogeneous, user-specified compute budgets. At its core is a depth-specific…"
     },
     {
       "id": "hf:2612.07627",
@@ -221,7 +231,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "MaskWM is an object-centric world model that represents each tracked object with mask-derived 5D geometry and pooled appearance features, using a causal tracker and Transformer dynamics predictor to improve motion prediction and physical reasoning."
+      "summary": "A key question in visual world modeling is how to represent objects to predict their motion and interactions. Many object-centric world models encode geometry implicitly in learned slots or estimate explicit geometric attributes with learned encoders. We introduce MaskWM, an object-centric world model that constructs one state for each tracked object from the masks of a frozen segmentation model. Each state combines explicit 5D geometry computed from the moments of the object's mask, capturing center, size, orientation, and elongation, with appearance features pooled within the same mask from a frozen visual encoder. A causal tracker maintains object correspondence across frames, and a Transformer-based dynamics predictor, trained without image reconstruction, autoregressively forecasts per-step changes in geometry and appearance. Compared with the evaluated object-centric world models,…"
     },
     {
       "id": "hf:2612.12549",
@@ -231,7 +241,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "A parameter-efficient diffusion distillation framework exploits low-rank directional weight changes via learnable rotations to produce one- and few-step image and video generators with fewer trained parameters."
+      "summary": "Despite the impressive performance of diffusion models in image and video generation, their slow inference limits practical deployment. Recent works accelerate inference by distilling multi-step diffusion into one- or few-step generators. To better understand the distillation mechanism, we analyze U-Net/DiT weight changes between one-step image generators and their multi-step teacher counterparts. Our analysis reveals that changes in weight direction far exceed those in weight norm and exhibit a low-rank structure, suggesting that direction is a key factor in distillation. We further observe similar direction-dominated weight changes in few-step video distillation. Motivated by this insight, we propose the Low-rank Rotation of weight Direction (LoRaD), a parameter-efficient adapter tailored to diffusion distillation. LoRaD models these structured directional changes with learnable…"
     },
     {
       "id": "hf:2612.03679",
@@ -241,7 +251,7 @@
       "kind": "研究论文",
       "category": "后训练与强化学习",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "LEAN is a lightweight, goal-aligned context compression framework for retrieval-augmented generation that balances answer quality, compression rate, and latency via supervised warm-up and reinforcement learning."
+      "summary": "Effective context compression for Retrieval-Augmented Generation (RAG) requires a careful balance among three competing objectives: preserving evidence for accurate answer generation, achieving substantial context reduction, and minimizing latency introduced by the compression process. However, existing approaches struggle to harmonize these aspects, relying either on heuristic supervision or on large language models (LLMs), which fail to serve sufficient compression and incur considerable latency overhead. In this paper, we introduce LEAN, a lightweight, goal-aligned context compression framework that optimizes this triad of objectives through a tailored reward design and document-level inference. LEAN undergoes supervised warm-up to establish an evidence-aware policy and achieves a favorable balance through goal-aligned reinforcement learning, which employs answer quality and…"
     },
     {
       "id": "hf:2612.15485",
@@ -251,7 +261,7 @@
       "kind": "研究论文",
       "category": "模型与工程",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "DiFF3R recovers static content occluded by distractors by completing features in a 3D foundation model’s representation space using flow matching and cross-view cues, without requiring masks at inference."
+      "summary": "Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors without recovering the static content they occlude, leaving holes in the reconstruction. We present DiFF3R, a feed-forward framework that approaches distractor-free reconstruction as a completion task, performed directly in the representation space of a 3D foundation model. Our key insight is that this space inherently supports both identifying the distractor-corrupted tokens and retrieving the occluded content from other views. DiFF3R learns a flow-matching model that transports the features of…"
     },
     {
       "id": "hf:2612.13254",
@@ -281,7 +291,7 @@
       "kind": "研究论文",
       "category": "后训练与强化学习",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "BRIDGE is a post-training method that improves in-context learning in vision-language-action policies by binding action tokens to observation and instruction tokens and reconstructing demonstration actions, enabling better adaptation to new tasks."
+      "summary": "Vision-Language-Action (VLA) policies are fine-tuned to perform new tasks. However, fine-tuning for each newly encountered task incurs cumulative computational costs and task execution delays. Recent approaches thus enable In-Context Learning (ICL) in VLA policies through post-training, since pretrained VLA policies do not readily support ICL. Yet these approaches do not fully utilize demonstration information given as context, limiting task adaptation. To address this, we propose BRIDGE (Binding and Reconstruction for In-context Demonstration-Guided Execution), a post-training recipe that enhances the use of multimodal information in demonstrations by (1) binding action tokens to observation and instruction tokens within each demonstration to better capture their mappings and (2) reconstructing demonstration actions to encourage the use of demonstration information when predicting…"
     },
     {
       "id": "hf:2612.14240",
@@ -291,7 +301,7 @@
       "kind": "研究论文",
       "category": "后训练与强化学习",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "SAMTok-v2 enhances multimodal large language models with a flexible-prompt object tokenizer, dense grounded annotations, and multi-teacher distillation to jointly improve region understanding and mask generation across segmentation, captioning, and VQA tasks."
+      "summary": "Pixel-level abilities let a multimodal large language model (MLLM) perceive and refer to image regions. SAMTok shows that two discrete tokens can represent an object, enabling an unchanged MLLM to learn region understanding and mask generation through next-token prediction. However, its tokenizer requires mask inputs, its training data provide limited dense grounded descriptions, and balancing region understanding with mask generation remains challenging. We present SAMTok-v2 with four significant improvements: (1) A flexible-prompt object tokenizer maps point, box, and mask prompts to a shared two-token representation. (2) DenseWorld-v2 annotates 11.2M SA-1B images with object masks and dense captions linked through phrase-to-object associations. We use these interleaved text and object tokens for mid-training with general VQA replay. (3) Post-training constructs experts for…"
     },
     {
       "id": "hf:2612.06803",
@@ -301,7 +311,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "VLVLM dynamically reduces image tokens with a boundary predictor, retaining more accuracy on text-rich images than fixed pooling or training-free compression at high compression rates."
+      "summary": "Image tokens account for much of the compute cost of vision language models (VLMs), particularly at high resolution. Prior research has sought to reduce this cost by pruning tokens deemed redundant or uninformative, primarily through training-free approaches focusing on general visual understanding tasks. In this work, we show that these approaches incur substantial accuracy losses on text-rich images, where they are outperformed by a simple finetuning strategy that pools consecutive fixed-size groups of image tokens. However, fixed pooling is fundamentally limited in that it compresses all regions uniformly, despite differences in the amount of information they might contain. We introduce VLVLM, a training-based approach that dynamically chunks image tokens using a lightweight boundary predictor. At 4x compression (i.e., using only 25% of the original image tokens), VLVLM retains 89%…"
     },
     {
       "id": "hf:2612.14085",
@@ -321,7 +331,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "A benchmark of 31 vision-language models on facial and physiological cues shows that physiological state estimation fails while a modified 2B VLM with skin-color averaging and frame comparison improves heart rate, respiration, and exercise recognition."
+      "summary": "Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion. Yet existing human-centric benchmarks focus on facial cues, leaving VLMs' ability to perceive the full range of human states untested. We introduce PsyPhys-Bench, a systematic evaluation of both kinds of cues: 10,110 test items from 21 public datasets that cover six facial and physiological signals, with physiological labels from contact sensors, and three states that depend on these signals. Across 31 VLMs, emotion and eye state are recognized well above chance and gaze partly, but physiological estimates do not follow the contact sensors (r leq 0.17), regardless of model size or thinking mode. States follow the same split: driver attention, which depends on gaze, is…"
     },
     {
       "id": "hf:2612.14021",
@@ -331,7 +341,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "RobotDLSS uses one-step diffusion rendering with simulated images and a few real references to generate photorealistic, pixel-aligned video for robot learning and policy evaluation."
+      "summary": "Simulation is fundamental to scaling robot learning, yet images rendered in simulation differ significantly from real images. This visual sim-to-real gap limits the use of simulated data. No standardized sim-to-real rendering technique yet exists for robotics. Existing methods generalize poorly beyond specific scenarios, have weak geometric consistency, and lack flexibility across robotics applications. We present RobotDLSS, a one-step diffusion renderer inspired by DLSS for video games. Given simulated images and a few reference real images of target scenes and objects, RobotDLSS synthesizes photorealistic, pixel-aligned video frames grounded in the references. RobotDLSS outperforms existing image-editing, video-generation, and neural-rendering methods on image quality for static and moving cameras over diverse robots, while running at 14.5 FPS on a single H100. We demonstrate two…"
     },
     {
       "id": "hf:2612.14317",
@@ -351,7 +361,7 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "A controlled study of visual representation spaces for world-action models finds that representation latents aligned to a second space via Feature Forcing provide the best state and yield state-of-the-art robot policy results."
+      "summary": "In this paper, we study which visual representation a world-action model should use as its state, the space in which it predicts how a scene evolves and which actions to take. Specifically, we conduct a controlled study (VR4WAM) that varies only this space and trains more than 100 world-action models of the same architecture from scratch. We first compare single spaces, two reconstruction latents from video and image generators and four representation latents from pretrained encoders, and evaluate each in and out of domain: representation latents provide a better state, predominantly out of domain. We then study how to couple a representation latent with a second space, through aligning or input couplings: the second space helps when it serves as a training target rather than as an input, and as a target it lets the model attain the strengths of both spaces. These findings yield a…"
     },
     {
       "id": "arxiv:2612.15449v1",
@@ -504,16 +514,6 @@
       "summary": "Features 🌳 Qwen4 and Qwen3.8-Flash-Next in AsyncGRPO AsyncGRPO now tree-packs indexed attention models: Qwen4 ( qwen4_moe ) and Qwen3.8-Flash-Next ( qwen4_exp ). Their n-gram shift, PLE short convolution and indexer token selection read each sample's own path. Under tree attention, a Triton kernel makes each indexed layer attend only to the keys its indexer selects, instead of running SDPA over a mask: one Qwen4-35B-A3B indexed layer at 64k tokens runs 6.4× faster (6.22 s → 0.98 s forward + backward on an H100). Tree-pack Qwen3.8-Flash-Next in AsyncGRPO by @3outeille in #8604 Tree-pack Qwen4 in AsyncGRPO by @albertvillanova in #8782 Tree-pack indexed attention models through transformers' shared functions, from transformers 5.27.0, by @albertvillanova in #8797 Speed up the tree packing of Qwen3.8-Flash-Next and Qwen4 with a sparse attention kernel by @albertvillanova in #8837 🚀 vLLM…"
     },
     {
-      "id": "github:huggingface/trl:tag:github.com,2008:Repository/250510075/untagged-d0d6634050476ac93015",
-      "title": "untagged-d0d6634050476ac93015",
-      "url": "https://github.com/huggingface/trl/releases/tag/untagged-d0d6634050476ac93015",
-      "source": "GitHub · huggingface/trl",
-      "kind": "开源发布",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T12:35:37+00:00",
-      "summary": "⬆️ Bump dev version ( #8881 )"
-    },
-    {
       "id": "arxiv:2612.14864v1",
       "title": "Recursive Self-Improvement of Large Language Models: A Meta-Analysis",
       "url": "https://arxiv.org/abs/2612.14864v1",
@@ -551,7 +551,7 @@
       "kind": "研究论文",
       "category": "RSI",
       "publishedAt": "2026-12-09T00:00:00+00:00",
-      "summary": "A system that independently verifies and automatically promotes a language model's self-optimizations of its own execution stack prevents silent numerical faults and safely compounds speed improvements across generations."
+      "summary": "Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its own modifications, gating promotions solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs. We introduce Armil, a system for verifiable recursive self-improvement (VRSI). In Armil, a self-hosted optimizer improves its own execution stack and continues on each promoted version only after independent operator verification by Aritheia and promotion by Armil's automated controller. In serving, DeepSeek V4.1 Flash ran on and autonomously improved its own eight-GPU stack across 11 promoted versions while preserving a 1M-token context. Throughput rose 10.17x under adaptive trial lengths (75.40 to 766.51 correct answers per minute at…"
     },
     {
       "id": "hf:2612.12838",
@@ -561,7 +561,7 @@
       "kind": "研究论文",
       "category": "RSI",
       "publishedAt": "2026-12-09T00:00:00+00:00",
-      "summary": "A benchmark evaluates whether large language model agents can improve working methods so that gains generalize to hidden inputs, revealing that current systems still fall short."
+      "summary": "Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing a method that fails on unseen inputs. Existing evaluations largely assess whether an agent can complete a task from a specification, leaving open whether it can improve a method that already works such that the gain holds on unseen inputs. We introduce RSI-Exam 1.0, a benchmark of 80 research tasks in six domains, with 35 public and 45 private tasks. In each task, an agent has up to 12 hours to improve a working method with a self-check on visible inputs, and a separate verifier then executes the submitted method once on hidden inputs, so that the score measures whether the improvement…"
     },
     {
       "id": "arxiv:2612.13474v1",
