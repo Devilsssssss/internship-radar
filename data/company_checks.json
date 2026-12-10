@@ -196,8 +196,21 @@
     "name": "月之暗面 / Kimi",
     "url": "https://www.moonshot.cn/",
     "checkedAt": "2026-12-10",
-    "status": "error",
-    "error": "TimeoutError: The read operation timed out"
+    "httpStatus": 200,
+    "finalUrl": "https://www.moonshot.cn/",
+    "status": "ok",
+    "title": "Moonshot AI",
+    "renderMode": "server",
+    "matchedKeywords": [
+      "agent",
+      "大模型"
+    ],
+    "contentHash": "fa568265082b22fb4e10c7c78e58c764cf4a0a9d210c650367d4838e6210e308",
+    "contentChanged": false,
+    "newKeywords": [
+      "agent",
+      "大模型"
+    ]
   },
   {
     "id": "stepfun",
