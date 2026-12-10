@@ -51,7 +51,7 @@ const studyFields = {
 const study = {
   view: "review", category: "", seeds: [], filteredQuestions: [], seedStatus: "loading",
   questionId: null, selfTest: false, editor: null, pathId: "", dueOnly: false,
-  sourceChecks: {}, mockSession: null, mockTimer: null
+  sourceChecks: {}, resources: {}, mockSession: null, mockTimer: null
 };
 const get = (id) => document.getElementById(id);
 const mainTabs = [...get("main-tabs").querySelectorAll("[role=tab]")];
@@ -428,6 +428,17 @@ function renderQuestionReader(resetAnswer = false) {
   const sourceProblems = (sourceCheck?.sources || []).filter((source) => source.status !== "ok");
   const sourceAudit = sourceCheck ? "<div class=\"source-audit\"><span>链接巡检 " + escapeHtml(formatDate(sourceCheck.checkedAt)) + " · " + sourceCheck.ok + " 可访问 · " + sourceCheck.unavailable + " 需复核</span>" + sourceProblems.map((source) => "<a href=\"" + escapeHtml(httpSource(source.url)) + "\" target=\"_blank\" rel=\"noopener noreferrer\">" + escapeHtml(source.label) + " · " + escapeHtml(source.status === "missing" ? "404" : "暂无法核实") + "</a>").join("") + "</div>" : "";
   const guide = interviewGuides[card.id];
+  const learningResource = study.resources[card.category];
+  const learningGuide = learningResource ? `<section class="learning-guide" aria-labelledby="learning-guide-title">
+    <div class="learning-guide-heading"><span class="learning-guide-kicker">本题学习路线</span><h3 id="learning-guide-title">从理解原理到动手验证</h3></div>
+    <p class="learning-guide-prereq"><strong>先会</strong>${escapeHtml(learningResource.prerequisites)}</p>
+    <p class="learning-guide-plan"><strong>建议顺序</strong>${escapeHtml(learningResource.plan)}</p>
+    <p class="learning-guide-explain"><strong>题卡讲解</strong>先读上方的原理与推导，再合上答案，尝试口述并完成例子或代码验证。</p>
+    <div class="resource-list">${learningResource.resources.map(({ label, url, kind, guide: resourceGuide }) => {
+      const href = httpSource(url);
+      return href ? `<a class="resource-card" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"><span class="resource-kind">${escapeHtml(kind)}</span><strong>${escapeHtml(label)}</strong><span>${escapeHtml(resourceGuide)}</span><span class="resource-open">打开学习入口 ↗</span></a>` : "";
+    }).join("")}</div>
+  </section>` : "";
   const sections = [
     ["回答要点", card.answer], ["原理与推导", card.explanation], ["例子与验证", card.example], ["面试追问", card.followups]
   ];
@@ -451,6 +462,7 @@ function renderQuestionReader(resetAnswer = false) {
         ${sources ? `<section class="lesson-section lesson-sources"><h3>参考资料</h3><div>${sources}</div>${sourceAudit}</section>` : ""}
       </div>
     </details>
+    ${learningGuide}
     <div class="lesson-review">
       <label>掌握度 <select data-question-level="${card.id}">${optionMarkup(masteryLevels, mastery)}</select></label>
       ${card.id.startsWith("question-") ? `<button type="button" class="action-button" data-edit-question="${card.id}">编辑题卡</button>` : ""}
@@ -780,6 +792,17 @@ fetch("data/source_checks.json?v=1")
   .then((response) => response.ok ? response.json() : {})
   .then((checks) => {
     study.sourceChecks = checks || {};
+    if (study.questionId) renderQuestionReader();
+  })
+  .catch(() => {});
+
+fetch("data/study_resources.json?v=1")
+  .then((response) => {
+    if (!response.ok) throw new Error("学习资源未载入");
+    return response.json();
+  })
+  .then((resources) => {
+    study.resources = resources || {};
     if (study.questionId) renderQuestionReader();
   })
   .catch(() => {});

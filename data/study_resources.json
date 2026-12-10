@@ -1,0 +1,200 @@
+{
+  "LLM 基础": {
+    "prerequisites": "线性代数、概率基础和反向传播；不熟悉 Transformer 时先看注意力与 next-token prediction。",
+    "plan": "先看 Stanford CS336 的课程录像与讲义，再用 Hugging Face LLM Course 的代码章节补 tokenization、训练和推理。回到本题后，手算一个小张量例子并说明每个维度。",
+    "resources": [
+      {
+        "label": "Stanford CS336 · 课程录像与讲义",
+        "url": "https://cs336.stanford.edu/",
+        "kind": "视频课程",
+        "guide": "适合从 tokenization、Transformer、attention、inference 到评测系统地学。"
+      },
+      {
+        "label": "Hugging Face LLM Course",
+        "url": "https://huggingface.co/learn/llm-course/",
+        "kind": "课程与代码",
+        "guide": "用可运行代码补 tokenizer、Transformers、数据处理与生成。"
+      },
+      {
+        "label": "Stanford CS336 Assignment 1",
+        "url": "https://github.com/stanford-cs336/assignment1-basics",
+        "kind": "动手练习",
+        "guide": "从零实现 BPE、Transformer 和训练循环，适合把公式变成代码。"
+      }
+    ]
+  },
+  "后训练 SFT·LoRA": {
+    "prerequisites": "先掌握交叉熵、梯度下降和 causal LM 的 token shift，再学习监督微调与偏好优化。",
+    "plan": "先检查样本模板、labels 和 loss mask，再学习参数高效微调与偏好目标。用极小数据跑通一次训练，打印有效监督 token、loss 和生成结果。",
+    "resources": [
+      {
+        "label": "Hugging Face · Training Agents Course",
+        "url": "https://huggingface.co/learn/training-agents-course/unit0/introduction",
+        "kind": "课程",
+        "guide": "课程覆盖 SFT、蒸馏和 RL 后训练，带动手单元。"
+      },
+      {
+        "label": "Hugging Face TRL · SFT Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/sft_trainer.md",
+        "kind": "官方文档与代码",
+        "guide": "对照数据格式、packing、loss mask 与训练配置。"
+      },
+      {
+        "label": "Hugging Face TRL · DPO Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/dpo_trainer.md",
+        "kind": "官方文档与代码",
+        "guide": "从 chosen/rejected 偏好对和目标函数读起，再核对实现细节。"
+      }
+    ]
+  },
+  "RL·GRPO": {
+    "prerequisites": "先理解 MDP、策略梯度、期望和 log-prob；建议先会读 PPO 的 ratio 与 advantage。",
+    "plan": "先用 OpenAI Spinning Up 的 PPO 教程建立策略梯度直觉，再读本题的 GRPO 推导与实现文档。用一组手工奖励计算 advantage、ratio、mask 和 loss 归约。",
+    "resources": [
+      {
+        "label": "OpenAI Spinning Up · Deep RL 教程",
+        "url": "https://spinningup.openai.com/en/latest/",
+        "kind": "教程与视频讲解",
+        "guide": "从策略梯度、PPO 和价值函数基础开始，配有推导及 PyTorch 实现。"
+      },
+      {
+        "label": "verl · GRPO 算法说明",
+        "url": "https://github.com/verl-project/verl/blob/main/docs/algo/grpo.md",
+        "kind": "算法文档与代码",
+        "guide": "重点对照组内优势、KL 项、loss aggregation 和配置。"
+      },
+      {
+        "label": "Hugging Face TRL · GRPO Trainer",
+        "url": "https://github.com/huggingface/trl/blob/main/docs/source/grpo_trainer.md",
+        "kind": "官方文档与代码",
+        "guide": "查看 reward function、工具环境、采样与 Trainer 的具体接口。"
+      }
+    ]
+  },
+  "Agent·Tool Use": {
+    "prerequisites": "掌握函数调用、JSON/schema、状态机和基本 HTTP/API；先区分模型动作与环境观测。",
+    "plan": "先完成 Agents Course 的基础单元，再自己搭一个只有只读工具的小 Agent。逐步加入 schema 校验、超时、重试、状态持久化和独立成功判定。",
+    "resources": [
+      {
+        "label": "Hugging Face Agents Course · Unit 1",
+        "url": "https://huggingface.co/learn/agents-course/en/unit1/introduction",
+        "kind": "视频课程与练习",
+        "guide": "从 Agent、工具、动作/观察循环开始，逐步搭建可运行 Agent。"
+      },
+      {
+        "label": "Model Context Protocol · 官方规范",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+        "kind": "协议规范",
+        "guide": "学习 client/server、tools、resources、prompts 与传输边界。"
+      },
+      {
+        "label": "DSPy · Agents 与 Tool Use 教程",
+        "url": "https://github.com/stanfordnlp/dspy/tree/main/docs/docs/tutorials",
+        "kind": "代码教程",
+        "guide": "跟着教程构建 Agent 和多步工具流程，观察程序接口与评测方式。"
+      }
+    ]
+  },
+  "RAG 与搜索": {
+    "prerequisites": "先熟悉倒排索引、向量相似度、排序和 precision/recall，再学习生成模型如何消费证据。",
+    "plan": "按切块与索引、召回、重排、上下文组装、生成与引用逐段学习。固定一组 query，分别查看检索结果和最终答案，别只看一个端到端分数。",
+    "resources": [
+      {
+        "label": "DSPy · RAG 与 Agent 教程",
+        "url": "https://github.com/stanfordnlp/dspy/tree/main/docs/docs/tutorials",
+        "kind": "代码教程",
+        "guide": "从可运行 RAG 开始，练习检索、优化和多跳问答。"
+      },
+      {
+        "label": "ARES · RAG 评测框架",
+        "url": "https://github.com/stanford-futuredata/ARES",
+        "kind": "论文实现与代码",
+        "guide": "看 context relevance、answer faithfulness、answer relevance 的拆分评估。"
+      },
+      {
+        "label": "RAGAS · 评测文档与代码",
+        "url": "https://github.com/explodinggradients/ragas",
+        "kind": "评测工具",
+        "guide": "了解检索与生成组件指标，以及自动评估的局限。"
+      }
+    ]
+  },
+  "多模态与具身": {
+    "prerequisites": "先会读 Transformer 张量形状，并理解相机图像、机器人状态、连续动作和控制频率。",
+    "plan": "先从视觉 token 与模型输入格式入门，再选一项具体任务看数据、动作表示和闭环部署。练习时同时测离线误差、真实/仿真成功率和推理延迟。",
+    "resources": [
+      {
+        "label": "Hugging Face · Robotics Course",
+        "url": "https://huggingface.co/learn/robotics-course/en/unit0/1",
+        "kind": "视频课程与实践",
+        "guide": "从机器人学习和 LeRobot 入门开始，按课程已发布章节学习基础与经典方法；策略实践可继续配合下方代码教程。"
+      },
+      {
+        "label": "Qwen2.5-VL · 官方仓库",
+        "url": "https://github.com/QwenLM/Qwen2.5-VL",
+        "kind": "模型文档与代码",
+        "guide": "看图片/视频输入、动态分辨率、视觉 token 和 grounding 示例。"
+      },
+      {
+        "label": "LeRobot · ACT 教程",
+        "url": "https://github.com/huggingface/lerobot/blob/main/docs/source/act.mdx",
+        "kind": "教程与代码",
+        "guide": "从机器人数据集到 ACT 训练和真实 rollout 的完整实践。"
+      },
+      {
+        "label": "Diffusion Policy · 官方仓库",
+        "url": "https://github.com/real-stanford/diffusion_policy",
+        "kind": "论文实现与代码",
+        "guide": "结合实现学习条件去噪如何生成多模态连续动作。"
+      }
+    ]
+  },
+  "高频手撕": {
+    "prerequisites": "熟悉 Python、数组索引、复杂度分析和张量 shape；动手前先明确输入、边界及返回值。",
+    "plan": "先口述不变量与复杂度，再写最小实现。用空输入、边界值、随机小张量和参考实现做差分测试；张量题逐步标注每个轴。",
+    "resources": [
+      {
+        "label": "Stanford CS336 · 课程录像与练习",
+        "url": "https://cs336.stanford.edu/",
+        "kind": "视频课程与作业",
+        "guide": "从模型组件的推导走到实现，适合 Transformer 与训练相关手撕题。"
+      },
+      {
+        "label": "PyTorch Tutorials",
+        "url": "https://github.com/pytorch/tutorials",
+        "kind": "官方教程与代码",
+        "guide": "跟着张量、autograd 和模块教程复现关键 API 行为。"
+      },
+      {
+        "label": "LeetCode · 算法题目",
+        "url": "https://leetcode.com/problemset/",
+        "kind": "在线练习",
+        "guide": "练边界、复杂度和现场编码；做完题要补不变量说明和测试。"
+      }
+    ]
+  },
+  "工程与统计": {
+    "prerequisites": "熟悉均值、方差、抽样和置信区间；系统题先明确工作负载、硬件与服务目标。",
+    "plan": "先写出指标的定义和估算公式，再用固定负载测量。统计问题做配对/分层分析，系统问题记录分位时延、吞吐、显存和错误率。",
+    "resources": [
+      {
+        "label": "Stanford CS336 · Inference 与 Evaluation",
+        "url": "https://cs336.stanford.edu/",
+        "kind": "视频课程与作业",
+        "guide": "课程包含推理、硬件资源核算和评测，连接理论与系统测量。"
+      },
+      {
+        "label": "vLLM · 文档与 Benchmark",
+        "url": "https://github.com/vllm-project/vllm",
+        "kind": "系统文档与代码",
+        "guide": "查看 KV cache、调度、prefix caching 和推理基准实现。"
+      },
+      {
+        "label": "SciPy · 统计与 Bootstrap",
+        "url": "https://github.com/scipy/scipy",
+        "kind": "文档与实现",
+        "guide": "核对统计估计与区间计算的定义，并用小样本手算验证。"
+      }
+    ]
+  }
+}

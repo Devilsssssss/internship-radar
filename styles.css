@@ -247,6 +247,21 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .lesson-section pre { max-width: 100%; margin: 0; padding: 15px; overflow: auto; border-radius: 5px; background: #1b332a; color: #f0f5ef; font: 13px/1.6 "IBM Plex Mono", Consolas, monospace; }
 .lesson-section code { font: inherit; }
 .lesson-sources div { display: flex; flex-wrap: wrap; gap: 8px 15px; color: var(--deep); font-size: 13px; }
+.learning-guide { margin: 20px 0 4px; padding: 16px; border: 1px solid #d8e1d4; border-radius: 7px; background: #f0f4ed; }
+.learning-guide-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.learning-guide-kicker { color: #74866f; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.learning-guide h3 { margin: 0; color: var(--deep); font-size: 15px; }
+.learning-guide p { max-width: 92ch; margin: 9px 0 0; color: var(--ink); font-size: 13px; line-height: 1.65; }
+.learning-guide p strong { display: inline-block; min-width: 5.2em; color: var(--deep); }
+.learning-guide-explain { color: #536552 !important; }
+.resource-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
+.resource-card { display: flex; min-width: 0; flex-direction: column; gap: 6px; padding: 11px; border: 1px solid #d5ded1; border-radius: 5px; background: #fffdf7; color: var(--ink); text-decoration: none; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.resource-card:hover { transform: translateY(-1px); border-color: #7c9b83; background: #fff; }
+.resource-card:focus-visible { outline: 2px solid #587d60; outline-offset: 2px; }
+.resource-kind { align-self: flex-start; padding: 3px 6px; border-radius: 3px; background: #e4ece0; color: var(--deep); font-size: 10px; line-height: 1.2; }
+.resource-card strong { color: var(--deep); font-size: 13px; line-height: 1.4; }
+.resource-card > span:not(.resource-kind):not(.resource-open) { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.resource-open { margin-top: auto; padding-top: 3px; color: var(--deep); font-size: 11px; font-weight: 650; }
 .lesson-review { justify-content: space-between; margin-top: 15px; }
 .lesson-review label { display: flex; align-items: center; gap: 8px; color: var(--deep); font-size: 13px; }
 .lesson-review select { min-height: 39px; }
@@ -289,6 +304,7 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
   .lesson-index-link { display: inline-flex; }
   .question-categories button, #questions .action-button, .lesson-review select { min-height: 44px; }
   .lesson-section p { font-size: 16px; }
+  .resource-list { grid-template-columns: 1fr; }
   .review-grades { align-items: stretch; }
   .review-grades > span { flex-basis: 100%; }
 }
