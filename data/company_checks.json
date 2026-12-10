@@ -444,15 +444,9 @@
     "name": "NVIDIA 英伟达",
     "url": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
     "checkedAt": "2026-12-10",
-    "httpStatus": 200,
-    "finalUrl": "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite",
-    "status": "ok",
-    "title": "",
-    "renderMode": "client",
-    "matchedKeywords": [],
-    "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "contentChanged": false,
-    "newKeywords": []
+    "status": "blocked",
+    "httpStatus": 429,
+    "error": "Too Many Requests"
   },
   {
     "id": "shlab",

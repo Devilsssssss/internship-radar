@@ -1,6 +1,6 @@
 {
   "seed-attention": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -19,7 +19,7 @@
     ]
   },
   "seed-gqa": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 3,
     "unavailable": 0,
     "sources": [
@@ -44,7 +44,7 @@
     ]
   },
   "seed-rope": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -63,7 +63,7 @@
     ]
   },
   "seed-kv-cache": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -82,13 +82,13 @@
     ]
   },
   "seed-rmsnorm": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-sft-mask": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -107,7 +107,7 @@
     ]
   },
   "seed-lora": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -126,19 +126,19 @@
     ]
   },
   "seed-qlora": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-packing": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-dpo": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -157,7 +157,7 @@
     ]
   },
   "seed-ppo": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -176,7 +176,7 @@
     ]
   },
   "seed-grpo": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 3,
     "unavailable": 0,
     "sources": [
@@ -201,7 +201,7 @@
     ]
   },
   "seed-gae": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -220,19 +220,19 @@
     ]
   },
   "seed-rollouts": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-reward-diagnostics": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-tool-calling": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -251,31 +251,31 @@
     ]
   },
   "seed-agent-retry": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-rag": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-agent-state": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-agent-metrics": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-stable-softmax": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -294,7 +294,7 @@
     ]
   },
   "seed-gqa-code": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -313,7 +313,7 @@
     ]
   },
   "seed-lora-code": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -332,7 +332,7 @@
     ]
   },
   "seed-rl-loss-code": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -351,13 +351,13 @@
     ]
   },
   "seed-top-k": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-paired-bootstrap": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 1,
     "unavailable": 0,
     "sources": [
@@ -370,31 +370,31 @@
     ]
   },
   "seed-judge": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-serving": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-data-splits": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-mixed-precision": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 0,
     "unavailable": 0,
     "sources": []
   },
   "seed-bpe": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -413,7 +413,7 @@
     ]
   },
   "seed-moe": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -432,7 +432,7 @@
     ]
   },
   "seed-sampling": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -451,7 +451,7 @@
     ]
   },
   "seed-flash-attention": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -470,7 +470,7 @@
     ]
   },
   "seed-sft-data-quality": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -489,7 +489,7 @@
     ]
   },
   "seed-distillation": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -508,7 +508,7 @@
     ]
   },
   "seed-preference-noise": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -527,7 +527,7 @@
     ]
   },
   "seed-adapter-deploy": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -546,7 +546,7 @@
     ]
   },
   "seed-rlvr": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -565,7 +565,7 @@
     ]
   },
   "seed-dapo": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -584,7 +584,7 @@
     ]
   },
   "seed-gspo": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -603,7 +603,7 @@
     ]
   },
   "seed-rollout-drift": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -622,7 +622,7 @@
     ]
   },
   "seed-react-planning": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -641,7 +641,7 @@
     ]
   },
   "seed-mcp-boundary": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -660,7 +660,7 @@
     ]
   },
   "seed-agent-checkpoint": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -679,7 +679,7 @@
     ]
   },
   "seed-agent-budget": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -698,7 +698,7 @@
     ]
   },
   "seed-rag-chunking": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -717,7 +717,7 @@
     ]
   },
   "seed-hybrid-search": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -736,7 +736,7 @@
     ]
   },
   "seed-rag-failure": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -755,7 +755,7 @@
     ]
   },
   "seed-rag-or-sft": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -774,7 +774,7 @@
     ]
   },
   "seed-vlm-architecture": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -793,7 +793,7 @@
     ]
   },
   "seed-vla-actions": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 3,
     "unavailable": 0,
     "sources": [
@@ -818,7 +818,7 @@
     ]
   },
   "seed-act-diffusion": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -837,7 +837,7 @@
     ]
   },
   "seed-sim-to-real": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -856,7 +856,7 @@
     ]
   },
   "seed-world-model-eval": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -875,7 +875,7 @@
     ]
   },
   "seed-lru-cache": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 1,
     "unavailable": 0,
     "sources": [
@@ -888,7 +888,7 @@
     ]
   },
   "seed-binary-boundary": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 1,
     "unavailable": 0,
     "sources": [
@@ -901,7 +901,7 @@
     ]
   },
   "seed-online-mean-variance": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -920,7 +920,7 @@
     ]
   },
   "seed-paged-attention": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -939,7 +939,7 @@
     ]
   },
   "seed-zero-parallel": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -958,7 +958,7 @@
     ]
   },
   "seed-pass-at-k": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -977,7 +977,7 @@
     ]
   },
   "seed-quantization": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -996,7 +996,7 @@
     ]
   },
   "seed-rl-reward-model": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1015,7 +1015,7 @@
     ]
   },
   "seed-reward-hacking": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1034,7 +1034,7 @@
     ]
   },
   "seed-process-reward": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1053,7 +1053,7 @@
     ]
   },
   "seed-grpo-loss-aggregation": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1072,7 +1072,7 @@
     ]
   },
   "seed-rollout-offpolicy": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1091,7 +1091,7 @@
     ]
   },
   "seed-async-rollout-staleness": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1110,7 +1110,7 @@
     ]
   },
   "seed-agentic-credit-assignment": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1129,7 +1129,7 @@
     ]
   },
   "seed-grpo-entropy-collapse": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1148,7 +1148,7 @@
     ]
   },
   "seed-kto-orpo": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1167,7 +1167,7 @@
     ]
   },
   "seed-sft-catastrophic-forgetting": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1186,7 +1186,7 @@
     ]
   },
   "seed-data-contamination": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1205,7 +1205,7 @@
     ]
   },
   "seed-rag-reranker": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1224,7 +1224,7 @@
     ]
   },
   "seed-rag-context-budget": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1243,7 +1243,7 @@
     ]
   },
   "seed-rag-citation-eval": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1262,7 +1262,7 @@
     ]
   },
   "seed-vlm-resolution-budget": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1281,7 +1281,7 @@
     ]
   },
   "seed-video-temporal-sampling": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1300,7 +1300,7 @@
     ]
   },
   "seed-embodied-covariate-shift": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1319,7 +1319,7 @@
     ]
   },
   "seed-embodied-action-chunk": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1338,7 +1338,7 @@
     ]
   },
   "seed-speculative-decoding": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1357,7 +1357,7 @@
     ]
   },
   "seed-prefix-cache": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1376,7 +1376,7 @@
     ]
   },
   "seed-llm-serving-queueing": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1395,7 +1395,7 @@
     ]
   },
   "seed-quantization-calibration": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1414,7 +1414,7 @@
     ]
   },
   "seed-diffusion-policy": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1433,7 +1433,7 @@
     ]
   },
   "seed-tool-injection": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1452,7 +1452,7 @@
     ]
   },
   "seed-agent-memory": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1471,7 +1471,7 @@
     ]
   },
   "seed-agent-eval-reproducibility": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1490,7 +1490,7 @@
     ]
   },
   "seed-llm-eval-bootstrap": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1509,7 +1509,7 @@
     ]
   },
   "seed-tokenizer-extension": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1528,7 +1528,7 @@
     ]
   },
   "seed-rope-scaling": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1547,7 +1547,7 @@
     ]
   },
   "seed-rlvr-verifier": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1566,7 +1566,7 @@
     ]
   },
   "seed-vla-action-representation": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1585,7 +1585,7 @@
     ]
   },
   "seed-multimodal-alignment": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1604,7 +1604,7 @@
     ]
   },
   "seed-kv-cache-memory-estimation": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
@@ -1623,7 +1623,7 @@
     ]
   },
   "seed-attention-mask-semantics": {
-    "checkedAt": "2026-12-10T15:45:10+00:00",
+    "checkedAt": "2026-12-10T16:47:17+00:00",
     "ok": 2,
     "unavailable": 0,
     "sources": [
