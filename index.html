@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=study-2">
+  <link rel="stylesheet" href="styles.css?v=study-4">
 </head>
 <body>
   <header class="topbar">
@@ -87,17 +87,22 @@
 
     <section id="questions" class="study-panel" role="tabpanel" aria-labelledby="tab-questions" hidden>
       <header class="study-heading">
-        <div><h1>高频八股 &amp; 手撕</h1><p>先口述或动手写，再展开答案。掌握度和自测记录会自动保存。</p></div>
+        <div><h1>高频八股 &amp; 手撕</h1><p>按专题学习，或隐藏答案做一轮自测。</p></div>
         <div class="study-actions"><button id="random-question" class="action-button" type="button">抽一题</button><button id="add-question" class="action-button primary" type="button" aria-haspopup="dialog">新增题卡</button></div>
       </header>
       <div id="question-progress" class="question-progress" aria-label="题库掌握进度"></div>
-      <div id="question-categories" class="study-segments question-categories" role="group" aria-label="题卡分类"></div>
-      <div class="study-filters" role="group" aria-label="题卡筛选">
-        <label class="search-box"><span class="sr-only">搜索题卡</span><span aria-hidden="true">⌕</span><input id="question-search" type="search" placeholder="搜题目、知识点或笔记"></label>
-        <label class="select-wrap"><span class="sr-only">题卡掌握度筛选</span><select id="question-mastery"><option value="">全部掌握度</option><option value="unmastered">仅看未掌握</option><option value="模糊">仅看模糊</option></select></label>
+      <div class="question-workspace">
+        <aside class="question-index" aria-label="题目目录">
+          <div class="study-filters" role="group" aria-label="题卡筛选">
+            <label class="search-box"><span class="sr-only">搜索题卡</span><span aria-hidden="true">⌕</span><input id="question-search" type="search" placeholder="搜索知识点、题目或笔记"></label>
+            <label class="select-wrap"><span class="sr-only">题卡掌握度筛选</span><select id="question-mastery"><option value="">全部掌握度</option><option value="unmastered">仅看未掌握</option><option value="未看">未看</option><option value="模糊">模糊</option><option value="已掌握">已掌握</option></select></label>
+          </div>
+          <div id="question-categories" class="study-segments question-categories" role="group" aria-label="题卡分类"></div>
+          <p id="question-count" class="study-count" role="status"></p>
+          <div id="question-list" class="question-list" role="group" aria-label="题目列表"></div>
+        </aside>
+        <div id="question-reader" class="question-reader"></div>
       </div>
-      <p id="question-count" class="study-count" role="status"></p>
-      <div id="question-list" class="question-list"></div>
     </section>
 
     <dialog id="study-dialog" class="study-dialog" aria-labelledby="study-dialog-heading">
@@ -133,6 +138,6 @@
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
   <script src="app.js?v=study-2" defer></script>
-  <script src="study.js?v=study-3" defer></script>
+  <script src="study.js?v=study-4" defer></script>
 </body>
 </html>

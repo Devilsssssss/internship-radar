@@ -4,28 +4,80 @@
     "category": "LLM 基础",
     "title": "缩放点积注意力为什么要除以 √dₖ？",
     "answer": "若 q、k 的分量近似独立且方差为 1，点积方差约为 dₖ。除以 √dₖ 让 logits 的尺度在不同头维度下更稳定，减少 softmax 饱和。因果掩码在 softmax 前加到 logits 上。",
-    "followups": "推导均匀 logits 时的 softmax 梯度。padding mask 与 causal mask 如何广播？"
+    "followups": "推导均匀 logits 时的 softmax 梯度。padding mask 与 causal mask 如何广播？",
+    "explanation": "设打分 s=q·k，若各维近似独立、零均值且方差为 1，则 Var(s)≈dₖ。乘以 1/√dₖ 后方差量级回到 1。Softmax 过于尖锐时，非最大项的梯度很小；缩放让初始化时的分布更容易优化。",
+    "example": "dₖ=64 时，未缩放打分的典型波动量级约为 8，缩放之后约为 1。实际模型不严格满足独立假设，可记录每层打分的标准差和注意力熵。",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Stanford CS336",
+        "url": "https://github.com/stanford-cs336/spring2025-assignments"
+      }
+    ]
   },
   {
     "id": "seed-gqa",
     "category": "LLM 基础",
     "title": "MHA、GQA、MQA 如何共享 KV？",
     "answer": "MHA 每个 Q 头对应独立 KV 头，MQA 所有 Q 头共享一组 KV，GQA 让每组 Q 头共享一组 KV。若头维度不变，KV cache 大小与 KV 头数成正比，每层每 token 约为 2 × Hkv × d × 元素字节数。",
-    "followups": "Hq=32、Hkv=8 时，缓存减少多少？为什么实际延迟不一定按相同比例下降？"
+    "followups": "Hq=32、Hkv=8 时，缓存减少多少？为什么实际延迟不一定按相同比例下降？",
+    "explanation": "设 Hq 是查询头数、Hkv 是键值头数。MHA 有 Hkv=Hq，MQA 有 Hkv=1，GQA 介于两者之间。每组 Hq/Hkv 个查询头共用一组 K、V；Q 仍各自投影并生成独立注意力输出。",
+    "example": "Hq=32、Hkv=8 时每 4 个查询头共享一个 KV 头。同序列长度、层数、精度下，KV 缓存约为等价 MHA 的四分之一。注意力核若物理复制 KV，可能丢掉一部分带宽收益。",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Stanford CS336",
+        "url": "https://github.com/stanford-cs336/spring2025-assignments"
+      }
+    ]
   },
   {
     "id": "seed-rope",
     "category": "LLM 基础",
     "title": "RoPE 如何让注意力感知相对位置？",
     "answer": "把 Q 和 K 的相邻分量组成二维对，在每对上按位置和频率旋转。利用 R(m)ᵀR(n)=R(n−m)，两个旋转向量的内积显式依赖相对位置。通常只旋转 Q、K。",
-    "followups": "把序列直接拉长有什么风险？频率缩放会改变哪些位置关系？"
+    "followups": "把序列直接拉长有什么风险？频率缩放会改变哪些位置关系？",
+    "explanation": "把每对维度看成二维平面。位置 m 的 Q 乘 R(mθ)，位置 n 的 K 乘 R(nθ)。旋转正交且可相加，内积等价于 qᵀR((n−m)θ)k，相对位置进入打分。每个维度对可以使用不同频率。",
+    "example": "若某一维度对的角度步长为 π/2，位置差为 1 时内积计算中的相对旋转就是 π/2。把两个位置都平移 10，位置差不变，这一对维度的相对旋转也不变。",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Stanford CS336",
+        "url": "https://github.com/stanford-cs336/spring2025-assignments"
+      }
+    ]
   },
   {
     "id": "seed-kv-cache",
     "category": "LLM 基础",
     "title": "KV cache 如何改变 prefill 与 decode 的开销？",
     "answer": "Prefill 并行计算提示词，建立每层 KV。Decode 每次只计算新 token 的 Q/K/V 并追加 KV，再用新 Q 读历史 KV。长上下文时，逐 token 读取缓存的带宽和显存常成为瓶颈。",
-    "followups": "写出 batch、层数、长度都计入的显存估算式。beam search 如何重排缓存？"
+    "followups": "写出 batch、层数、长度都计入的显存估算式。beam search 如何重排缓存？",
+    "explanation": "因果注意力里，历史 token 的 K、V 不会因追加未来 token 改变，因此每层可在 prefill 时一次算好。当新增一个 token，只算新 token 的 Q/K/V，用当前 Q 读取已有 K/V，再追加当前 K/V。",
+    "example": "每个序列的 KV 字节约为 2 × 层数 × 序列长度 × KV 头数 × 头维度 × 每元素字节。32 层、8192 tokens、8 个 KV 头、头维 128、BF16 时约为 1 GiB，尚未计更多运行时开销。",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "vLLM",
+        "url": "https://github.com/vllm-project/vllm"
+      }
+    ]
   },
   {
     "id": "seed-rmsnorm",
@@ -39,14 +91,38 @@
     "category": "后训练 SFT·LoRA",
     "title": "对话 SFT 怎样构造 labels 和 loss mask？",
     "answer": "模板化并 tokenize 完整对话，训练时做 next-token shift。通常只给目标 assistant 段及约定的结束 token 计损失，system/user/padding 的 label 设为 ignore_index。核对模板边界、截断和 mask 后有效 token 数。",
-    "followups": "多轮中哪些 assistant 段参与训练？全 batch 都被 mask 时怎么处理？"
+    "followups": "多轮中哪些 assistant 段参与训练？全 batch 都被 mask 时怎么处理？",
+    "explanation": "因果 LM 的第 t 个 logit 通常用于预测第 t+1 个 token。多数框架会在 loss 里做这个位移，因此 labels 先和 input_ids 对齐，再把不监督位置设置为 ignore_index。务必检查模板中的角色标记和终止 token 是否属于监督区间。",
+    "example": "构造一条用户问题加助手两句回复的短样本，打印每个 token 参与 loss 与否。加入 padding 和第二轮对话，核对 assistant span 与真实回答位置完全一致。",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
   },
   {
     "id": "seed-lora",
     "category": "后训练 SFT·LoRA",
     "title": "LoRA 的秩、缩放和初始化分别起什么作用？",
     "answer": "冻结 W₀，用 W=W₀+(α/r)BA。A∈Rʳˣⁱⁿ、B∈Rᵒᵘᵗˣʳ，可训练参数为 r(din+dout)。常见做法随机初始化 A、将 B 置零，让初始输出等于基座。",
-    "followups": "初始时 A 和 B 哪个先收到梯度？训练完成后合并权重需要注意什么？"
+    "followups": "初始时 A 和 B 哪个先收到梯度？训练完成后合并权重需要注意什么？",
+    "explanation": "线性层的冻结权重为 W∈R^(dout×din)，令 A∈R^(r×din)、B∈R^(dout×r)，训练 W+αBA/r。新增参数是 r(din+dout)。常将 B 初始化为零让适配器初始输出增量为零，同时为 A 选择非零随机初始化让 B 有梯度。",
+    "example": "对 4096→4096 层，r=8 时只需训练 65,536 个低秩参数。若把两矩阵都置零，第一次反向传播中两者梯度都为零。",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "PyTorch",
+        "url": "https://github.com/pytorch/pytorch"
+      }
+    ]
   },
   {
     "id": "seed-qlora",
@@ -67,28 +143,80 @@
     "category": "后训练 SFT·LoRA",
     "title": "DPO 的偏好损失如何使用参考模型？",
     "answer": "对同一 prompt 的 chosen、rejected 分别求回答序列 log-prob。令 Δ=(logπθ(y⁺)−logπθ(y⁻))−(logπref(y⁺)−logπref(y⁻))，优化 −logσ(βΔ)。标准 DPO 使用固定的参考模型及离线偏好对。",
-    "followups": "长短回答不均衡会怎样影响序列 log-prob？如何识别模型用冗长获取偏好？"
+    "followups": "长短回答不均衡会怎样影响序列 log-prob？如何识别模型用冗长获取偏好？",
+    "explanation": "定义 Δθ=log πθ(yw|x)−log πθ(yl|x)，参考模型同理得到 Δref。标准二元 DPO 损失为 −log σ(β(Δθ−Δref))。参考模型冻结，偏好对来自离线数据，目标直接更新策略。",
+    "example": "如果当前策略与参考模型一致，差值为 0，损失为 log 2。训练后只要大幅压低 rejected 的概率，chosen 的绝对概率也可能下降，同时相对优势仍提高。",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
   },
   {
     "id": "seed-ppo",
     "category": "RL·GRPO",
     "title": "PPO clipped objective 怎样限制策略更新？",
     "answer": "r=exp(logπθ−logπold)，逐动作计算 min(rA, clip(r,1−ε,1+ε)A)。训练最小化其负均值，优势与旧 log-prob 来自 rollout，不反传。正优势限制 r 过大时的收益，负优势限制 r 过小时的收益。",
-    "followups": "clip 是否保证实际 KL 有上界？在 LLM PPO 中 πold、πref、critic 各做什么？"
+    "followups": "clip 是否保证实际 KL 有上界？在 LLM PPO 中 πold、πref、critic 各做什么？",
+    "explanation": "在固定 rollout 上比较当前策略与采样策略，令 r=exp(logπθ−logπold)。最大化 min(rA, clip(r, 1−ε, 1+ε)A)。对正优势裁掉过高比率带来的额外收益，对负优势限制把该动作概率降得更多所带来的额外收益。",
+    "example": "ε=0.2、r=1.4、A=2 时，目标贡献取 min(2.8,2.4)=2.4。若 A=−2，则取 min(−2.8,−2.4)=−2.8，不能在负优势分支里套用同一条直觉。",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
   },
   {
     "id": "seed-grpo",
     "category": "RL·GRPO",
     "title": "GRPO 怎样构造组相对优势？",
     "answer": "同一 prompt 用旧策略采样 G 个完成，按奖励计算 Aᵢ=(Rᵢ−mean(R))/(std(R)+ε)。原始 outcome-supervision 版本将 Aᵢ用于对应回答的有效 token，使用 clipped ratio 与参考策略 KL 项，无需单独训练 critic。",
-    "followups": "同组全对或全错时优势项怎样变化？组大小、奖励方差和采样温度如何影响学习信号？"
+    "followups": "同组全对或全错时优势项怎样变化？组大小、奖励方差和采样温度如何影响学习信号？",
+    "explanation": "对同一 prompt 用采样策略生成 G 条回答，验证器为它们给分。原始方法用组内均值和标准差构造相对优势，并用于带裁剪的策略更新。old policy 是采样分布，reference policy 可用于 KL 约束，两者职责不同。归约及是否缩放标准差以具体实现为准。",
+    "example": "二值奖励 [1, 1, 0, 0] 的均值是 0.5。仅居中时优势为 [+0.5,+0.5,−0.5,−0.5]。全对或全错组没有区分信号，能否用一个采样预算获得足够混合组是实际训练瓶颈。",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      },
+      {
+        "label": "DAPO 官方实现",
+        "url": "https://github.com/BytedTsinghua-SIA/DAPO"
+      }
+    ]
   },
   {
     "id": "seed-gae",
     "category": "RL·GRPO",
     "title": "GAE 如何平衡偏差和方差？",
     "answer": "先算 TD 残差 δₜ=rₜ+γV(sₜ₊₁)−V(sₜ)，再反向按 Aₜ=δₜ+γλAₜ₊₁ 累计，在 episode 边界按 mask 截断。λ 小更依赖价值估计，λ 大更接近多步回报。",
-    "followups": "达到最大长度与真正终止时，最后一步应如何 bootstrap？优势归一化放在哪一层？"
+    "followups": "达到最大长度与真正终止时，最后一步应如何 bootstrap？优势归一化放在哪一层？",
+    "explanation": "先算 TD 残差 δₜ=rₜ+γV(sₜ₊₁)−V(sₜ)，再按 (γλ) 的幂对未来残差求和。实现可从末尾向前递推 Aₜ=δₜ+γλAₜ₊₁，遇真实终止时切断未来贡献；时间截断是否 bootstrap 需要按环境含义处理。",
+    "example": "两步任务中 δ₀=0.1、δ₁=1，γ=0.9。λ=0 时 A₀=0.1，λ=1 时 A₀=1.0。后一种更看重延迟反馈，也更容易把后续噪声传到早期动作。",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
   },
   {
     "id": "seed-rollouts",
@@ -109,7 +237,19 @@
     "category": "Agent·Tool Use",
     "title": "一次可靠的 Tool Calling 循环应包含哪些步骤？",
     "answer": "给模型声明工具和参数 schema。解析调用后由应用校验参数、权限与业务前置条件，执行并把结构化结果与 call ID 回传，再由模型继续或结束。限制轮数、整体时限和输出大小。",
-    "followups": "并行工具返回时如何对齐 call ID？同一个请求重复提交时如何避免重复写入？"
+    "followups": "并行工具返回时如何对齐 call ID？同一个请求重复提交时如何避免重复写入？",
+    "explanation": "先把工具说明和输入 schema 提供给模型；收集工具名和参数；检查权限及参数边界；执行后把结构化结果与对应调用 ID 回传；按终止或预算条件继续。涉及外部写入时记录确认和幂等键。",
+    "example": "预约查询时，模型先生成日期与城市，由应用检查格式及授权，执行只读检索。用户选定结果之后，写入预约前单独确认。调用成功和任务成功分别记录。",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "MCP 协议规范",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol"
+      }
+    ]
   },
   {
     "id": "seed-agent-retry",
@@ -144,28 +284,80 @@
     "category": "高频手撕",
     "title": "手写带 mask 的稳定 Softmax",
     "answer": "沿目标维把无效元素设成 −∞，对有至少一个有效元素的行减去有效最大值 m。有效位计算 exp(x−m)，无效位记 0，再按行除以和。按题意明确全屏蔽行输出，例如全零，避免 −∞−(−∞)。",
-    "followups": "推导 Jacobian-vector product。在线 softmax 怎样合并两个块的最大值与指数和？"
+    "followups": "推导 Jacobian-vector product。在线 softmax 怎样合并两个块的最大值与指数和？",
+    "explanation": "每行先在有效位置求最大值 m，再计算 exp(x−m) 并归一化。有效位置的最大指数是 1。全被 mask 的行若直接计算 −∞−(−∞) 会变成 NaN，需单独定义行为。",
+    "example": "logits=[1000,1001,1002]，mask=[真,假,真] 时，有效项权重比例等于 exp(−2):1，中间位置为 0。再用全 mask 行测试输出约定。",
+    "code": "import torch\n\ndef masked_softmax(logits, valid):\n    # valid is boolean and broadcastable to logits.\n    x = logits.float().masked_fill(~valid, float(\"-inf\"))\n    row_max = x.amax(dim=-1, keepdim=True)\n    row_max = torch.where(torch.isfinite(row_max), row_max, 0.0)\n    weights = (x - row_max).exp()\n    total = weights.sum(dim=-1, keepdim=True)\n    return (weights / torch.where(total > 0, total, 1.0)).to(logits.dtype)",
+    "sources": [
+      {
+        "label": "PyTorch",
+        "url": "https://github.com/pytorch/pytorch"
+      },
+      {
+        "label": "Stanford CS336",
+        "url": "https://github.com/stanford-cs336/spring2025-assignments"
+      }
+    ]
   },
   {
     "id": "seed-gqa-code",
     "category": "高频手撕",
     "title": "手写 MHA/GQA 前向并标注所有张量形状",
     "answer": "把 Q reshape 为 [B,Hq,Tq,d]，K/V 为 [B,Hkv,Tk,d]，要求 Hq % Hkv=0。把每组 Hq/Hkv 个 Q 头配对到同一 KV 头。算 QKᵀ/√d 加 mask，沿 Tk 做 softmax，乘 V，再合并头和做输出投影。",
-    "followups": "如何避免把 KV 物理复制到所有 Q 头？缓存下 Tq=1 时因果掩码如何按绝对位置构造？"
+    "followups": "如何避免把 KV 物理复制到所有 Q 头？缓存下 Tq=1 时因果掩码如何按绝对位置构造？",
+    "explanation": "Q 形状 [B,Hq,T,D]，K、V 形状 [B,Hkv,S,D]。把 Q 变成 [B,Hkv,Hq/Hkv,T,D]，仅沿组内的查询头轴广播同组 K/V。对 S 维做 Softmax，再乘 V。",
+    "example": "验证 Hq=Hkv 时等价于普通 MHA；Hkv=1 时等价于 MQA。用 Torch 参考实现对比前向与梯度，并覆盖有 padding 或 KV cache 起始偏移的情况。",
+    "code": "import math\nimport torch\n\ndef grouped_attention(q, k, v, valid):\n    # q: [B, Hq, T, D], k/v: [B, Hkv, S, D]\n    # valid: boolean mask broadcastable to [B, Hq, T, S]\n    b, hq, t, d = q.shape\n    hkv, s = k.shape[1:3]\n    if hq % hkv:\n        raise ValueError(\"query heads must divide into KV groups\")\n    grouped_q = q.reshape(b, hkv, hq // hkv, t, d)\n    scores = torch.einsum(\"bhgtd,bhsd->bhgts\", grouped_q, k)\n    scores = scores.reshape(b, hq, t, s) / math.sqrt(d)\n    # Use the stable masked_softmax from the Softmax card.\n    weights = masked_softmax(scores, valid).reshape(b, hkv, hq // hkv, t, s)\n    output = torch.einsum(\"bhgts,bhsd->bhgtd\", weights, v)\n    return output.reshape(b, hq, t, d)",
+    "sources": [
+      {
+        "label": "PyTorch",
+        "url": "https://github.com/pytorch/pytorch"
+      },
+      {
+        "label": "Stanford CS336",
+        "url": "https://github.com/stanford-cs336/spring2025-assignments"
+      }
+    ]
   },
   {
     "id": "seed-lora-code",
     "category": "高频手撕",
     "title": "手写 PyTorch LoRA Linear 层",
     "answer": "对输入 x 计算 frozen_linear(x) + (α/r) × linear(linear(x,A),B)，LoRA 分支不加额外偏置。A 用常规初始化，B 初值为零。检查初始前向与基座一致，反传后冻结权重没有梯度。",
-    "followups": "派生合并权重的代码。dropout 在训练开启时为何不能直接用合并后的矩阵验证一致性？"
+    "followups": "派生合并权重的代码。dropout 在训练开启时为何不能直接用合并后的矩阵验证一致性？",
+    "explanation": "PyTorch Linear 默认使用形状 [out,in] 的权重。LoRA 分支可以做两次无偏置投影 x→r→out，在基础层输出上加缩放后的增量。Dropout 如使用，应只加到适配器所接收的输入。",
+    "example": "切为 eval 后做合并对照：同一输入比较 base(x)+s·B(A(x)) 与 merged(x)。FP32 下误差应在合理的浮点容忍范围；还应验证冻结的基础参数没有梯度。",
+    "code": "import torch\nfrom torch import nn\n\nclass LoRALinear(nn.Module):\n    def __init__(self, base, rank, alpha):\n        super().__init__()\n        if rank <= 0:\n            raise ValueError(\"rank must be positive\")\n        self.base = base.requires_grad_(False)\n        self.scale = alpha / rank\n        placement = {\"device\": base.weight.device, \"dtype\": base.weight.dtype}\n        self.a = nn.Linear(base.in_features, rank, bias=False, **placement)\n        self.b = nn.Linear(rank, base.out_features, bias=False, **placement)\n        nn.init.zeros_(self.b.weight)\n\n    def forward(self, x):\n        return self.base(x) + self.scale * self.b(self.a(x))",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "PyTorch",
+        "url": "https://github.com/pytorch/pytorch"
+      }
+    ]
   },
   {
     "id": "seed-rl-loss-code",
     "category": "高频手撕",
     "title": "手写 PPO/GRPO 损失，如何处理 padding 和归约？",
     "answer": "先对齐采样 token 的新旧 log-prob，算 ratio 与 clipped surrogate。展开 token 优势或广播组优势。先选有效动作位计算（或安全屏蔽无效位），按定义做 token 均值或先逐回答均值再取 batch 均值。结合题设加入 KL 或 value loss。",
-    "followups": "写用例覆盖正负优势和不同回答长度。全 padding、半精度 exp 溢出如何处理？"
+    "followups": "写用例覆盖正负优势和不同回答长度。全 padding、半精度 exp 溢出如何处理？",
+    "explanation": "用已选 token 的 logprob 计算 log ratio，再指数化。先将优势和 ratio 广播到有效回答 token 的形状，计算裁剪项，按训练定义做 token 平均或回答平均。对含工具反馈的轨迹，环境 token 不参与优化。",
+    "example": "用正优势与负优势交替的两条短序列同时覆盖裁剪分支。在右侧添加任意 padding，同时把 mask 置零，loss 应保持不变。用全空 batch 验证调用方的跳过或报错分支。",
+    "code": "import torch\n\ndef clipped_policy_loss(logp, old_logp, advantage, valid, eps=0.2):\n    # All token tensors are [B, T]; advantage is [B, 1] or [B, T].\n    if not valid.any():\n        raise ValueError(\"no answer tokens\")\n    ratio = (logp[valid].float() - old_logp[valid].detach().float()).exp()\n    adv = advantage.detach().expand_as(logp)[valid].float()\n    clipped = ratio.clamp(1 - eps, 1 + eps)\n    # Token-weighted reduction; KL and value losses are separate.\n    return -torch.minimum(ratio * adv, clipped * adv).mean()",
+    "sources": [
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      },
+      {
+        "label": "DAPO 官方实现",
+        "url": "https://github.com/BytedTsinghua-SIA/DAPO"
+      }
+    ]
   },
   {
     "id": "seed-top-k",
@@ -179,7 +371,15 @@
     "category": "工程与统计",
     "title": "用配对 bootstrap 比较两个模型的准确率",
     "answer": "对同一题记录两个模型结果，构造逐题差值。对题目索引有放回地联合重采样，计算每次均值差，用分位数形成置信区间。有多题来自同一任务或文档时，考虑按簇重采样。",
-    "followups": "为什么不能分别抽两个模型？多种 I/O 或共享前缀造成的问题如何分层处理？"
+    "followups": "为什么不能分别抽两个模型？多种 I/O 或共享前缀造成的问题如何分层处理？",
+    "explanation": "对问题级差值做重采样。每轮有放回抽取同一批问题索引，用这些索引同时取两个模型的结果，计算准确率差并取分位数构造区间。数据相关时按任务族或用户做分块抽样。",
+    "example": "如果某些题两个模型都做对，做配对差值时它们贡献为零。分别独立抽两组题会丢掉这种配对结构，区间可能因此不合适。",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      }
+    ]
   },
   {
     "id": "seed-judge",
@@ -208,5 +408,612 @@
     "title": "BF16、FP16、FP32 如何安排在大模型训练中？",
     "answer": "BF16 指数范围接近 FP32，尾数精度更低。FP16 的指数范围更小，常配合 loss scaling。矩阵乘按硬件选择低精度，归约、归一化、softmax 和优化器关键状态按稳定性需要保留更高精度。",
     "followups": "怎样定位 NaN 最早出现在哪一层？梯度裁剪应该放在 unscale 前还是后？"
+  },
+  {
+    "id": "seed-bpe",
+    "category": "LLM 基础",
+    "title": "BPE 怎么从语料学出分词词表？",
+    "answer": "BPE 从基础符号开始，反复合并频率最高的相邻符号对。训练会保存合并规则与排名，新文本分词时按规则的优先级执行。",
+    "explanation": "先定义文本预处理与基础符号，例如 UTF-8 字节。统计相邻对的数量，选出最高频的一对，合并所有对应位置，再更新受影响的计数。达到词表大小或停止准则时结束。字节级 BPE 可以表示任意 UTF-8 文本，实际 token 数仍取决于语料和词表。",
+    "example": "若训练得到规则 c+a→ca、ca+t→cat，按这两个规则应用后 cat 可变成一个 token。对比中、英和代码语料的每字符 token 数，也较容易观察语料分布带来的差别。",
+    "followups": "扩大词表怎样同时影响序列长度、输入嵌入和输出投影开销？分词改变后为什么不能直接沿用原嵌入？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Stanford CS336",
+        "url": "https://github.com/stanford-cs336/spring2025-assignments"
+      }
+    ]
+  },
+  {
+    "id": "seed-moe",
+    "category": "LLM 基础",
+    "title": "MoE 为什么能增加总参数并控制每个 token 的计算量？",
+    "answer": "稀疏 MoE 为每个 token 选择少量专家，使每步只激活部分 FFN 参数。总显存、路由和通信仍然要计入系统成本。",
+    "explanation": "门控网络给专家打分，Top-k 选中的专家各自计算，其输出按权重聚合。若有 E 个等宽专家、每 token 激活 k 个，专家参数规模大致随 E 增长，每 token 专家 FFN 计算大致随 k 增长。批次内 token 可能集中到少数专家，训练通常需要负载均衡机制。",
+    "example": "64 个专家、每 token 选 2 个时，只运行两个专家的 FFN。若部署用专家并行，跨卡传送 token 与等候慢卡可能盖过稀疏计算的收益。",
+    "followups": "如何同时观察专家负载、丢弃率、通信占比和端到端吞吐？小 batch 的 decode 为什么难以发挥专家并行？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      }
+    ]
+  },
+  {
+    "id": "seed-sampling",
+    "category": "LLM 基础",
+    "title": "Temperature、Top-k 和 Top-p 如何一起作用？",
+    "answer": "Temperature 改变候选 token 的分布形状，Top-k 按个数截断，Top-p 按累计概率截断。剩余候选归一化后随机采样。",
+    "explanation": "用 z/T 对 logits 做 softmax。T 越小，较高 logit 的概率通常越集中。Top-p 一般保留按概率排序后使累计概率达到 p 的最小前缀，Top-k 则限制最多 k 个候选。具体组合顺序以推理实现为准，顺序变化可能改变最后的集合。",
+    "example": "分布 [0.60, 0.25, 0.10, 0.05]，Top-k=2 会保留前两项。单独用 Top-p=0.90 时要保留前三项，因为前两项只累计到 0.85。",
+    "followups": "相同 prompt 与 seed 为什么仍可能受并发、数值精度和服务实现影响？怎样为抽取任务设定解码策略？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      }
+    ]
+  },
+  {
+    "id": "seed-flash-attention",
+    "category": "LLM 基础",
+    "title": "FlashAttention 怎样把显存访问降下来？",
+    "answer": "把 Q、K、V 拆成小块，用在线 Softmax 合并每块的统计量，避免把完整注意力矩阵写回显存。它在常规形式下计算的是精确注意力。",
+    "explanation": "对每个 query 块维护行最大值 m、归一化分母 l 和输出的分子。读到新块时令 m′ 为新旧最大值，再用 exp(m−m′) 缩放旧分母与分子，最后并入当前块的贡献。这样可保持数值稳定，减少 GPU 全局显存读写。",
+    "example": "长度 4096 的一个注意力头有 4096² 个分数，若仅把 FP16 分数完整存起来约为 32 MiB。分块实现绕开这一中间矩阵，计算仍需遍历相关 query-key 对。",
+    "followups": "为什么训练优势会随序列长度变化？标准 dense attention 的 FLOPs 复杂度是否改变？",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "FlashAttention",
+        "url": "https://github.com/Dao-AILab/flash-attention"
+      }
+    ]
+  },
+  {
+    "id": "seed-sft-data-quality",
+    "category": "后训练 SFT·LoRA",
+    "title": "怎么判断 SFT 数据加得越多是否真的有用？",
+    "answer": "先按任务、困难度和格式划分数据，固定验证集，比较同等计算预算下新增数据带来的收益与退化。",
+    "explanation": "把答案可验证性、重复度、格式一致性和任务覆盖拆成可独立观察的维度。训练对照可采用同 token 预算替换一部分旧数据，再区分扩大总预算的影响。评测按领域和困难度分桶，避免平均分掩盖关键任务退化。",
+    "example": "加入 20% 工具调用轨迹后，既测结构化参数正确率，也测无须工具时的误调用率。若成功率上升但误调用恶化，可再对比包含拒绝调用反例的配方。",
+    "followups": "怎样用同一个基模对比纯人工、合成和过滤后的数据？怎样发现模板记忆和评测泄漏？",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
+  },
+  {
+    "id": "seed-distillation",
+    "category": "后训练 SFT·LoRA",
+    "title": "序列蒸馏和 logits 蒸馏各传给学生什么？",
+    "answer": "序列蒸馏把教师生成的文本作为训练目标，logits 蒸馏让学生拟合教师的 token 分布。",
+    "explanation": "前者便于用黑盒教师产数据，但采样会丢失未选 token 的信息。后者可让学生学习教师对近似候选的偏好，通常要拿到教师分布并解决词表、位置或分布对齐。离线轨迹只覆盖教师生成时访问的上下文，学生自己出错后的上下文覆盖可能不足。",
+    "example": "翻译中教师为某个位置给多种同义词相近概率。硬标签保留其中一个，分布目标保留它们的相似性。若教师答案本身错，过滤仍然必要。",
+    "followups": "教师和学生 tokenizer 不同怎么办？如何测蒸馏提升的是推理成功率还是答案风格？",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
+  },
+  {
+    "id": "seed-preference-noise",
+    "category": "后训练 SFT·LoRA",
+    "title": "偏好数据中 chosen/rejected 很接近时，DPO 会学到什么？",
+    "answer": "DPO 优化的是偏好对的相对分数。标签噪声、长度捷径和几乎无法区分的样本都会改变梯度的方向或信号质量。",
+    "explanation": "先按任务类型和可验证性拆分偏好数据。对边界样本可多人复审或收集置信度，把事实正确性、覆盖度和写作风格分开评判。设独立长度匹配对照，并监控 chosen/rejected 相对对数概率，而不只看偏好准确率。",
+    "example": "若标注者几乎总选更长的回答，模型可能先学会扩写。构造语义质量相近但长度不同的反事实对，检查评分是否随长度翻转。",
+    "followups": "为什么 DPO loss 下降时 chosen 的绝对 log probability 也可能下降？β 扫描该看哪些指标？",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
+  },
+  {
+    "id": "seed-adapter-deploy",
+    "category": "后训练 SFT·LoRA",
+    "title": "LoRA 合并到基础模型前要核对什么？",
+    "answer": "标准 LoRA 对线性层增加低秩增量 ΔW=(α/r)BA。推理合并让基础权重直接包含增量，特别适合固定单一适配器。",
+    "explanation": "核对底模版本、目标层名称、权重朝向、缩放规则和 dtype。导出前切到 eval，比较未合并与合并版本的同批 logits。量化底模通常需要评估反量化与再量化的误差，确认所用框架是否支持目标流程。",
+    "example": "从同一底模载入 rank=8 的适配器，再合并到 BF16 权重。用固定输入比较前后 logits 的误差与贪心输出，同时覆盖全部被改写的模块。",
+    "followups": "多个租户各有适配器时，按请求加载和预合并有哪些取舍？怎样查某个目标层漏合并？",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "PyTorch",
+        "url": "https://github.com/pytorch/pytorch"
+      }
+    ]
+  },
+  {
+    "id": "seed-rlvr",
+    "category": "RL·GRPO",
+    "title": "RLVR 从验证器拿到了什么学习信号？",
+    "answer": "RLVR 依赖程序或环境判定结果的奖励，例如数学答案等价、测试用例通过或任务状态达标。它可以搭配 GRPO 等策略优化算法。",
+    "explanation": "先把结果解析、格式奖励与核心成功判定分开。二值终局奖励简单，但很难定位一条长轨迹中哪些动作有贡献。可尝试按难度采样、引入可信中间反馈或扩展验证集。固定验证器容易留下可被优化器利用的捷径。",
+    "example": "数学任务同时保留答案正确、格式可解析和运行错误三类日志。两个回答的最终答案相同，推理可能不同，只有最终奖励时两者会收到相同的结果奖励。",
+    "followups": "全对、全错的组对组相对优势有什么影响？怎样独立检查线上泛化和验证器一致性？",
+    "sources": [
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      },
+      {
+        "label": "DAPO 官方实现",
+        "url": "https://github.com/BytedTsinghua-SIA/DAPO"
+      }
+    ]
+  },
+  {
+    "id": "seed-dapo",
+    "category": "RL·GRPO",
+    "title": "DAPO 改了 GRPO 训练中的哪些环节？",
+    "answer": "DAPO 针对探索不足、同奖组、长回答的 token 权重和截断噪声，提出 Clip-Higher、动态采样、token 级归约及超长奖励 shaping。",
+    "explanation": "不对称裁剪为正向概率更新留更大空间。动态采样在二值奖励任务中过滤全对或全错的提示组，再补采以获得有组内差异的训练组。token 级归约按有效 token 汇总，和先按回答平均的权重不同。超长处理则把截断行为纳入奖励设计。",
+    "example": "若 G=8 且同一题 8 条输出全错，组内居中后各条优势都是 0。动态采样把此组留在采样统计中，训练会使用另外采得的有区分度的组。",
+    "followups": "对固定 wall time，动态采样提高多少有效梯度才划算？回答长度变化时怎样公平比较两种归约？",
+    "sources": [
+      {
+        "label": "DAPO 官方实现",
+        "url": "https://github.com/BytedTsinghua-SIA/DAPO"
+      },
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      }
+    ]
+  },
+  {
+    "id": "seed-gspo",
+    "category": "RL·GRPO",
+    "title": "token 比率和序列比率的差异是什么？",
+    "answer": "token 比率逐位置计算，序列级方法可按整条回答的平均 log ratio 算出一个共享比率。两者的裁剪粒度与梯度行为不同。",
+    "explanation": "若当前位置 log ratio 为 Δt，则 token 级是逐个 exp(Δt)。GSPO 式长度归一化序列比率是 exp(∑Δt/T)，即有效 token 比率的几何均值。整个序列用同一个比率参与裁剪，再结合序列奖励优势。注意 padding 不能参与分母。",
+    "example": "两个 token 的比率是 2 和 0.5，序列比率为 1。逐 token 裁剪仍可能触发，而序列级裁剪按共享比率观察不到这次局部变化。",
+    "followups": "两种估计怎样影响长回答及 MoE 训推差异？如何观测有效裁剪率与训练稳定性？",
+    "sources": [
+      {
+        "label": "Qwen 团队 GSPO",
+        "url": "https://qwenlm.github.io/blog/gspo/"
+      },
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      }
+    ]
+  },
+  {
+    "id": "seed-rollout-drift",
+    "category": "RL·GRPO",
+    "title": "训练引擎和 rollout 引擎 logprob 对不上，如何排查？",
+    "answer": "固定同一权重、token 序列和掩码逐 token 对齐，先排除配置差异，再量化数值误差和策略版本滞后。",
+    "explanation": "检查 tokenizer、chat template、温度、采样过滤、权重快照、MoE 路由、dtype 和位置偏移。分别比较原始策略分布与实际采样分布，明确日志记录的是哪一个。监控 log-ratio 分位数、裁剪比例和策略快照年龄。",
+    "example": "用一个不含 padding 的短序列，在两个引擎用 teacher forcing 计算同一批已知 token 的 logprob。对齐后再依次打开批处理、量化和异步参数同步，定位偏差出现的环节。",
+    "followups": "为什么重要性采样比率应匹配行为策略定义？只修正均值为什么可能漏掉尾部问题？",
+    "sources": [
+      {
+        "label": "Hugging Face TRL",
+        "url": "https://github.com/huggingface/trl"
+      },
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      }
+    ]
+  },
+  {
+    "id": "seed-react-planning",
+    "category": "Agent·Tool Use",
+    "title": "ReAct 与 Plan-and-Execute 怎么选？",
+    "answer": "ReAct 根据每次工具反馈调整下一步。Plan-and-Execute 先生成可执行的计划，再逐步执行并在必要时重新规划。",
+    "explanation": "先判断任务依赖是否能提前明确。可预测且含可并行分支的任务适合显式计划。环境观测常改变后续决策的任务更依赖逐步更新。工程上可以对外层做阶段计划，对局部未知步骤做受限的 ReAct 循环。",
+    "example": "研究多个产品价格时，可以先并行拉取公开信息，再对失败网站局部调整检索方式。给每阶段设置次数上限，并输出哪些商品的证据缺失。",
+    "followups": "怎么衡量重规划带来的收益？哪些情形用确定性工作流更容易达成可重复的行为？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Agent 面试题库",
+        "url": "https://github.com/SuperGODOG/ai-agent-interview-240"
+      }
+    ]
+  },
+  {
+    "id": "seed-mcp-boundary",
+    "category": "Agent·Tool Use",
+    "title": "MCP 实际解决什么问题？一次工具调用经过哪些层？",
+    "answer": "MCP 统一客户端与外部能力之间的通信契约。模型产生调用意图后，由应用检查权限和参数，然后经客户端调用服务端能力。",
+    "explanation": "区分主机、客户端、服务端。客户端可发现工具等能力，服务端声明输入结构并返回结果。应用仍需管理凭据和副作用，限制工具可读写范围，并决定哪些调用需要人工确认。将工具输出作为不可信数据解析。",
+    "example": "部署只读文档检索服务时，可声明关键词、数量上限与返回格式。应用在调用前把用户身份关联到权限，工具返回的文本进入模型上下文供生成引用。",
+    "followups": "怎样为同一个工具区分只读和写操作？服务端版本升级导致 schema 变化时怎么回归？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "MCP 协议规范",
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol"
+      }
+    ]
+  },
+  {
+    "id": "seed-agent-checkpoint",
+    "category": "Agent·Tool Use",
+    "title": "如何做支持断点恢复的 Agent？",
+    "answer": "把决策状态、工具请求、回执与人工确认记录成可恢复状态。外部操作需要幂等键和可查询结果，重启后按记录继续。",
+    "explanation": "模型上下文是给推理用的视图。持久化层保存任务 ID、当前步骤、输入摘要、操作意图、结果和版本。状态转换与对外调用之间可能有失败窗口，可先记录操作意图，再通过幂等请求或对账确认实际执行结果。",
+    "example": "假设生成工单后进程在保存回执之前崩溃。恢复时根据任务与步骤生成的幂等键查询是否已有工单，能读取旧回执时直接推进。",
+    "followups": "状态应保存快照、事件流还是两者？工具参数改变后旧 checkpoint 还能怎样恢复？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Agent 面试题库",
+        "url": "https://github.com/SuperGODOG/ai-agent-interview-240"
+      }
+    ]
+  },
+  {
+    "id": "seed-agent-budget",
+    "category": "Agent·Tool Use",
+    "title": "怎么设计 Agent 的步骤、token 和成本预算？",
+    "answer": "为任务和子步骤设预算，将成功率、延迟、花费以及失败后的可恢复性一起评测。超限时返回阶段结果或请求补充。",
+    "explanation": "分别控制工具次数、并行度、上下文 tokens、每阶段时限和花费，避免某个慢节点拖垮整体。可以为可验证的阶段设提前停止条件，并按错误类型区分可重试、降级和需要人工介入的分支。",
+    "example": "检索任务允许 3 次扩展查询。若已有足够且相互一致的证据，直接进入汇总。若额度用尽仍有冲突，呈现证据缺口并标明未确认部分。",
+    "followups": "如何在相同花费下比较两种架构？如何排查尾延迟高来自工具、模型还是重试？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Agent 面试题库",
+        "url": "https://github.com/SuperGODOG/ai-agent-interview-240"
+      }
+    ]
+  },
+  {
+    "id": "seed-rag-chunking",
+    "category": "RAG 与搜索",
+    "title": "RAG 切块怎么兼顾召回与可用上下文？",
+    "answer": "切块单位要适合语义边界和常见查询粒度。使用标题层级、适量重叠、父子块，再用有证据标注的数据选择参数。",
+    "explanation": "小块更易匹配具体事实，大块更容易保留完整定义和上下文。父子检索先索引子块，命中后返回父块或附近段落。表格与代码通常要保留行列与结构边界。比较不同配置要固定 embedding、候选数和总上下文 token。",
+    "example": "制度文档把小节索引为子块，命中某个例外条款后同时返回它所属的范围与适用对象。可分别测例外查询召回与最终引用准确率。",
+    "followups": "重叠过多会怎样污染 Top-k？如何按文档类型调整切块并公平对比？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Agent 面试题库",
+        "url": "https://github.com/SuperGODOG/ai-agent-interview-240"
+      }
+    ]
+  },
+  {
+    "id": "seed-hybrid-search",
+    "category": "RAG 与搜索",
+    "title": "BM25 和向量召回怎么合并与排序？",
+    "answer": "BM25 提供词面匹配，向量召回补充语义匹配。两路并行召回后可以用秩融合，再用 reranker 优化最终排序。",
+    "explanation": "两路分数通常不可直接比较。Reciprocal Rank Fusion 用 1/(k+rank) 贡献按文档汇总，不依赖原始分数尺度。去重和合并后再交给 cross-encoder 评分，以较小的候选集控制延迟。",
+    "example": "对产品型号检索，关键字可精确命中型号；对故障现象的改写，向量可找相似描述。离线按查询类型拆出 Recall@K、MRR，线上再测时延和有引用的成功率。",
+    "followups": "两路召回候选数量怎么分配？reranker 变好但端到端准确率不变时查哪里？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Agent 面试题库",
+        "url": "https://github.com/SuperGODOG/ai-agent-interview-240"
+      }
+    ]
+  },
+  {
+    "id": "seed-rag-failure",
+    "category": "RAG 与搜索",
+    "title": "RAG 回答错了，怎么判断问题出在哪层？",
+    "answer": "先看人工标注证据是否进候选、是否保留到最终上下文，然后把正确证据直接交给生成器，区分召回、重排和生成问题。",
+    "explanation": "记录 query 改写、检索结果、重排分数、截断、最终引用。用固定问题和带证据的答案构建分层指标。检索 Recall@K 测覆盖，生成阶段再检查答案事实性、引用支持和缺证据时的拒答行为。",
+    "example": "有一项规定在候选第 12 位，重排后上下文只保留前 5 位。先做 oracle 对照，若手动加入后回答即正确，下一步重点查重排或上下文预算。",
+    "followups": "何时用端到端成功率，何时看分层指标？依据不足时该怎样区分无答案与检索失败？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Agent 面试题库",
+        "url": "https://github.com/SuperGODOG/ai-agent-interview-240"
+      }
+    ]
+  },
+  {
+    "id": "seed-rag-or-sft",
+    "category": "RAG 与搜索",
+    "title": "更新行业知识时怎么选择 RAG、SFT 或组合？",
+    "answer": "知识时效性、引用和权限通常交给检索。SFT 常用于稳定输出格式、工具策略或任务习惯。组合方式应围绕失败类型做验证。",
+    "explanation": "知识变更频繁、有不同用户访问范围时，外部数据源便于更新和审计。模型掌握了知识仍不能按要求调用工具或生成结构时，可用代表性数据微调。检索和训练分别增加索引维护、推理时延或训练成本。",
+    "example": "售后退款规则常改，先检索当前版本并附来源。若回复仍丢失必须字段，收集正确模板、反例和工具轨迹，验证 SFT 是否改善结构遵循与拒答。",
+    "followups": "如何设计 RAG、SFT 和 RAG+SFT 的四组对照？业务政策回滚时哪层需要回滚？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "Agent 面试题库",
+        "url": "https://github.com/SuperGODOG/ai-agent-interview-240"
+      }
+    ]
+  },
+  {
+    "id": "seed-vlm-architecture",
+    "category": "多模态与具身",
+    "title": "一个视觉语言模型如何把图片接入 LLM？",
+    "answer": "常用方案将图像编码为视觉特征，再通过投影或交叉注意力与语言模型对齐。训练目标和分辨率策略决定模型能保留多少视觉细节。",
+    "explanation": "如果视觉 token 被拼进文本序列，它们会占用上下文，增加 attention 开销。投影器要把视觉特征映射到语言模型能接收的表示空间。需要用合适的图文数据训练跨模态对齐，并检验 OCR、定位、细粒度识别等不同能力。",
+    "example": "将图片裁成多块可能帮助小字 OCR，但会增加视觉 token 和推理时延。固定推理预算比较原图、动态裁剪和只看局部三个方案。",
+    "followups": "训练时如何对齐视频时间和文本？模型回答看似合理却只依赖题干时怎么测？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "OpenVLA",
+        "url": "https://github.com/openvla/openvla"
+      }
+    ]
+  },
+  {
+    "id": "seed-vla-actions",
+    "category": "多模态与具身",
+    "title": "VLA 怎样把视觉与语言条件转成机器人动作？",
+    "answer": "VLA 用观测和语言指令决定动作。常见设计包括离散动作 token、连续回归、扩散或流匹配动作头，输出可为单步命令或动作块。",
+    "explanation": "动作坐标系、控制频率、时间同步、归一化、设备自由度决定数据如何进入模型。离散 token 可复用语言模型接口，但需要控制量化误差。连续生成可表达多峰分布，推理成本与实时性需要验证。执行时通常按新观测重规划。",
+    "example": "把末端 6DoF 动作和夹爪状态统一成可训练标签。改变控制频率后应重新对齐每步动作的单位、预测时间跨度和在线重规划频率。",
+    "followups": "怎样排查真机失败是感知、动作坐标、时延还是策略泛化？控制端丢帧时怎么评估？",
+    "sources": [
+      {
+        "label": "具身智能面试题库",
+        "url": "https://github.com/WinstonJQ/embodied-interview-qa"
+      },
+      {
+        "label": "LeRobot",
+        "url": "https://github.com/huggingface/lerobot"
+      },
+      {
+        "label": "OpenVLA",
+        "url": "https://github.com/openvla/openvla"
+      }
+    ]
+  },
+  {
+    "id": "seed-act-diffusion",
+    "category": "多模态与具身",
+    "title": "ACT 和 Diffusion Policy 都预测动作块，有什么差异？",
+    "answer": "ACT 以 Transformer 预测动作序列，原始实现用条件变分建模训练。Diffusion Policy 通过条件去噪生成动作序列，能表示多种可行动作。",
+    "explanation": "动作块减少了频繁独立预测的不一致。ACT 可用重叠预测做时间聚合。Diffusion Policy 用迭代去噪得到多样轨迹，再采用滚动时域执行。在相同控制频率下应比较推理耗时、成功率和对扰动的反应。",
+    "example": "桌面操作中同一抓取目标能从左侧或右侧接近。动作分布是多峰时，要检查方法会否输出一条居中的、实际撞障碍的轨迹。",
+    "followups": "动作块越长会怎样影响实时性与误差积累？如何做相同示教预算的真机对照？",
+    "sources": [
+      {
+        "label": "具身智能面试题库",
+        "url": "https://github.com/WinstonJQ/embodied-interview-qa"
+      },
+      {
+        "label": "LeRobot",
+        "url": "https://github.com/huggingface/lerobot"
+      }
+    ]
+  },
+  {
+    "id": "seed-sim-to-real",
+    "category": "多模态与具身",
+    "title": "Sim2Real 失败时，如何把误差定位到可验证的因素？",
+    "answer": "从观测、动力学和控制时序做拆分，对照仿真和真机日志。用可控单因素实验确定最大的误差来源，再做针对性随机化或校准。",
+    "explanation": "先检查控制周期、坐标、传感器标定、延迟、执行器模型、接触与摩擦。域随机化围绕可解释的参数范围，并保留不参与调参的域测试。真机成功率之外，记录安全终止和失败类型。",
+    "example": "仿真抓取稳定，真机接触后打滑。先用已知重量和表面的少量重复实验测滑移、夹爪电流与速度，再修改摩擦或力反馈模型并复验。",
+    "followups": "域随机化过宽会怎样？系统辨识和少量真机微调怎么组合？",
+    "sources": [
+      {
+        "label": "具身智能面试题库",
+        "url": "https://github.com/WinstonJQ/embodied-interview-qa"
+      },
+      {
+        "label": "LeRobot",
+        "url": "https://github.com/huggingface/lerobot"
+      }
+    ]
+  },
+  {
+    "id": "seed-world-model-eval",
+    "category": "多模态与具身",
+    "title": "具身世界模型如何同时评估预测和控制价值？",
+    "answer": "离线测状态预测、动作条件一致性和多步滚动误差，在线测模型用于规划后能否提升任务成功率、效率与可靠性。",
+    "explanation": "像素质量高的未来画面仍可能不遵守动力学或动作条件。对同一起点施加不同动作，测试状态转移是否响应合理。再用固定任务与算力预算，比较有无世界模型的规划策略。按预测时域和未见场景分桶。",
+    "example": "预测机械臂推箱子时，对比向左推、向右推和等待。检查箱子状态变化是否与动作匹配，并量化在任务执行中预测能提前发现多少失败。",
+    "followups": "如何避免用模型自身的打分评价模型规划？开放环误差与闭环成功率为什么可能不一致？",
+    "sources": [
+      {
+        "label": "具身智能面试题库",
+        "url": "https://github.com/WinstonJQ/embodied-interview-qa"
+      },
+      {
+        "label": "LeRobot",
+        "url": "https://github.com/huggingface/lerobot"
+      }
+    ]
+  },
+  {
+    "id": "seed-lru-cache",
+    "category": "高频手撕",
+    "title": "手写 LRU 缓存，并解释复杂度与边界。",
+    "answer": "哈希表索引键，双向链表维护新旧顺序。读、写均把键移到最近使用位置，超容量淘汰最旧。",
+    "explanation": "字典查找均摊 O(1)。双向链表用结点引用做 O(1) 删除和插入，哨兵节点可避免头尾分支。Python 工程实现可用 OrderedDict。面试要求从零实现时要写出链表操作。",
+    "example": "容量为 2，依次 put(a), put(b), get(a), put(c)，b 应被淘汰。还应测试覆写已存在键和容量为零。",
+    "followups": "如何区分值为 None 和键不存在？并发读写下如何保护链表与字典一致？",
+    "code": "from collections import OrderedDict\n\nclass LRU:\n    def __init__(self, capacity):\n        if capacity < 0:\n            raise ValueError(\"capacity must be nonnegative\")\n        self.capacity = capacity\n        self.items = OrderedDict()\n\n    def get(self, key, default=None):\n        if key not in self.items:\n            return default\n        self.items.move_to_end(key)\n        return self.items[key]\n\n    def put(self, key, value):\n        self.items[key] = value\n        self.items.move_to_end(key)\n        if len(self.items) > self.capacity:\n            self.items.popitem(last=False)",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      }
+    ]
+  },
+  {
+    "id": "seed-binary-boundary",
+    "category": "高频手撕",
+    "title": "手写二分下界，怎样用不变量防止死循环？",
+    "answer": "维护半开区间 [lo, hi)，寻找首个满足 a[i] ≥ x 的位置。每轮严格缩小区间，找不到时返回 len(a)。",
+    "explanation": "如果 a[mid] < x，则 mid 和之前都不满足，令 lo=mid+1。否则答案可能为 mid，令 hi=mid。循环结束 lo=hi；升序是前提，也可以泛化成单调谓词的最左真值。",
+    "example": "a=[1,2,2,4]，x=2 时应返回 1，x=3 时返回 3，x=5 返回 4。测试空列表、全相等和首末边界。",
+    "followups": "如何改成 upper_bound？如果数值二分允许误差，停止条件和可行性不变量怎么写？",
+    "code": "def lower_bound(a, x):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = lo + (hi - lo) // 2\n        if a[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      }
+    ]
+  },
+  {
+    "id": "seed-online-mean-variance",
+    "category": "高频手撕",
+    "title": "手写流式方差，如何避免大数相减？",
+    "answer": "Welford 维护样本数 n、均值 μ 和平方偏差和 M2。每条输入更新一次，无需保存历史。",
+    "explanation": "新值 x 到达时，δ=x−μ，令 μ′=μ+δ/n，再用 M2′=M2+δ(x−μ′)。总体方差为 M2/n，无偏样本方差为 M2/(n−1)。",
+    "example": "数据 [1, 2, 3] 结束时 μ=2，M2=2。总体方差 2/3，样本方差 1。可用大偏移的小方差数据比较与 E[X²]−E[X]² 公式的数值稳定性。",
+    "followups": "分片并行时能直接平均各片方差吗？总体只有一项或空输入时接口返回什么？",
+    "code": "def sample_variance(values):\n    n, mean, m2 = 0, 0.0, 0.0\n    for x in values:\n        n += 1\n        delta = x - mean\n        mean += delta / n\n        m2 += delta * (x - mean)\n    return m2 / (n - 1) if n > 1 else None",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "PyTorch",
+        "url": "https://github.com/pytorch/pytorch"
+      }
+    ]
+  },
+  {
+    "id": "seed-paged-attention",
+    "category": "工程与统计",
+    "title": "PagedAttention 和 continuous batching 分别解决什么？",
+    "answer": "PagedAttention 用块管理 KV cache，降低预留与碎片成本。Continuous batching 按生成迭代调度请求，让已完成请求及时退出、等待请求及时加入。",
+    "explanation": "逻辑连续的 KV 序列可映射到不连续的物理块，按需要增量分配。调度器按每步资源预算混合运行不同请求。prefill 往往偏算力，decode 常受显存带宽约束，调度策略会影响首 token 延迟与吞吐。",
+    "example": "长短请求混合时，短请求完成后可把显存块与调度槽位提供给新请求。对比固定批处理时同时记录 p95 TTFT、每 token 延迟和吞吐。",
+    "followups": "chunked prefill 改变了什么？如何按长度和并发设计线上压测？",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "vLLM",
+        "url": "https://github.com/vllm-project/vllm"
+      }
+    ]
+  },
+  {
+    "id": "seed-zero-parallel",
+    "category": "工程与统计",
+    "title": "ZeRO 三个阶段各切分哪些训练状态？",
+    "answer": "ZeRO-1 切分优化器状态，ZeRO-2 进一步切分梯度，ZeRO-3 再切分参数。各阶段都在数据并行组中减少状态冗余。",
+    "explanation": "Stage 3 前向与反向需要适时聚合当前层的参数，同时归约梯度。显存节约要和通信、预取以及峰值缓冲一起估算。TP 按张量维度拆跨卡矩阵计算，PP 则把层分给不同流水线阶段。",
+    "example": "优化器状态很大而参数能放下时，先比较 Stage 1/2 的节省和吞吐。大模型单卡放不下全量参数时，再评估 Stage 3 或与 TP/PP 组合。",
+    "followups": "为什么训练峰值显存常高于静态估算？PCIe 与 NVLink 对选型有什么影响？",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "DeepSpeed ZeRO",
+        "url": "https://github.com/microsoft/DeepSpeed"
+      }
+    ]
+  },
+  {
+    "id": "seed-pass-at-k",
+    "category": "工程与统计",
+    "title": "代码评测中的 pass@k 为什么不能用平均正确率替代？",
+    "answer": "pass@k 衡量从同一题采样 k 次时至少有一个正确解的概率。每次正确率与每道题的难度分布会影响它。",
+    "explanation": "若一题采得 n 个解，其中 c 个正确，随机不放回取 k 个全错的概率为 C(n−c,k)/C(n,k)，因此该题估计为 1 减去该比值，最后按题目平均。需保证 n≥k，并固定生成、执行和判定预算。",
+    "example": "某题 n=5，c=2，取 k=2，pass@2 估计为 1−3/10=0.7。另一道题全错就为 0。跨题先平均各题的 pass@k。",
+    "followups": "pass@k 在候选高度重复时还有哪些局限？两个模型生成预算不同时怎样公平评估？",
+    "sources": [
+      {
+        "label": "Datawhale 面试题",
+        "url": "https://github.com/datawhalechina/hello-agents/blob/main/Extra-Chapter/Extra01-面试问题总结.md"
+      },
+      {
+        "label": "PyTorch",
+        "url": "https://github.com/pytorch/pytorch"
+      }
+    ]
+  },
+  {
+    "id": "seed-quantization",
+    "category": "工程与统计",
+    "title": "训练后量化中 INT8、INT4 与校准分别影响什么？",
+    "answer": "低位宽减少权重存储与带宽。最终速度取决于激活精度、量化粒度、硬件内核和反量化成本。",
+    "explanation": "对称均匀量化用 scale 把浮点值映射到有限整数。权重量化可逐通道或按组选择 scale。校准样本用于估计权重或激活分布相关参数，特别要覆盖离群值和典型任务长度。应独立测精度、显存、吞吐与时延。",
+    "example": "先在相同硬件、相同请求分布下比较 BF16 与 INT4 weight-only。若 decode 加快但长上下文任务下滑，再分桶检查精度与少数离群层。",
+    "followups": "为什么模型文件大小降了四倍，端到端延迟未必同样下降？如何定位最敏感的层？",
+    "sources": [
+      {
+        "label": "LLM 面试题库",
+        "url": "https://github.com/DolbyUUU/Awesome-LLM-Interview-Questions-and-Answers"
+      },
+      {
+        "label": "vLLM",
+        "url": "https://github.com/vllm-project/vllm"
+      }
+    ]
   }
 ]
