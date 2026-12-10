@@ -254,6 +254,15 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .learning-guide p { max-width: 92ch; margin: 9px 0 0; color: var(--ink); font-size: 13px; line-height: 1.65; }
 .learning-guide p strong { display: inline-block; min-width: 5.2em; color: var(--deep); }
 .learning-guide-explain { color: #536552 !important; }
+.learning-video { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px; border: 1px solid #e5c8bd; border-radius: 6px; background: #fffaf5; color: var(--ink); text-decoration: none; transition: border-color .15s ease, background .15s ease; }
+.learning-video:hover { border-color: #c47761; background: #fff; }
+.learning-video:focus-visible { outline: 2px solid #a84d37; outline-offset: 2px; }
+.video-play { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border-radius: 50%; background: #b84f38; color: white; font-size: 12px; }
+.video-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.video-source { color: #a34b36; font-size: 10px; font-weight: 750; letter-spacing: .05em; }
+.video-copy strong { color: var(--deep); font-size: 13px; line-height: 1.4; }
+.video-copy > span:last-child { color: var(--muted); font-size: 11px; line-height: 1.45; }
+.video-open { margin-left: auto; color: #a34b36; font-size: 16px; }
 .resource-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
 .resource-card { display: flex; min-width: 0; flex-direction: column; gap: 6px; padding: 11px; border: 1px solid #d5ded1; border-radius: 5px; background: #fffdf7; color: var(--ink); text-decoration: none; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
 .resource-card:hover { transform: translateY(-1px); border-color: #7c9b83; background: #fff; }

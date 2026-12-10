@@ -434,6 +434,10 @@ function renderQuestionReader(resetAnswer = false) {
     <p class="learning-guide-prereq"><strong>先会</strong>${escapeHtml(learningResource.prerequisites)}</p>
     <p class="learning-guide-plan"><strong>建议顺序</strong>${escapeHtml(learningResource.plan)}</p>
     <p class="learning-guide-explain"><strong>题卡讲解</strong>先读上方的原理与推导，再合上答案，尝试口述并完成例子或代码验证。</p>
+    ${(learningResource.videos || []).map(({ label, url, guide: videoGuide }) => {
+      const href = httpSource(url);
+      return href ? `<a class="learning-video" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"><span class="video-play" aria-hidden="true">▶</span><span class="video-copy"><span class="video-source">B 站视频</span><strong>${escapeHtml(label)}</strong><span>${escapeHtml(videoGuide)}</span></span><span class="video-open" aria-hidden="true">↗</span></a>` : "";
+    }).join("")}
     <div class="resource-list">${learningResource.resources.map(({ label, url, kind, guide: resourceGuide }) => {
       const href = httpSource(url);
       return href ? `<a class="resource-card" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer"><span class="resource-kind">${escapeHtml(kind)}</span><strong>${escapeHtml(label)}</strong><span>${escapeHtml(resourceGuide)}</span><span class="resource-open">打开学习入口 ↗</span></a>` : "";
@@ -796,7 +800,7 @@ fetch("data/source_checks.json?v=1")
   })
   .catch(() => {});
 
-fetch("data/study_resources.json?v=1")
+fetch("data/study_resources.json?v=2")
   .then((response) => {
     if (!response.ok) throw new Error("学习资源未载入");
     return response.json();

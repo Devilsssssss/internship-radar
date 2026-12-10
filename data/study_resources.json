@@ -21,7 +21,12 @@
         "kind": "动手练习",
         "guide": "从零实现 BPE、Transformer 和训练循环，适合把公式变成代码。"
       }
-    ]
+    ],
+    "videos": [{
+      "label": "跟李沐学 AI · 注意力与 Transformer",
+      "url": "https://www.bilibili.com/video/BV1264y1i7R1/",
+      "guide": "包含自注意力、多头注意力、Transformer 结构和代码，适合边看边对照题卡里的张量维度。"
+    }]
   },
   "后训练 SFT·LoRA": {
     "prerequisites": "先掌握交叉熵、梯度下降和 causal LM 的 token shift，再学习监督微调与偏好优化。",
@@ -45,7 +50,12 @@
         "kind": "官方文档与代码",
         "guide": "从 chosen/rejected 偏好对和目标函数读起，再核对实现细节。"
       }
-    ]
+    ],
+    "videos": [{
+      "label": "MiniMind · SFT、LoRA、PPO、DPO、GRPO",
+      "url": "https://www.bilibili.com/video/BV1XWfUBTEHe/",
+      "guide": "理论与 PyTorch 实现都有，适合按 SFT、LoRA、PPO、DPO、GRPO 顺序建立全流程认识。"
+    }]
   },
   "RL·GRPO": {
     "prerequisites": "先理解 MDP、策略梯度、期望和 log-prob；建议先会读 PPO 的 ratio 与 advantage。",
@@ -69,7 +79,12 @@
         "kind": "官方文档与代码",
         "guide": "查看 reward function、工具环境、采样与 Trainer 的具体接口。"
       }
-    ]
+    ],
+    "videos": [{
+      "label": "叶子哥 AI · 大模型强化学习与 GRPO",
+      "url": "https://www.bilibili.com/video/BV1pzjGzAEPy/",
+      "guide": "从大模型训练知识架构串起 PPO、GRPO、RLHF 与偏好优化，观看后建议回到官方算法文档核对目标函数。"
+    }]
   },
   "Agent·Tool Use": {
     "prerequisites": "掌握函数调用、JSON/schema、状态机和基本 HTTP/API；先区分模型动作与环境观测。",
@@ -93,7 +108,12 @@
         "kind": "代码教程",
         "guide": "跟着教程构建 Agent 和多步工具流程，观察程序接口与评测方式。"
       }
-    ]
+    ],
+    "videos": [{
+      "label": "Agent Skills · 工具调用与多智能体系列",
+      "url": "https://www.bilibili.com/video/BV1XLKg6eEdK/",
+      "guide": "覆盖工具选择、MCP、Agent 与 RAG 实战，可结合题卡练习讲清调用协议、失败重试和权限边界。"
+    }]
   },
   "RAG 与搜索": {
     "prerequisites": "先熟悉倒排索引、向量相似度、排序和 precision/recall，再学习生成模型如何消费证据。",
@@ -117,7 +137,12 @@
         "kind": "评测工具",
         "guide": "了解检索与生成组件指标，以及自动评估的局限。"
       }
-    ]
+    ],
+    "videos": [{
+      "label": "RAG 共学 · 检索与评测系列",
+      "url": "https://www.bilibili.com/video/BV1aZ421W7DB/",
+      "guide": "包含向量检索、重排、查询转换和 RAG 评估，适合把指标与检索链路逐段对应。"
+    }]
   },
   "多模态与具身": {
     "prerequisites": "先会读 Transformer 张量形状，并理解相机图像、机器人状态、连续动作和控制频率。",
@@ -147,6 +172,18 @@
         "kind": "论文实现与代码",
         "guide": "结合实现学习条件去噪如何生成多模态连续动作。"
       }
+    ],
+    "videos": [
+      {
+        "label": "清华计算机系科协 · 具身智能从 VLA 到 World Action Model",
+        "url": "https://www.bilibili.com/video/BV137gW6LEUU/",
+        "guide": "从感知、规划、控制与学习介绍具身系统和 VLA，适合先建立整体技术地图。"
+      },
+      {
+        "label": "Diffusion Policy 结合 PPO · 具身策略学习",
+        "url": "https://www.bilibili.com/video/BV1Ui2aYhEk2/",
+        "guide": "围绕扩散策略与强化学习结合展开，适合配合 Diffusion Policy 论文和实现学习。"
+      }
     ]
   },
   "高频手撕": {
@@ -171,7 +208,12 @@
         "kind": "在线练习",
         "guide": "练边界、复杂度和现场编码；做完题要补不变量说明和测试。"
       }
-    ]
+    ],
+    "videos": [{
+      "label": "PyTorch 从零手写 Transformer",
+      "url": "https://www.bilibili.com/video/BV1Pb4y157HP/",
+      "guide": "逐步实现位置编码、多头注意力、残差、Encoder/Decoder 和训练循环，适合跟着敲并做张量 shape 检查。"
+    }]
   },
   "工程与统计": {
     "prerequisites": "熟悉均值、方差、抽样和置信区间；系统题先明确工作负载、硬件与服务目标。",
@@ -195,6 +237,11 @@
         "kind": "文档与实现",
         "guide": "核对统计估计与区间计算的定义，并用小样本手算验证。"
       }
-    ]
+    ],
+    "videos": [{
+      "label": "vLLM 原理与部署 · KV Cache、PagedAttention",
+      "url": "https://www.bilibili.com/video/BV1WZptzoEcW/",
+      "guide": "讲解推理服务、KV Cache 与 PagedAttention，配合本专题的延迟、吞吐和显存估算题学习。"
+    }]
   }
 }
