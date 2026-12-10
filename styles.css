@@ -65,8 +65,9 @@ h1 { margin: 0; font-size: clamp(38px, 5.4vw, 62px); line-height: 1.14; letter-s
 .search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; }
 .search-box:focus-within { border-color: var(--deep); box-shadow: 0 0 0 3px #174c3d18; }
 select {
-  appearance: none;
   -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%2368736f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
@@ -80,7 +81,7 @@ select {
   background-color: var(--panel);
   color: var(--ink);
   font-family: inherit;
-  line-height: normal;
+  line-height: 1.4;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -106,10 +107,12 @@ select {
 .tag { padding: 4px 7px; border-radius: 4px; background: #eef2ed; color: #4a5b53; font-size: 11px; }
 .tag.city { background: #edf1dd; color: #465f18; }
 .company-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-.company-controls label { min-width: 0; color: var(--muted); font-size: 11px; }
+.company-controls label, .company-url-field { min-width: 0; color: var(--muted); font-size: 11px; }
 .company-controls select { width: 100%; height: 36px; margin-top: 4px; font-size: 12px; }
-.company-controls .company-url-field, .company-controls .company-note-field { grid-column: 1 / -1; }
-.company-controls input, .company-controls textarea { display: block; width: 100%; height: 33px; margin-top: 4px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--ink); font: inherit; font-size: 12px; }
+.company-controls .company-note-field { grid-column: 1 / -1; }
+.company-url-field { display: block; margin-top: 8px; }
+.company-url-field input, .company-controls textarea { display: block; width: 100%; margin-top: 4px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 5px; background: var(--panel); color: var(--ink); font: inherit; font-size: 12px; }
+.company-url-field input { height: 33px; }
 .company-controls textarea { height: 46px; padding: 6px 8px; resize: vertical; line-height: 1.5; }
 .company-url-field.invalid input { border-color: #b85441; background: #fff9f7; }
 .url-error { display: block; margin-top: 4px; color: #a34b38; font-size: 11px; }
@@ -118,6 +121,9 @@ select {
 .status-history ol { padding-left: 20px; margin: 3px 0 0; }
 .status-history time { font-variant-numeric: tabular-nums; }
 .company-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px solid #edf0eb; }
+.company-entry-actions { display: flex; flex: none; align-items: center; gap: 5px; }
+.edit-company-url { min-width: 30px; min-height: 30px; padding: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--deep); font: inherit; cursor: pointer; }
+.edit-company-url:hover, .edit-company-url[aria-expanded="true"] { border-color: var(--rule); background: #eef2ed; }
 .company-apply { color: var(--deep); text-decoration: none; font-size: 12px; font-weight: 700; }
 .company-apply:hover { text-decoration: underline; }
 .company-apply[aria-disabled="true"] { color: var(--muted); pointer-events: none; }
@@ -313,6 +319,9 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
   .intro { min-height: 154px; }
   .radar { width: 210px; height: 210px; right: -64px; top: -25px; opacity: .42; }
   .company-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .company-tabs { scrollbar-width: none; }
+  .company-tabs::-webkit-scrollbar { display: none; }
+  .edit-company-url { min-width: 44px; min-height: 44px; }
   .search-box { flex-basis: 100%; }
   .select-wrap { flex: 1; }
   .select-wrap select { width: 100%; min-width: 0; }
@@ -349,5 +358,6 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 }
 @media (forced-colors: active) {
   select, .filter-switch input { appearance: auto; }
+  select { background-image: none; }
   .filter-switch input::before { content: none; }
 }

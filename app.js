@@ -147,7 +147,8 @@ function companyCard(company) {
   const card = document.createElement("article");
   card.className = "company-card";
   const interviewCount = state.personal.interviews.filter((record) => interviewMatchesCompany(record, company)).length;
-  const latestChange = prefs.statusHistory.at(-1);
+  const latestChange = prefs.status === "待投递" ? null : prefs.statusHistory.at(-1);
+  const invalidLink = Boolean(applicationUrl.trim()) && !validation.valid;
   card.innerHTML = `
     <div class="company-card-top"><div><p class="company-category">${escapeHtml(company.category)}</p><h3>${escapeHtml(company.name)}</h3></div><button type="button" class="interview-badge" data-open-interviews="${escapeHtml(company.id)}" aria-label="${escapeHtml(company.name)}的面经，共 ${interviewCount} 条">面经 ${interviewCount}</button></div>
     <p class="company-focus">${escapeHtml(company.focus || "AI 算法与工程实习")}</p>
@@ -155,11 +156,11 @@ function companyCard(company) {
     <div class="company-controls">
       <label>投递入口类型<select data-company-field="entryType" data-company-id="${escapeHtml(company.id)}">${entryTypes.map((type) => `<option ${type === prefs.entryType ? "selected" : ""}>${type}</option>`).join("")}</select></label>
       <label>我的状态<select data-company-field="status" data-company-id="${escapeHtml(company.id)}">${applicationStatuses.map((status) => `<option ${status === prefs.status ? "selected" : ""}>${status}</option>`).join("")}</select></label>
-      <label class="company-url-field ${applicationUrl && !validation.valid ? "invalid" : ""}">投递链接<input type="text" value="${escapeHtml(applicationUrl)}" data-company-field="applicationUrl" data-company-id="${escapeHtml(company.id)}" aria-label="${escapeHtml(company.name)}投递链接"><span class="url-error" ${!applicationUrl || validation.valid ? "hidden" : ""}>请输入有效的 http、https 或 mailto 链接</span></label>
       <label class="company-note-field">备注<textarea data-company-field="note" data-company-id="${escapeHtml(company.id)}" maxlength="500" placeholder="投递日期、内推人、面试反馈…">${escapeHtml(prefs.note)}</textarea></label>
     </div>
     ${latestChange ? `<details class="status-history"><summary>状态更新 <time datetime="${escapeHtml(latestChange.at)}">${formatDate(latestChange.at)}</time></summary><ol>${prefs.statusHistory.slice().reverse().map(({status, at}) => `<li>${escapeHtml(status)} <time datetime="${escapeHtml(at)}">${formatDate(at)}</time></li>`).join("")}</ol></details>` : ""}
-    <div class="company-bottom"><a class="company-apply" ${validation.valid ? `href="${escapeHtml(validation.value)}"` : 'aria-disabled="true" tabindex="-1"'} target="_blank" rel="noopener noreferrer">打开投递入口</a><span class="company-audit ${auditClass}">${escapeHtml(auditText)}</span></div>
+    <div class="company-bottom"><div class="company-entry-actions"><a class="company-apply" ${validation.valid ? `href="${escapeHtml(validation.value)}"` : 'aria-disabled="true" tabindex="-1"'} target="_blank" rel="noopener noreferrer">打开投递入口</a><button class="edit-company-url" type="button" aria-expanded="false" aria-label="编辑${escapeHtml(company.name)}的投递链接" title="编辑投递链接"><span aria-hidden="true">✎</span></button></div><span class="company-audit ${auditClass}">${escapeHtml(invalidLink ? "链接格式不正确" : auditText)}</span></div>
+    <label class="company-url-field ${invalidLink ? "invalid" : ""}" hidden>投递链接<input type="text" value="${escapeHtml(applicationUrl)}" data-company-field="applicationUrl" data-company-id="${escapeHtml(company.id)}" aria-label="${escapeHtml(company.name)}投递链接" aria-invalid="${invalidLink}"><span class="url-error" ${invalidLink ? "" : "hidden"}>请输入有效的 http、https 或 mailto 链接</span></label>
     ${company.email ? `<div class="company-audit email">直投邮箱 <a href="mailto:${encodeURIComponent(company.email)}">${escapeHtml(company.email)}</a></div>` : ""}`;
   return card;
 }
@@ -220,7 +221,7 @@ function saveCompanyField(field) {
   const value = companyField === "note" ? field.value : field.value.trim();
   if (current[companyField] === value) return false;
   const updated = { ...state.personal.companyPrefs[companyId], [companyField]: value };
-  if (companyField === "status") {
+  if (companyField === "status" && value !== "待投递") {
     updated.statusHistory = [...current.statusHistory, { status: value, at: new Date().toISOString() }];
   }
   return savePersonalData({
@@ -259,6 +260,25 @@ companyList.addEventListener("input", (event) => {
   if (!field) return;
   if (field.dataset.companyField === "applicationUrl") updateApplicationLink(field);
   else if (field.dataset.companyField === "note") saveCompanyField(field);
+});
+
+companyList.addEventListener("click", (event) => {
+  const button = event.target.closest(".edit-company-url");
+  if (!button) return;
+  const editor = button.closest(".company-card").querySelector(".company-url-field");
+  const opening = editor.hidden;
+  editor.hidden = !opening;
+  button.setAttribute("aria-expanded", String(opening));
+  if (opening) editor.querySelector("input").focus();
+});
+
+companyList.addEventListener("keydown", (event) => {
+  const editor = event.target.closest(".company-url-field");
+  if (event.key !== "Escape" || !editor) return;
+  event.preventDefault();
+  const button = editor.closest(".company-card").querySelector(".edit-company-url");
+  button.click();
+  button.focus();
 });
 
 companyList.addEventListener("change", (event) => {
