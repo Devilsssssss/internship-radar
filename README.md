@@ -4,7 +4,7 @@ AI 算法实习求职工作台。投递作战台记录公司入口、状态历�
 
 ## AI 前沿资讯
 
-`scripts/fetch_ai_news.py` 从 arXiv、Hugging Face Daily Papers、OpenAI 官方动态、Hugging Face 官方博客和相关 GitHub Releases 汇总近期研究与工程更新。`.github/workflows/daily-ai-news.yml` 每天 20:10（北京时间）刷新静态资讯快照并部署到 Pages。条目保留来源、日期和原文摘要，RSI 相关研究单独归类。
+`scripts/fetch_ai_news.py` 从 arXiv、Hugging Face Daily Papers、OpenAI 官方动态、Hugging Face 官方博客和相关 GitHub Releases 汇总近期研究与工程更新。`.github/workflows/daily-ai-news.yml` 每天 20:00（北京时间）刷新静态资讯快照并部署到 Pages。条目保留来源、日期和原文摘要，RSI 相关研究单独归类。
 
 ## 本地预览
 
