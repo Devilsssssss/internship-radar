@@ -1,9 +1,7 @@
 {
-  "generatedAt": "2026-12-11T05:11:42+00:00",
+  "generatedAt": "2026-12-11T05:23:38+00:00",
   "windowDays": 14,
-  "sourceErrors": [
-    "Google DeepMind · ParseError"
-  ],
+  "sourceErrors": [],
   "items": [
     {
       "id": "paper:2612.17231",
