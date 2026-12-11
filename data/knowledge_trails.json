@@ -1,0 +1,481 @@
+{
+  "tracks": [
+    {
+      "id": "rl",
+      "title": "后训练与 Agentic RL",
+      "nodes": [
+        {
+          "id": "rlhf",
+          "year": "2022",
+          "stage": "SFT 与 RLHF",
+          "pain": "模型不稳定遵循指令，偏好难转为训练目标。",
+          "breakthrough": "示范微调后训练奖励模型，再用 PPO 优化。",
+          "milestones": [
+            {
+              "title": "InstructGPT",
+              "url": "https://arxiv.org/abs/2203.02155"
+            },
+            {
+              "title": "Proximal Policy Optimization",
+              "url": "https://arxiv.org/abs/1707.06347"
+            }
+          ],
+          "bottleneck": "奖励偏差与标注成本。面试：SFT/PPO 优化什么？",
+          "tags": [
+            "SFT",
+            "RLHF",
+            "PPO"
+          ]
+        },
+        {
+          "id": "dpo",
+          "year": "2023",
+          "stage": "直接偏好优化",
+          "pain": "PPO 链路复杂。",
+          "breakthrough": "从 KL 正则目标推导偏好分类损失。",
+          "milestones": [
+            {
+              "title": "DPO",
+              "url": "https://arxiv.org/abs/2305.18290"
+            },
+            {
+              "title": "IPO",
+              "url": "https://arxiv.org/abs/2310.12036"
+            }
+          ],
+          "bottleneck": "离线泛化。面试：DPO 推导。",
+          "tags": [
+            "DPO",
+            "preference"
+          ]
+        },
+        {
+          "id": "grpo",
+          "year": "2024",
+          "stage": "GRPO 与可验证奖励",
+          "pain": "推理偏好数据昂贵且 value model 占显存。",
+          "breakthrough": "同题多采样按组比较奖励。",
+          "milestones": [
+            {
+              "title": "DeepSeekMath",
+              "url": "https://arxiv.org/abs/2402.03300"
+            },
+            {
+              "title": "DeepSeek-R1",
+              "url": "https://arxiv.org/abs/2501.12948"
+            }
+          ],
+          "bottleneck": "组内方差、稀疏奖励。面试：advantage/KL。",
+          "tags": [
+            "GRPO",
+            "RLVR"
+          ]
+        },
+        {
+          "id": "agentic",
+          "year": "2025–至今",
+          "stage": "Agentic RL",
+          "pain": "多轮轨迹长时延、陈旧且难归因。",
+          "breakthrough": "联合环境反馈、验证奖励、异步 rollout。",
+          "milestones": [
+            {
+              "title": "DeepSeek-R1",
+              "url": "https://arxiv.org/abs/2501.12948"
+            },
+            {
+              "title": "ReTool",
+              "url": "https://arxiv.org/abs/2504.11536"
+            }
+          ],
+          "bottleneck": "奖励投机与轨迹新鲜度。",
+          "tags": [
+            "Agentic RL",
+            "rollout"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "coding",
+      "title": "Coding & Tool-Use Agent",
+      "nodes": [
+        {
+          "id": "react",
+          "year": "2022",
+          "stage": "交错推理与行动",
+          "pain": "规划和执行脱节。",
+          "breakthrough": "交替输出行动与观察。",
+          "milestones": [
+            {
+              "title": "ReAct",
+              "url": "https://arxiv.org/abs/2210.03629"
+            },
+            {
+              "title": "Toolformer",
+              "url": "https://arxiv.org/abs/2302.04761"
+            }
+          ],
+          "bottleneck": "长链路可靠性。面试：状态/动作/观察。",
+          "tags": [
+            "ReAct",
+            "tool use"
+          ]
+        },
+        {
+          "id": "bench",
+          "year": "2023",
+          "stage": "真实任务基准",
+          "pain": "玩具任务不代表真实仓库能力。",
+          "breakthrough": "用真实 issue 和可执行测试评估。",
+          "milestones": [
+            {
+              "title": "SWE-bench",
+              "url": "https://arxiv.org/abs/2310.06770"
+            },
+            {
+              "title": "SWE-agent",
+              "url": "https://arxiv.org/abs/2405.15793"
+            }
+          ],
+          "bottleneck": "污染和复现。面试：pass@k。",
+          "tags": [
+            "SWE-bench",
+            "coding agent"
+          ]
+        },
+        {
+          "id": "mcp",
+          "year": "2024",
+          "stage": "专用界面与协议",
+          "pain": "工具接口不统一，权限边界模糊。",
+          "breakthrough": "专用 computer interface 和标准协议。",
+          "milestones": [
+            {
+              "title": "SWE-agent",
+              "url": "https://arxiv.org/abs/2405.15793"
+            },
+            {
+              "title": "MCP",
+              "url": "https://www.anthropic.com/news/model-context-protocol"
+            }
+          ],
+          "bottleneck": "提示注入、沙箱。",
+          "tags": [
+            "MCP",
+            "sandbox"
+          ]
+        },
+        {
+          "id": "harness",
+          "year": "2025–至今",
+          "stage": "Harness 与长程 Agent",
+          "pain": "工具和状态管理影响底模表现。",
+          "breakthrough": "系统化管理上下文、检查点、重试和评测。",
+          "milestones": [
+            {
+              "title": "LangGraph",
+              "url": "https://github.com/langchain-ai/langgraph"
+            },
+            {
+              "title": "SWE-agent",
+              "url": "https://arxiv.org/abs/2405.15793"
+            }
+          ],
+          "bottleneck": "状态漂移与归因。",
+          "tags": [
+            "harness",
+            "context engineering"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "context",
+      "title": "上下文与推理工程",
+      "nodes": [
+        {
+          "id": "flash",
+          "year": "2022–23",
+          "stage": "IO 感知注意力",
+          "pain": "注意力受显存搬运限制。",
+          "breakthrough": "分块计算降低 HBM 读写。",
+          "milestones": [
+            {
+              "title": "FlashAttention",
+              "url": "https://arxiv.org/abs/2205.14135"
+            },
+            {
+              "title": "FlashAttention-2",
+              "url": "https://arxiv.org/abs/2307.08691"
+            }
+          ],
+          "bottleneck": "硬件适配。面试：IO complexity。",
+          "tags": [
+            "FlashAttention",
+            "attention"
+          ]
+        },
+        {
+          "id": "lost",
+          "year": "2023",
+          "stage": "长上下文与流式缓存",
+          "pain": "长窗口中段信息易忽略，KV 增长。",
+          "breakthrough": "测位置偏差，用 sink/window 稳定推理。",
+          "milestones": [
+            {
+              "title": "Lost in the Middle",
+              "url": "https://arxiv.org/abs/2307.03172"
+            },
+            {
+              "title": "StreamingLLM",
+              "url": "https://arxiv.org/abs/2309.17453"
+            }
+          ],
+          "bottleneck": "标称与有效窗口差异。",
+          "tags": [
+            "long context",
+            "attention sink"
+          ]
+        },
+        {
+          "id": "kv",
+          "year": "2023–24",
+          "stage": "KV Cache 与服务",
+          "pain": "显存碎片及缓存读写限制解码。",
+          "breakthrough": "分页管理 KV、连续批处理。",
+          "milestones": [
+            {
+              "title": "PagedAttention",
+              "url": "https://arxiv.org/abs/2309.06180"
+            },
+            {
+              "title": "vLLM",
+              "url": "https://github.com/vllm-project/vllm"
+            }
+          ],
+          "bottleneck": "命中率与尾延迟。",
+          "tags": [
+            "KV cache",
+            "vLLM"
+          ]
+        },
+        {
+          "id": "inference",
+          "year": "2025–至今",
+          "stage": "上下文与推理协同",
+          "pain": "长轨迹挤占延迟显存预算。",
+          "breakthrough": "联合压缩、prefix cache、推测解码和调度。",
+          "milestones": [
+            {
+              "title": "vLLM",
+              "url": "https://github.com/vllm-project/vllm"
+            },
+            {
+              "title": "SGLang",
+              "url": "https://github.com/sgl-project/sglang"
+            }
+          ],
+          "bottleneck": "压缩不能破坏指令优先级。",
+          "tags": [
+            "context engineering",
+            "prefix cache"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rsi",
+      "title": "RSI 递归自我改进",
+      "nodes": [
+        {
+          "id": "self-refine",
+          "year": "2023",
+          "stage": "语言反馈自修订",
+          "pain": "首轮生成易错，训练更新成本高。",
+          "breakthrough": "基于反馈反思修订并记录经验。",
+          "milestones": [
+            {
+              "title": "Reflexion",
+              "url": "https://arxiv.org/abs/2303.11366"
+            },
+            {
+              "title": "Self-Refine",
+              "url": "https://arxiv.org/abs/2303.17651"
+            }
+          ],
+          "bottleneck": "自评偏差循环放大。",
+          "tags": [
+            "Reflexion",
+            "self-refine"
+          ]
+        },
+        {
+          "id": "search",
+          "year": "2023–24",
+          "stage": "搜索与自动评估",
+          "pain": "人工试验无法覆盖大量候选。",
+          "breakthrough": "生成候选，由执行器/基准筛选。",
+          "milestones": [
+            {
+              "title": "Eureka",
+              "url": "https://arxiv.org/abs/2310.12931"
+            },
+            {
+              "title": "FunSearch",
+              "url": "https://www.nature.com/articles/s41586-023-06924-6"
+            }
+          ],
+          "bottleneck": "代理指标被利用。",
+          "tags": [
+            "program search",
+            "evaluator"
+          ]
+        },
+        {
+          "id": "evolve",
+          "year": "2025",
+          "stage": "自动算法发现",
+          "pain": "提案实验判断循环缓慢。",
+          "breakthrough": "模型提案、执行代码、自动评价。",
+          "milestones": [
+            {
+              "title": "AlphaEvolve",
+              "url": "https://arxiv.org/abs/2506.13131"
+            },
+            {
+              "title": "FunSearch",
+              "url": "https://www.nature.com/articles/s41586-023-06924-6"
+            }
+          ],
+          "bottleneck": "目标难定义。",
+          "tags": [
+            "AlphaEvolve",
+            "discovery"
+          ]
+        },
+        {
+          "id": "recursive",
+          "year": "2025–至今",
+          "stage": "Harness 递归改进",
+          "pain": "工具和执行框架限制模型上限。",
+          "breakthrough": "Agent 修改自身 harness 并测回归。",
+          "milestones": [
+            {
+              "title": "Darwin Gödel Machine",
+              "url": "https://arxiv.org/abs/2505.22954"
+            },
+            {
+              "title": "AlphaEvolve",
+              "url": "https://arxiv.org/abs/2506.13131"
+            }
+          ],
+          "bottleneck": "跨任务收益、权限和回滚。",
+          "tags": [
+            "RSI",
+            "harness evolution"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embodied",
+      "title": "多模态与具身智能",
+      "nodes": [
+        {
+          "id": "clip",
+          "year": "2021–22",
+          "stage": "图文表征预训练",
+          "pain": "视觉语言各自训练，迁移有限。",
+          "breakthrough": "大规模图文对比学习共享表征。",
+          "milestones": [
+            {
+              "title": "CLIP",
+              "url": "https://arxiv.org/abs/2103.00020"
+            },
+            {
+              "title": "Flamingo",
+              "url": "https://arxiv.org/abs/2204.14198"
+            }
+          ],
+          "bottleneck": "数据偏差与空间推理。",
+          "tags": [
+            "CLIP",
+            "VLM"
+          ]
+        },
+        {
+          "id": "llava",
+          "year": "2023",
+          "stage": "视觉指令与 VLA",
+          "pain": "图文模型不能直接完成开放问答或动作。",
+          "breakthrough": "连接视觉编码器与 LLM，将动作编码为 token。",
+          "milestones": [
+            {
+              "title": "LLaVA",
+              "url": "https://arxiv.org/abs/2304.08485"
+            },
+            {
+              "title": "RT-2",
+              "url": "https://arxiv.org/abs/2307.15818"
+            }
+          ],
+          "bottleneck": "视觉 token 成本与动作误差。",
+          "tags": [
+            "LLaVA",
+            "RT-2",
+            "VLA"
+          ]
+        },
+        {
+          "id": "imitation",
+          "year": "2023–24",
+          "stage": "模仿学习与开放 VLA",
+          "pain": "演示昂贵、迁移受限。",
+          "breakthrough": "动作分块、扩散策略和多机器人数据。",
+          "milestones": [
+            {
+              "title": "ACT",
+              "url": "https://arxiv.org/abs/2304.13705"
+            },
+            {
+              "title": "Diffusion Policy",
+              "url": "https://arxiv.org/abs/2303.04137"
+            },
+            {
+              "title": "OpenVLA",
+              "url": "https://arxiv.org/abs/2406.09246"
+            }
+          ],
+          "bottleneck": "数据规模与误差累积。",
+          "tags": [
+            "ACT",
+            "Diffusion Policy",
+            "OpenVLA"
+          ]
+        },
+        {
+          "id": "general",
+          "year": "2024–至今",
+          "stage": "通用动作生成",
+          "pain": "回归难表达多峰动作，长任务需记忆。",
+          "breakthrough": "预训练 VLM、flow matching 与动作块结合。",
+          "milestones": [
+            {
+              "title": "π₀",
+              "url": "https://arxiv.org/abs/2410.24164"
+            },
+            {
+              "title": "LeRobot",
+              "url": "https://github.com/huggingface/lerobot"
+            }
+          ],
+          "bottleneck": "Sim-to-real 与安全。",
+          "tags": [
+            "VLA",
+            "flow matching"
+          ]
+        }
+      ]
+    }
+  ]
+}

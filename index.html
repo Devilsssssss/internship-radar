@@ -121,6 +121,11 @@
       <header class="study-heading">
         <div><h1>AI 前沿简报</h1><p>每天精选研究论文、官方技术文章和开源发布。</p></div>
       </header>
+      <div id="frontier-views" class="study-segments frontier-views" role="tablist" aria-label="前沿资讯视图">
+        <button type="button" role="tab" id="brief-view-tab" aria-controls="brief-view" aria-selected="true">每日简报</button>
+        <button type="button" role="tab" id="trails-view-tab" aria-controls="trails-view" aria-selected="false" tabindex="-1">方向脉络</button>
+      </div>
+      <section id="brief-view" role="tabpanel" aria-labelledby="brief-view-tab">
       <div class="frontier-toolbar">
         <div id="news-categories" class="study-segments" role="group" aria-label="资讯主题">
           <button type="button" data-news-category="all" aria-pressed="true">全部</button>
@@ -141,6 +146,12 @@
       </div>
       <p id="news-status" class="study-count" role="status">正在载入资讯…</p>
       <div id="news-list" class="news-list"></div>
+      </section>
+      <section id="trails-view" role="tabpanel" aria-labelledby="trails-view-tab" hidden>
+        <p class="trails-intro">按技术演进梳理关键转折。笔记和个人归档保存在本机，并随 JSON 一起备份。</p>
+        <div id="trail-pills" class="trail-pills" role="group" aria-label="技术主线"></div>
+        <div id="trail-timeline" class="trail-timeline"></div>
+      </section>
     </section>
 
     <dialog id="study-dialog" class="study-dialog" aria-labelledby="study-dialog-heading">
@@ -149,6 +160,15 @@
         <div id="study-fields" class="study-fields"></div>
         <p id="study-error" class="form-error" role="alert"></p>
         <div class="dialog-actions"><button id="cancel-study" class="action-button" type="button">取消</button><button class="action-button primary" type="submit">保存</button></div>
+      </form>
+    </dialog>
+    <dialog id="trail-archive-dialog" class="study-dialog" aria-labelledby="trail-archive-heading">
+      <form id="trail-archive-form" method="dialog">
+        <div class="dialog-heading"><h2 id="trail-archive-heading">归档到方向脉络</h2><button class="dialog-close" type="button" aria-label="关闭归档窗口">×</button></div>
+        <label class="trail-archive-field">主线<select name="trackId" required></select></label>
+        <label class="trail-archive-field">阶段<select name="nodeId" required></select></label>
+        <p id="trail-archive-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions"><button id="cancel-trail-archive" class="action-button" type="button">取消</button><button class="action-button primary" type="submit">保存归档</button></div>
       </form>
     </dialog>
 
@@ -177,6 +197,7 @@
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
   <script src="app.js?v=brief-1" defer></script>
   <script src="study.js?v=brief-1" defer></script>
-  <script src="news.js?v=brief-1" defer></script>
+  <script src="news.js?v=brief-3" defer></script>
+  <script src="trails.js?v=1" defer></script>
 </body>
 </html>

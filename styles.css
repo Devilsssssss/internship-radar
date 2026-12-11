@@ -165,6 +165,48 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .frontier-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; margin-top: 15px; }
 .frontier-toolbar .study-segments { flex: 1 1 560px; margin: 0; }
 .frontier-toolbar .search-box { flex: 0 1 280px; }
+.frontier-views { display: flex; width: fit-content; gap: 4px; margin: 8px 0 15px; padding: 4px; border: 1px solid var(--rule); border-radius: 8px; background: #eceee6; }
+.frontier-views button { min-height: 36px; border-color: transparent; }
+.frontier-views button[aria-selected="true"] { border-color: #c6d2c8; background: var(--panel); box-shadow: 0 1px 2px #1b292610; }
+.trails-intro { margin: 0 0 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.trail-pills { display: flex; gap: 7px; overflow-x: auto; padding: 3px 2px 9px; scrollbar-width: none; }
+.trail-pills::-webkit-scrollbar { display: none; }
+.trail-pill { flex: 0 0 auto; min-height: 38px; padding: 0 13px; border: 1px solid #d2dacf; border-radius: 999px; background: #f8f8f2; color: #53645a; font: inherit; font-size: 12px; cursor: pointer; }
+.trail-pill:hover { border-color: #9aaa9d; }
+.trail-pill.active { border-color: var(--deep); background: var(--deep); color: white; }
+.trail-track-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 13px; margin: 12px 0 5px; }
+.trail-track-heading h2 { margin: 0; color: var(--deep); font-size: 21px; }
+.trail-track-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+.trail-track-timeline { position: relative; display: grid; gap: 0; padding: 7px 0 12px 21px; }
+.trail-track-timeline::before { position: absolute; top: 20px; bottom: 22px; left: 7px; width: 2px; background: linear-gradient(#a9bda9, #dce4d9); content: ""; }
+.trail-node { position: relative; min-width: 0; padding: 6px 0; }
+.trail-node-marker { position: absolute; z-index: 1; top: 23px; left: -20px; width: 12px; height: 12px; border: 3px solid #f5f3eb; border-radius: 50%; background: #557a5d; box-shadow: 0 0 0 1px #91a893; }
+.trail-node details { border: 1px solid #dce2d9; border-radius: 8px; background: #fffefa; }
+.trail-node details[open] { border-color: #b9cabb; box-shadow: 0 3px 12px #1b292608; }
+.trail-node summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 9px 13px; cursor: pointer; list-style: none; }
+.trail-node summary::-webkit-details-marker { display: none; }
+.trail-year { flex: 0 0 auto; min-width: 88px; color: #718076; font: 600 11px/1.3 "IBM Plex Mono", monospace; }
+.trail-stage { color: var(--ink); font-size: 14px; font-weight: 650; }
+.trail-chevron { margin-left: auto; color: #718076; transition: transform .15s ease; }
+.trail-node details[open] .trail-chevron { transform: rotate(180deg); }
+.trail-node-body { display: grid; gap: 14px; padding: 2px 16px 16px; }
+.trail-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.trail-facts section { min-width: 0; padding: 11px 12px; border-radius: 6px; background: #f3f5ee; }
+.trail-node-body h3, .trail-related h4 { margin: 0 0 5px; color: var(--deep); font-size: 12px; }
+.trail-facts p { margin: 0; color: #46554d; font-size: 12px; line-height: 1.65; }
+.trail-reading ul, .trail-related ul { display: flex; flex-wrap: wrap; gap: 7px 18px; margin: 0; padding-left: 17px; color: #708075; }
+.trail-reading li, .trail-related li { padding-left: 1px; color: var(--deep); font-size: 12px; line-height: 1.6; }
+.trail-reading a, .trail-related a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.trail-note { display: grid; gap: 5px; color: var(--deep); font-size: 12px; font-weight: 650; }
+.trail-note textarea { width: 100%; min-height: 76px; resize: vertical; padding: 9px 10px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 13px; line-height: 1.55; }
+.trail-related { padding-top: 11px; border-top: 1px solid #e3e8df; }
+.trail-related h4 { display: flex; align-items: baseline; gap: 9px; }
+.trail-related h4 span, .trail-related-meta { color: var(--muted); font-size: 10px; font-weight: 400; }
+.trail-related ul { display: grid; gap: 6px; }
+.trail-related li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 3px 12px; }
+.trail-empty { margin: 0; color: var(--muted); font-size: 12px; }
+.trail-archive-field { display: grid; gap: 6px; margin-top: 15px; color: var(--muted); font-size: 12px; }
+.trail-archive-field select { width: 100%; height: 42px; font-size: 13px; }
 .news-filters { margin-top: 10px; gap: 8px 14px; }
 .news-filters select { height: 36px; }
 .news-list { border-top: 1px solid var(--rule); }
@@ -345,6 +387,13 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
   .backup-actions { grid-column: 2; grid-row: 1; }
   .study-heading { padding-top: 24px; }
   .frontier-toolbar .study-segments, .frontier-toolbar .search-box { flex-basis: 100%; }
+  .frontier-views { width: 100%; }
+  .frontier-views button { flex: 1; }
+  .trail-facts { grid-template-columns: 1fr; }
+  .trail-node summary { align-items: flex-start; gap: 6px 9px; }
+  .trail-year { min-width: 72px; padding-top: 2px; }
+  .trail-stage { font-size: 13px; }
+  .trail-node-body { padding-inline: 11px; }
   .news-item { grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 15px 2px; }
   .news-item-meta { flex-direction: row; align-items: center; flex-wrap: wrap; }
   .news-actions button { min-height: 44px; }

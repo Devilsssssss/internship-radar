@@ -19,10 +19,8 @@ const newsStudyCategories = {
 
 function newsItems() {
   const articles = new Map(newsState.items.map((item) => [item.id, item]));
-  if (newsSaved.checked) {
-    for (const [id, { saved, article }] of Object.entries(state.personal.newsPrefs)) {
-      if (saved && article && !articles.has(id)) articles.set(id, article);
-    }
+  for (const [id, { saved, article }] of Object.entries(state.personal.newsPrefs)) {
+    if (saved && article && !articles.has(id)) articles.set(id, article);
   }
   return [...articles.values()].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 }
@@ -56,6 +54,7 @@ function renderNews() {
   if (newsState.loaded && !filtered.length) {
     newsList.innerHTML = '<p class="frontier-empty">当前筛选没有结果。</p>';
   }
+  document.dispatchEvent(new CustomEvent("frontier-brief-updated", { detail: { items: newsItems() } }));
 }
 
 function renderNewsItem(item, expanded) {
@@ -71,6 +70,7 @@ function renderNewsItem(item, expanded) {
         <button type="button" class="text-button" data-news-action="saved" aria-pressed="${Boolean(saved)}">${saved ? "★" : "☆"} 收藏</button>
         <button type="button" class="text-button" data-news-action="read" aria-pressed="${Boolean(read)}">${read ? "标为未读" : "标为已读"}</button>
         <button type="button" class="text-button" data-news-action="study">转存为八股笔记</button>
+        <button type="button" class="text-button" data-news-action="archive">归档到脉络</button>
       </div>
       ${item.summary ? `<details class="news-summary"${expanded ? " open" : ""}><summary>展开原文摘要</summary><p>${escapeHtml(item.summary)}</p></details>` : '<span class="news-summary">来源未提供摘要</span>'}
     </div>
@@ -98,6 +98,10 @@ newsList.addEventListener("click", (event) => {
       title: item.title, category: newsStudyCategories[item.category],
       answer: item.tldr, followups: "", sources: [{ label: "资讯原文", url: item.url }]
     });
+    return;
+  }
+  if (action === "archive") {
+    document.dispatchEvent(new CustomEvent("archive-brief-to-trail", { detail: { item } }));
     return;
   }
   const prefs = { ...state.personal.newsPrefs[id] };

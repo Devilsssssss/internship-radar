@@ -20,7 +20,7 @@ const legacyData = {
 };
 const state = {
   personal: {
-    interviews: [], customQuestions: [], questionPrefs: {}, newsPrefs: {},
+    interviews: [], customQuestions: [], questionPrefs: {}, newsPrefs: {}, trailNotes: {}, trailArchives: {},
     ...readStorage(storageKey, legacyData)
   },
   companies: [],
@@ -376,7 +376,7 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
 
 function downloadBackup() {
   const backup = {
-    version: 5,
+    version: 6,
     exportedAt: new Date().toISOString(),
     ...state.personal
   };
@@ -394,7 +394,7 @@ function isRecord(value) {
 }
 
 function validateBackup(backup) {
-  if (!isRecord(backup) || ![1, 2, 3, 4, 5].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
     throw new Error("请选择实习雷达导出的 JSON 备份");
   }
   const customIds = new Set();
@@ -430,8 +430,9 @@ function validateBackup(backup) {
     }];
   }));
   const study = backup.version >= 3 ? validateStudyBackup(backup) : {};
-  const newsPrefs = backup.version === 5 ? validateNewsPrefs(backup.newsPrefs) : {};
-  return { companyPrefs, customCompanies, study, newsPrefs };
+  const newsPrefs = backup.version >= 5 ? validateNewsPrefs(backup.newsPrefs) : {};
+  const trailData = backup.version >= 6 ? validateTrailData(backup.trailNotes, backup.trailArchives) : { trailNotes: {}, trailArchives: {} };
+  return { companyPrefs, customCompanies, study, newsPrefs, ...trailData };
 }
 
 function isNewsArticle(article) {
@@ -454,6 +455,26 @@ function validateNewsPrefs(prefs) {
   }));
 }
 
+function validateTrailData(notes, archives) {
+  if (!isRecord(notes) || !isRecord(archives)) throw new Error("备份包含无效的方向脉络记录");
+  const trailNotes = Object.fromEntries(Object.entries(notes).map(([key, note]) => {
+    if (!/^[\w-]+:[\w-]+$/.test(key) || typeof note !== "string" || note.length > 6000) {
+      throw new Error("备份包含无效的阶段笔记");
+    }
+    return [key, note];
+  }));
+  const trailArchives = Object.fromEntries(Object.entries(archives).map(([key, entries]) => {
+    if (!/^[\w-]+:[\w-]+$/.test(key) || !Array.isArray(entries) || entries.length > 1000 ||
+        !entries.every((entry) => isRecord(entry) && isNewsArticle(entry.article) &&
+          typeof entry.archivedAt === "string" && Boolean(formatDate(entry.archivedAt)))) {
+      throw new Error("备份包含无效的资讯归档");
+    }
+    const unique = new Map(entries.map((entry) => [entry.article.id, { article: entry.article, archivedAt: entry.archivedAt }]));
+    return [key, [...unique.values()]];
+  }));
+  return { trailNotes, trailArchives };
+}
+
 document.querySelector("#export-data").addEventListener("click", downloadBackup);
 document.querySelector("#import-data-button").addEventListener("click", () => document.querySelector("#import-data").click());
 document.querySelector("#import-data").addEventListener("change", async (event) => {
@@ -472,9 +493,16 @@ document.querySelector("#import-data").addEventListener("change", async (event) 
     }
     const newsPrefs = { ...state.personal.newsPrefs };
     for (const [id, prefs] of Object.entries(backup.newsPrefs)) newsPrefs[id] = { ...newsPrefs[id], ...prefs };
+    const trailNotes = { ...state.personal.trailNotes, ...backup.trailNotes };
+    const trailArchives = { ...state.personal.trailArchives };
+    for (const [key, entries] of Object.entries(backup.trailArchives)) {
+      const merged = new Map((trailArchives[key] || []).map((entry) => [entry.article.id, entry]));
+      for (const entry of entries) merged.set(entry.article.id, entry);
+      trailArchives[key] = [...merged.values()];
+    }
     if (!savePersonalData({
       ...state.personal, ...mergeStudyBackup(backup.study),
-      companyPrefs, customCompanies: [...customCompanies.values()], newsPrefs
+      companyPrefs, customCompanies: [...customCompanies.values()], newsPrefs, trailNotes, trailArchives
     })) return;
     refreshBoard();
     document.dispatchEvent(new Event("backup-imported"));
