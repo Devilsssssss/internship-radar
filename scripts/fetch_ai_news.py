@@ -43,7 +43,7 @@ SIGNALS = {
         ("PPO", r"\bPPO\b|proximal policy optimization", "近端策略优化"),
         ("奖励模型", r"reward model|process reward|奖励模型", "奖励模型与训练反馈"),
         ("偏好优化", r"preference optim|\bDPO\b|偏好优化", "利用偏好数据优化模型"),
-        ("SFT / LoRA", r"supervised fine[- ]tuning|\bSFT\b|\b[Qq]?LoRA\b|监督微调", "监督微调或低秩适配"),
+        ("SFT / LoRA", r"\bsupervised fine[- ]tuning\b|\bSFT\b|\b(?:Q)?LoRA\b|监督微调", "监督微调或低秩适配"),
         ("后训练", r"post[- ]train|agentic reinforcement learning|(?:LLM|language model).{0,45}reinforcement learning|后训练", "语言模型或智能体的后训练"),
     ],
     MULTI: [
@@ -56,7 +56,7 @@ SIGNALS = {
     ENGINE: [
         ("KV-Cache", r"\bKV[- ]cach|key[- ]value cach", "推理中的键值缓存管理"),
         ("推理服务", r"speculative decoding|continuous batching|pagedattention|(?:LLM|model) serving|inference (?:engine|serving|efficiency)|vLLM|SGLang|推理服务", "大模型推理服务与效率优化"),
-        ("量化", r"quantiz(?:ation|ed|ing)|\bFP[48]\b|\bINT[48]\b|量化", "模型低精度量化"),
+        ("量化", r"\bquantiz(?:ation|ed|ing)\b|\bFP[48]\b|\bINT[48]\b|量化", "模型低精度量化"),
         ("注意力机制", r"flashattention|efficient attention|linear attention|sparse attention|attention mechanism|注意力机制", "注意力机制与计算效率"),
         ("大模型", r"large language models?|\bLLMs?\b|foundation model|\b(?:Gemini|Claude|Qwen|GPT-[\w.]+)\b|大语言模型", "大模型能力、训练或评测"),
     ],
@@ -97,7 +97,30 @@ def fetch(url, headers=None):
 
 
 def clean(value):
-    return " ".join(unescape(re.sub(r"<[^>]+>", " ", value or "")).split())
+    text = unescape(re.sub(r"<[^>]+>", " ", value or ""))
+    text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)", r"\1", text)
+    text = re.sub(r"\*\*|__|~~|`{1,3}|(?<!\w)\*(?!\w)|(?<!\w)_(?!\w)", "", text)
+    text = re.sub(r"(?<!\w)#{1,6}\s+", "", text)
+    text = re.sub(r"\s*\(#\d+(?:,\s*#\d+)*\)", "", text)
+    text = re.sub(r"(?:\s*,?\s*)#\d+\b", "", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def clean_release_markdown(value):
+    text = unescape(value or "")
+    text = re.sub(r"<details\b[^>]*>.*?</details>", " ", text, flags=re.I | re.S)
+    text = re.sub(r"<summary\b[^>]*>(.*?)</summary>", r"\1", text, flags=re.I | re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\((?:[^()]|\([^()]*\))*\)", r"\1", text)
+    text = re.sub(r"\*\*|__|~~|`{1,3}|(?<!\w)\*(?!\w)|(?<!\w)_(?!\w)", "", text)
+    text = re.sub(r"^\s{0,3}#{1,6}\s*", "", text, flags=re.M)
+    text = re.sub(r"\s*\(#\d+(?:,\s*#\d+)*\)", "", text)
+    text = re.sub(r"(?:\s*,?\s*)#\d+\b", "", text)
+    lines = [re.sub(r"^\s*(?:[-*+]\s+|\d+\.\s+)", "", line).strip() for line in text.splitlines()]
+    lines = [line for line in lines if line and not MAINTENANCE.search(line)]
+    return "\n\n".join(lines)
 
 
 def truncate(value, limit):
@@ -119,21 +142,28 @@ def parse_date(value):
 def relevance(title, summary):
     if OFF_TOPIC.search(title):
         return None, [], 0
-    matches = []
+    title_matches = []
+    summary_matches = []
     for topic, signals in SIGNALS.items():
         for tag, pattern, explanation in signals:
             in_title = re.search(pattern, title, re.I)
-            if in_title or re.search(pattern, summary, re.I):
+            in_summary = re.search(pattern, summary, re.I)
+            if in_title or in_summary:
                 # Generic terms in an abstract alone are weak evidence of direct relevance.
-                if not in_title and tag in {"大模型", "Agent"}:
+                if not in_title and tag in {"大模型", "Agent", "SFT / LoRA", "量化"}:
                     continue
                 specificity = 4 if topic == RSI else 0 if tag in {"大模型", "Agent"} else 2
-                matches.append((int(bool(in_title)) * 5 + specificity, topic, tag, explanation))
+                match = (int(bool(in_title)) * 5 + specificity, topic, tag, explanation)
+                (title_matches if in_title else summary_matches).append(match)
+    matches = title_matches or summary_matches
     if not matches:
         return None, [], 0
     matches.sort(key=lambda match: match[0], reverse=True)
     score, topic, _, _ = matches[0]
-    return topic, [(tag, description) for _, _, tag, description in matches], score
+    # When the title already identifies the subject, avoid tagging incidental
+    # mentions from a long abstract as if they were the paper's main method.
+    tag_matches = title_matches or [match for match in summary_matches if match[2] not in {"大模型", "Agent", "SFT / LoRA", "量化"}]
+    return topic, [(tag, description) for _, _, tag, description in tag_matches], score
 
 
 BRIEF_RULES = [
@@ -181,11 +211,15 @@ def describe(title, summary, signals, topic, source, kind):
     for pattern, tldr, tag in BRIEF_RULES:
         if re.search(pattern, evidence, re.I):
             return tldr, list(dict.fromkeys([tag, *tags]))[:4]
-    descriptions = list(dict.fromkeys(description for _, description in signals[:1]))
-    if descriptions:
-        prefix = {PAPER: "研究聚焦", BLOG: "文章介绍", RELEASE: "版本更新涉及"}[kind]
-        return prefix + descriptions[0] + "。", tags
-    return f"{source.split('/')[-1]} 发布功能更新，详见版本说明。", [topic]
+    if kind == RELEASE and summary:
+        release_lines = release_features(summary)
+        if release_lines:
+            return truncate(release_lines[0], 150), tags or [topic]
+    if summary:
+        first_sentence = re.split(r"(?<=[.!?])\s+|(?<=[。！？])", summary, maxsplit=1)[0].strip()
+        if first_sentence:
+            return truncate(first_sentence, 150), tags or [topic]
+    return truncate(title, 150), tags or [topic]
 
 
 def make_item(item_id, title, url, source, kind, date, summary, forced_topic=None):
@@ -193,7 +227,7 @@ def make_item(item_id, title, url, source, kind, date, summary, forced_topic=Non
     if not published or not title or urlsplit(url).scheme != "https" or "/customer-stories/" in url:
         return None
     title = clean(title)
-    summary = clean(summary)
+    summary = clean_release_markdown(summary) if kind == RELEASE else clean(summary)
     topic, signals, score = relevance(title, summary)
     if forced_topic:
         topic = forced_topic
@@ -205,7 +239,7 @@ def make_item(item_id, title, url, source, kind, date, summary, forced_topic=Non
     return {
         "id": item_id, "title": truncate(title, 240), "url": url, "source": source,
         "kind": kind, "category": topic, "publishedAt": published.isoformat(timespec="seconds"),
-        "summary": truncate(summary, 320), "tldr": truncate(tldr, 60), "tags": tags or [topic],
+        "summary": summary, "tldr": truncate(tldr, 180), "tags": tags or [topic],
         "_score": score,
     }
 
@@ -294,7 +328,9 @@ def collect_releases(repository, topic):
         highlights = re.search(r"^#{1,6}\s+[^\n]*(?:highlights?|features?|新增|breaking changes)[^\n]*\n(.*?)(?:^#{1,6}\s|\Z)", content, re.I | re.S | re.M)
         if not features and (int(version[3]) != 0 or not highlights or len(clean(highlights[1])) < 45):
             continue
-        summary = "；".join(features[:3]) if features else clean(highlights[1])
+        summary = clean_release_markdown(content)
+        if not summary and highlights:
+            summary = clean_release_markdown(highlights[1])
         yield make_item(f"release:{repository}:{version[1]}.{version[2]}.{version[3]}", f"{repository.split('/')[-1]} · {title}", release["html_url"],
                         f"GitHub · {repository}", RELEASE,
                         release.get("published_at"), summary, topic)

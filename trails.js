@@ -9,8 +9,8 @@
   const trackSelect = archiveForm.elements.trackId;
   const nodeSelect = archiveForm.elements.nodeId;
   const archiveError = document.querySelector("#trail-archive-error");
-  const tracksUrl = "data/knowledge_trails.json?v=1";
-  const trailState = { tracks: [], selectedTrack: "rl", items: [], pendingArticle: null };
+  const tracksUrl = "data/knowledge_trails.json?v=2";
+  const trailState = { tracks: [], categoryTracks: {}, selectedTrack: "rl", items: [], pendingArticle: null };
   const keyFor = (trackId, nodeId) => `${trackId}:${nodeId}`;
 
   function setView(view, shouldRender = true) {
@@ -40,16 +40,37 @@
     return trailState.tracks.find((track) => track.id === trailState.selectedTrack) || trailState.tracks[0];
   }
 
-  function matchingBrief(node) {
-    const tags = node.tags.map((tag) => tag.toLocaleLowerCase());
-    return trailState.items.filter((item) => {
-      const searchable = [item.title, item.tldr, item.summary, item.source, item.category, ...item.tags].join(" ").toLocaleLowerCase();
-      return tags.some((tag) => searchable.includes(tag));
-    }).slice(0, 3);
+  function latestNode(track) {
+    return track.nodes.slice().reverse().find((node) => /2025|至今|present/i.test(node.year)) || track.nodes.at(-1);
   }
 
-  function renderRelated(node, nodeKey) {
-    const liveMatches = matchingBrief(node);
+  function yearFromDate(value) {
+    const year = Number(String(value || "").slice(0, 4));
+    return Number.isInteger(year) && year > 1900 ? year : new Date().getFullYear();
+  }
+
+  function nodeForArticle(article) {
+    const trackId = trailState.categoryTracks[article.category];
+    const track = trailState.tracks.find((item) => item.id === trackId);
+    if (!track) return null;
+    const year = yearFromDate(article.publishedAt);
+    if (year >= 2025) return { track, node: latestNode(track) };
+    const candidates = track.nodes.filter((node) => Number((node.year.match(/\d{4}/) || [])[0]) <= year);
+    return { track, node: candidates.at(-1) || track.nodes[0] };
+  }
+
+  function articlesForNode(track, node) {
+    return trailState.items
+      .filter((article) => {
+        const assigned = nodeForArticle(article);
+        return assigned?.track.id === track.id && assigned.node.id === node.id;
+      })
+      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+      .slice(0, 3);
+  }
+
+  function renderRelated(track, node, nodeKey) {
+    const liveMatches = articlesForNode(track, node);
     const archived = state.personal.trailArchives[nodeKey] || [];
     const archiveById = new Map(archived.map((entry) => [entry.article.id, entry]));
     const combined = new Map(liveMatches.map((article) => [article.id, { article, archived: archiveById.has(article.id) }]));
@@ -58,8 +79,8 @@
     });
     const entries = [...combined.values()];
     if (!entries.length) return '<p class="trail-empty">匹配到的简报会显示在这里。也可以从每日简报手动归档。</p>';
-    return `<div class="trail-related"><h4>关联动态 <span>${liveMatches.length ? `最新 ${Math.min(3, liveMatches.length)} 条` : "个人归档"}</span></h4>
-      <ul>${entries.map(({ article, archived: isArchived }) => `<li><a href="${escapeHtml(httpSource(article.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)} <span aria-hidden="true">↗</span></a><span class="trail-related-meta">${escapeHtml(article.source)} · ${isArchived ? "已归档" : formatDate(article.publishedAt)}</span></li>`).join("")}</ul></div>`;
+    return `<div class="trail-related"><h4>关联动态 <span>${liveMatches.length ? `最新 ${liveMatches.length} 条` : "个人归档"}</span></h4>
+      <ul>${entries.map(({ article, archived: isArchived }) => `<li><a href="${escapeHtml(httpSource(article.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)} <span aria-hidden="true">↗</span></a><span class="trail-related-meta">${escapeHtml(article.source)} · ${isArchived ? "已归档" : formatDate(article.publishedAt)}</span>${isArchived ? `<button type="button" class="text-button trail-remove-archive" data-remove-archive="${escapeHtml(nodeKey)}" data-article-id="${escapeHtml(article.id)}" aria-label="从此阶段移除 ${escapeHtml(article.title)}">移除</button>` : ""}</li>`).join("")}</ul></div>`;
   }
 
   function renderNode(track, node) {
@@ -67,15 +88,19 @@
     const openNodes = new Set([...timelineRoot.querySelectorAll("details[open]")].map((element) => element.dataset.nodeKey));
     const open = openNodes.has(nodeKey) || trailState.openNode === nodeKey ? " open" : "";
     const note = state.personal.trailNotes[nodeKey] || "";
+    const relatedIds = new Set(articlesForNode(track, node).map((article) => article.id));
+    (state.personal.trailArchives[nodeKey] || []).forEach((entry) => relatedIds.add(entry.article.id));
+    const relatedCount = relatedIds.size;
+    const summary = `${node.year} · ${node.stage} · ${node.evolution || node.breakthrough}`;
     return `<article class="trail-node"><span class="trail-node-marker" aria-hidden="true"></span>
-      <details data-node-key="${escapeHtml(nodeKey)}"${open}><summary><span class="trail-year">${escapeHtml(node.year)}</span><span class="trail-stage">${escapeHtml(node.stage)}</span><span class="trail-chevron" aria-hidden="true">⌄</span></summary>
+      <details data-node-key="${escapeHtml(nodeKey)}"${open}><summary><span class="trail-summary-copy"><strong>${escapeHtml(summary)}</strong></span><span class="trail-node-counts"><span>${node.milestones.length} 篇里程碑</span><span>${relatedCount} 条关联动态</span></span><span class="trail-chevron" aria-hidden="true">⌄</span></summary>
         <div class="trail-node-body">
           <div class="trail-facts"><section><h3>解决的核心痛点</h3><p>${escapeHtml(node.pain)}</p></section>
             <section><h3>关键破局思路</h3><p>${escapeHtml(node.breakthrough)}</p></section>
             <section><h3>遗留瓶颈 / 面试关联点</h3><p>${escapeHtml(node.bottleneck)}</p></section></div>
           <section class="trail-reading"><h3>必读里程碑</h3><ul>${node.milestones.map((item) => `<li><a href="${escapeHtml(httpSource(item.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul></section>
-          <label class="trail-note">个人笔记<textarea data-trail-note="${escapeHtml(nodeKey)}" maxlength="6000" rows="3" placeholder="记录理解、疑问或想继续追踪的方向">${escapeHtml(note)}</textarea></label>
-          ${renderRelated(node, nodeKey)}
+          ${renderRelated(track, node, nodeKey)}
+          <details class="trail-note"><summary>${note ? "查看 / 编辑本阶段笔记" : "+ 添加本阶段笔记"}</summary><label><span class="sr-only">${escapeHtml(node.stage)}个人笔记</span><textarea data-trail-note="${escapeHtml(nodeKey)}" maxlength="6000" rows="3" placeholder="记录理解、疑问或想继续追踪的方向">${escapeHtml(note)}</textarea></label></details>
         </div>
       </details></article>`;
   }
@@ -110,15 +135,8 @@
   }
 
   function recommendDestination(article) {
-    const articleText = [article.title, article.tldr, article.category, ...article.tags].join(" ").toLocaleLowerCase();
-    let best = null;
-    for (const track of trailState.tracks) {
-      for (const node of track.nodes) {
-        const score = node.tags.reduce((total, tag) => total + (articleText.includes(tag.toLocaleLowerCase()) ? 1 : 0), 0);
-        if (!best || score > best.score) best = { trackId: track.id, nodeId: node.id, score };
-      }
-    }
-    return best;
+    const destination = nodeForArticle(article);
+    return destination ? { trackId: destination.track.id, nodeId: destination.node.id } : null;
   }
 
   function openArchive(article) {
@@ -144,10 +162,10 @@
     const key = keyFor(trackSelect.value, nodeSelect.value);
     const existing = state.personal.trailArchives[key] || [];
     const record = { article: trailState.pendingArticle, archivedAt: new Date().toISOString() };
-    const trailArchives = {
-      ...state.personal.trailArchives,
-      [key]: [...existing.filter((entry) => entry.article.id !== record.article.id), record]
-    };
+    const trailArchives = Object.fromEntries(Object.entries(state.personal.trailArchives).map(([archiveKey, entries]) => [
+      archiveKey, entries.filter((entry) => entry.article.id !== record.article.id)
+    ]));
+    trailArchives[key] = [...existing.filter((entry) => entry.article.id !== record.article.id), record];
     if (!savePersonalData({ ...state.personal, trailArchives })) return;
     trailState.selectedTrack = trackSelect.value;
     trailState.openNode = key;
@@ -163,6 +181,17 @@
   }
 
   document.addEventListener("archive-brief-to-trail", (event) => openArchive(event.detail.item));
+  timelineRoot.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-remove-archive]");
+    if (!button) return;
+    const { removeArchive: key, articleId } = button.dataset;
+    const trailArchives = {
+      ...state.personal.trailArchives,
+      [key]: (state.personal.trailArchives[key] || []).filter((entry) => entry.article.id !== articleId)
+    };
+    savePersonalData({ ...state.personal, trailArchives });
+    renderTrails();
+  });
   document.addEventListener("frontier-brief-updated", (event) => {
     trailState.items = event.detail.items || [];
     if (!trailsPanel.hidden) renderTrails();
@@ -176,6 +205,7 @@
     })
     .then((snapshot) => {
       trailState.tracks = Array.isArray(snapshot.tracks) ? snapshot.tracks : [];
+      trailState.categoryTracks = snapshot.categoryTracks || {};
       renderTrails();
     })
     .catch(() => {

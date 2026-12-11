@@ -1,7 +1,16 @@
 {
-  "generatedAt": "2026-12-11T06:21:52+00:00",
+  "generatedAt": "2026-12-11T07:09:09+00:00",
   "windowDays": 14,
-  "sourceErrors": [],
+  "sourceErrors": [
+    "OpenAI · URLError",
+    "Google DeepMind · ParseError",
+    "vllm-project/vllm · HTTP 403",
+    "sgl-project/sglang · HTTP 403",
+    "huggingface/trl · HTTP 403",
+    "verl-project/verl · HTTP 403",
+    "huggingface/lerobot · HTTP 403",
+    "langchain-ai/langgraph · HTTP 403"
+  ],
   "items": [
     {
       "id": "paper:2612.17231",
@@ -11,26 +20,11 @@
       "kind": "研究论文",
       "category": "Agent 与工具",
       "publishedAt": "2026-12-10T18:13:41+00:00",
-      "summary": "Tool-calling agents let language models act through external APIs and are now used in many assistants and automation pipelines. Existing works improve tool planning by adding a large reviewer model that checks every provisional call, or by structuring the problem with graphs and search-based methods. These approaches…",
+      "summary": "Tool-calling agents let language models act through external APIs and are now used in many assistants and automation pipelines. Existing works improve tool planning by adding a large reviewer model that checks every provisional call, or by structuring the problem with graphs and search-based methods. These approaches have two problems. They are costly, because they run a heavy model on every call, even for simple tasks that a small model could handle. They are also not deterministic: an LLM reviewer can hallucinate, so it may approve a wrong plan or break a correct one, and the outcome cannot be predicted in advance. We propose a JEV-based architecture that adds certainty to planning at lower cost. A Qwen3-4B[17] planner writes a typed intermediate representation (IR) with explicit data references, return types and a safe/danger tag; JEV, a decision-only verifier that returns label probabilities and is applied with a fixed threshold, screens the plan before execution and each step after it; and a 27B editor and judge run only when JEV flags a problem. We compare with Reinforced Agent (GPT-4o with an o3-mini reviewer) on BFCL. On BFCL Non-Live, our 4B planner matches the reviewer system (91.2 vs. 91.8 relevance, and above the 90.9 of GPT-4o alone) while using 9.5x fewer reviewer calls, 19x less harm (0.6% vs. 11.7%) and a 2.9x higher help : harm ratio (9.1:1 vs. 3.1:1). LoRA tuning raises relevance to 94.9, and typed IR is broken less by the reviewer than a graph plan (help : harm 9.1:1 vs. 3.7:1). Similar performance is seen on TaskBench and τ2-bench. Typed plans with selective, probabilistic verification thus match a large reviewer at a fraction of the cost.",
       "tldr": "对比结构化工具调用计划与轻量评审器，研究如何验证 Agent 的行动计划。",
       "tags": [
         "规划与验证",
-        "Tool Calling",
-        "SFT / LoRA"
-      ]
-    },
-    {
-      "id": "release:langchain-ai/langgraph:1.3.2",
-      "title": "langgraph · langgraph==1.3.2",
-      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.2",
-      "source": "GitHub · langchain-ai/langgraph",
-      "kind": "开源发布",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T17:48:10+00:00",
-      "summary": "feat(langgraph): wire TranscriptChannel into Pregel (#10097)；feat(langgraph): add TranscriptChannel (#10089)",
-      "tldr": "LangGraph 新增 TranscriptChannel 并接入 Pregel 执行框架。",
-      "tags": [
-        "状态管理"
+        "Tool Calling"
       ]
     },
     {
@@ -41,25 +35,10 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T16:15:30+00:00",
-      "summary": "Vision-Language-Action (VLA) models have demonstrated strong capabilities in robotic manipulation, but ensuring safety while maintaining task performance remains challenging. Existing runtime safety filters typically enforce geometric constraints by minimizing deviations from nominal actions, yet lack explicit guidanc…",
-      "tldr": "研究聚焦视觉、语言与动作的联合建模。",
+      "summary": "Vision-Language-Action (VLA) models have demonstrated strong capabilities in robotic manipulation, but ensuring safety while maintaining task performance remains challenging. Existing runtime safety filters typically enforce geometric constraints by minimizing deviations from nominal actions, yet lack explicit guidance for advancing the task when those actions are obstructed. To address this limitation, we propose DoS-VLA, a two-stage framework comprising task-guided safety teacher construction and event-aware policy distillation. In the first stage, the teacher incorporates stage-dependent geometric goals into a control barrier function-based quadratic program to promote task progress under safety constraints. A reinforcement learning policy adaptively adjusts the guidance strength to balance adherence to nominal actions with progress toward these goals. In the second stage, event-aware flow matching distills the teacher's executed actions from successful, collision-free trajectories into a VLA student. The resulting student generates actions directly from observations and language instructions, without requiring privileged geometric information or online safety optimization. On SafeLIBERO, the adaptive teacher achieves a $64.25\\%$ safe success rate (SSR) across 32 task--level configurations. Event-aware sampling achieves $66.94\\%$ student SSR, compared with $64.50\\%$ for uniform sampling, while attaining an $81.00\\%$ task success rate.",
+      "tldr": "Vision-Language-Action (VLA) models have demonstrated strong capabilities in robotic manipulation, but ensuring safety while maintaining task perform…",
       "tags": [
-        "VLA",
-        "具身策略"
-      ]
-    },
-    {
-      "id": "release:huggingface/lerobot:0.7.1",
-      "title": "lerobot · Release v0.7.1",
-      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
-      "source": "GitHub · huggingface/lerobot",
-      "kind": "开源发布",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T15:58:04+00:00",
-      "summary": "feat(policies): sharded safetensors checkpoints in the transformers layout by @imstevenpmwork in https://github.com/huggingface/lerobot/pull/5306；feat(policies): add Praxis-1 by @imstevenpmwork in https://github.com/huggingface/lerobot/pull/5321；feat(dataset): support storage options for remote Lance datasets by @yang…",
-      "tldr": "新增切分的 safetensors 检查点、Praxis-1 策略和远程 Lance 数据集配置。",
-      "tags": [
-        "模型检查点"
+        "VLA"
       ]
     },
     {
@@ -70,13 +49,11 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T15:22:19+00:00",
-      "summary": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose \\textbf{MiDiVLA}, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling…",
+      "summary": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose \\textbf{MiDiVLA}, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling. The framework is motivated by two empirical observations: (1) action information is distributed across multiple quantization scales rather than confined to any individual scale, and (2) scale-specific constraints can reshape this distribution, and the coarsest scale is the only placement with no upstream path for action leakage, which yields the clearest localization. MiDiVLA therefore applies a degeneration constraint to concentrate temporally critical dynamics at the coarsest scale, where compression suppresses appearance-specific information while preserving action-relevant transitions. A temporal composition branch further promotes reusable transition dynamics over frame-specific artifacts. The resulting latent actions provide pseudo-labels for VLA pretraining on Internet videos, followed by adaptation with limited robot data. We evaluate MiDiVLA on LARY, SimplerEnv, and four real-world Franka manipulation tasks. MiDiVLA achieves competitive average representation quality on LARY, with particular strength on robot-centric splits. With EgoDex pretraining, it improves average success from 52.1\\% to 64.6\\% in SimplerEnv and from 38.7\\% to 61.7\\% on the Franka tasks.",
       "tldr": "从互联网视频学习多尺度解耦潜在动作，用于 VLA 预训练。",
       "tags": [
         "动作表示",
-        "VLA",
-        "具身策略",
-        "量化"
+        "VLA"
       ]
     },
     {
@@ -87,13 +64,12 @@
       "kind": "研究论文",
       "category": "Agent 与工具",
       "publishedAt": "2026-12-10T13:19:36+00:00",
-      "summary": "In industrial post-training, evaluation scores directly govern operational decisions: whether to collect data, revise a recipe, or deploy a checkpoint. We analyze four recurring measurement failure modes in a production multi-document audit agent and its post-training stack, where initial conclusions reversed once the…",
+      "summary": "In industrial post-training, evaluation scores directly govern operational decisions: whether to collect data, revise a recipe, or deploy a checkpoint. We analyze four recurring measurement failure modes in a production multi-document audit agent and its post-training stack, where initial conclusions reversed once the evaluation instrument was audited. (1) Scoring-criterion artifacts: relaxing strictness from L0 to L3 on 213 tool-calling items raises base-model hits from 127 to 168 (+32.3%), against a 0-4 item method spread, and reorders top checkpoints. (2) Label-attribution artifacts: rebuilding attribution from per-call execution logs reverses which internal model ranks highest across 13 projects. (3) Observation-window sensitivity: in a 340-step GRPO run, an unadjusted linear reward trend gives t = +2.91 over the first 200 steps but t = +0.15 over the full trajectory. (4) Reference-label instability: revising the adjudication rubric flips 46.8% of 760 paired votes, 89.6% in one direction, and reverses majority alignment on contested items from 17.6% to 70.0%. On a matched 396-item subset, disagreement follows criterion (39.4%) >> sampling (13.1%) > model family (12.1%). Controlled fine-tuning shows the criterion is written into weights: two LoRA adapters differing only in the rubric version behind their supervision disagree on 74.8% of held-out items versus 4.6% for a seed change (exact McNemar p = 4.0e-28, c = 0). Models amplify the inherited majority-class prior by 1.10x-1.73x relative to held-out priors (1.03x-1.48x relative to training priors), decreasing monotonically with scale. Because production pipelines lack expert sign-offs (expert_signatures = 0), reported accuracies are agreement rates with an active ruler; we propose a three-layer reference architecture (programmatic facts, silver standard, multi-family agreement) to make evaluation sensitivity explicit.",
       "tldr": "研究评分标准、采样与评测模型的变化如何影响后训练和 Agent 的测量结果。",
       "tags": [
         "评测可靠性",
         "Agent 评测",
-        "后训练",
-        "Tool Calling"
+        "后训练"
       ]
     },
     {
@@ -104,7 +80,7 @@
       "kind": "研究论文",
       "category": "RSI",
       "publishedAt": "2026-12-10T12:46:28+00:00",
-      "summary": "Recursive Self-Improvement (RSI) seeks agents that rewrite their own code so that task gains strengthen future self-improvement. Standard evaluations track final task accuracy alone, leaving open whether an improved agent becomes better at improving itself. Auditing HyperAgents (DGM-H) on IMO-GradingBench under same-s…",
+      "summary": "Recursive Self-Improvement (RSI) seeks agents that rewrite their own code so that task gains strengthen future self-improvement. Standard evaluations track final task accuracy alone, leaving open whether an improved agent becomes better at improving itself. Auditing HyperAgents (DGM-H) on IMO-GradingBench under same-start controls exposes an asymmetric two-channel failure: the evolved meta-agent raises targeting (93.3% vs. 29.2%) and newly solved items (16.3% vs. 10.5%, p < 0.0001), yet leaves collateral regressions uncontrolled (17.8% vs. 20.1%, above the 13.0% self-noise), causing negative held-out net change. We introduce ErrorBook-RSI, which compiles parent-candidate differences into a two-ledger Error Book separating regressions to fix from gains to keep, runs one surgical repair, and applies a noise-calibrated gate. At the task level (EB-Task), it beats greedy selection on IMO-GradingBench (8 wins, 2 ties, 0 losses; +3.6 pp, p = 0.0039) and cuts regressions by 4.0 pp across three Peer Review generations (p = 0.0039), reaching 64.1% and 77.5% blind accuracy on $M_T$. Applied recursively to evolve domain-agnostic improvers (EB-Meta) solely on Peer Review under a locked budget, it cuts excess loss by nearly 90% vs. $M_0$ on unseen Peer Review parents and transfers zero-shot to IMO-GradingBench (56.7% accuracy, -1.4 pp excess loss). Code is available at https://github.com/zampttt/rsi-recursion-audit.",
       "tldr": "研究 Agent 自我改进过程中的能力退化及其评测问题。",
       "tags": [
         "回归评测",
@@ -119,12 +95,11 @@
       "kind": "研究论文",
       "category": "RSI",
       "publishedAt": "2026-12-10T12:23:54+00:00",
-      "summary": "Embodied recursive self-improvement (RSI) endows robots with the capacity to progressively refine manipulation skills through real-world physical interaction, representing a cornerstone toward general-purpose embodied intelligence. Yet existing embodied RSI frameworks largely remain simulation-bound: they fail to real…",
+      "summary": "Embodied recursive self-improvement (RSI) endows robots with the capacity to progressively refine manipulation skills through real-world physical interaction, representing a cornerstone toward general-purpose embodied intelligence. Yet existing embodied RSI frameworks largely remain simulation-bound: they fail to realize closed-loop RSI when transferred onto uncalibrated real-world robots. This paper presents LoopROS, a deployable RSI framework built upon a constraints-as-policy principle for embodied robot. With In-Context Learning-Based Logical Constraints, the LoopROS parses real-world demonstrations, to guide segment selection, outcome assessment, and experience reuse. With Segmentwise Trajectory Tuning (STT)-based physical constraints, global trajectory editing error induced by accumulated disturbances during complex real-robot deployment can be greatly mitigated. The LoopROS achieves an 80.33% success rate and a mean score of 83.88, ranking No. 1 in RoboDojo benchmark. To the best of our knowledge, the LoopROS also provides one of the earliest RSI demonstrations on real robots, elucidating its great potential as a backbone embodied RSI.",
       "tldr": "研究机器人动作改进时如何引入逻辑与物理约束。",
       "tags": [
         "具身安全",
-        "RSI",
-        "具身策略"
+        "RSI"
       ]
     },
     {
@@ -135,13 +110,11 @@
       "kind": "研究论文",
       "category": "后训练与强化学习",
       "publishedAt": "2026-12-10T10:33:43+00:00",
-      "summary": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). I…",
+      "summary": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.",
       "tldr": "将流模型后训练描述为表示空间的分布匹配问题。",
       "tags": [
         "生成模型",
-        "后训练",
-        "PPO",
-        "奖励模型"
+        "后训练"
       ]
     },
     {
@@ -152,7 +125,7 @@
       "kind": "研究论文",
       "category": "模型与工程",
       "publishedAt": "2026-12-10T10:05:59+00:00",
-      "summary": "Rounding-based reconstruction methods achieve state-of-the-art accuracy in low-bit Post-Training Quantization (PTQ) of Vision Transformers (ViTs). However, these methods typically rely on AdaRound-style optimization with 20k iterations, resulting in reconstruction times of 52.0--282.0 mins per ViT on average. This cos…",
+      "summary": "Rounding-based reconstruction methods achieve state-of-the-art accuracy in low-bit Post-Training Quantization (PTQ) of Vision Transformers (ViTs). However, these methods typically rely on AdaRound-style optimization with 20k iterations, resulting in reconstruction times of 52.0--282.0 mins per ViT on average. This cost further recurs across bit-widths, hardware platforms, and model updates. We propose FastRound, which replaces AdaRound-style optimization in existing reconstruction frameworks with sign-based rounding optimization, reducing the number of iterations by 20x. However, under this reduced iteration budget, the rounding variables struggle to find suitable integer codes when the quantization scale is shared within each output channel. We therefore propose Absorption-Aware Rank-1 Scale Learning (ARSL), which factorizes element-wise weight scales into input- and output-channel factors. The former is absorbed into the activations to retain Integer General Matrix Multiplication (INT-GEMM) execution, and both factors are learned along the absorbed path. To reduce the memory-bound overhead around INT-GEMM, we further develop a dedicated 4-bit GEMM kernel with fused epilogues and shared-memory scale broadcasting. Integrated into up to six reconstruction frameworks, FastRound accelerates reconstruction by 13.5--21.3x on ImageNet and 6.8--18.9x on COCO while maintaining comparable accuracy. Moreover, the designed kernel achieves an average speedup of 7.64x over 32-bit floating-point (FP32) inference. The code will be made available upon publication.",
       "tldr": "研究视觉 Transformer 的快速训练后量化与舍入优化。",
       "tags": [
         "PTQ",
@@ -168,12 +141,11 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T09:42:20+00:00",
-      "summary": "Robotic manipulation requires precise visual detail and broader scene context, yet their relevance shifts across camera views as a task unfolds. Vision-language-action (VLA) models typically pass dense visual tokens from every view to the policy backbone at each planning step, incurring computation for both task-relev…",
+      "summary": "Robotic manipulation requires precise visual detail and broader scene context, yet their relevance shifts across camera views as a task unfolds. Vision-language-action (VLA) models typically pass dense visual tokens from every view to the policy backbone at each planning step, incurring computation for both task-relevant evidence and redundant regions. We present FocalRoute, a task-conditioned visual routing framework that balances explicit detail with compressed context. A Visual Token Selector branch jointly selects task-relevant visual tokens across views, while a Visual Token Aggregator branch combines all valid visual tokens into a small set of aggregated tokens, retaining a path to information beyond the selected regions. At each planning step, FocalRoute reallocates a fixed visual budget across views based on the current observation and instruction. Offline semantic annotations calibrate the selection budget and supervise the Selector, while the Aggregator learns from action prediction. With 64 and 128 visual tokens, FocalRoute-equipped $π_{0.5}$ achieves 95.60% and 97.05% success on LIBERO, respectively. On an NVIDIA RTX 4090, their measured end-to-end inference latencies are 15.57 and 16.76 ms, compared with 27.39 ms for the uncompressed 512-visual-token policy, yielding $1.76\\times$ and $1.63\\times$ speedups, respectively.",
       "tldr": "对 VLA 的视觉 token 做压缩，研究各视角中应保留哪些信息。",
       "tags": [
         "Token 压缩",
-        "VLA",
-        "具身策略"
+        "VLA"
       ]
     },
     {
@@ -184,12 +156,11 @@
       "kind": "研究论文",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T09:39:50+00:00",
-      "summary": "Vision-Language-Action (VLA) models have achieved notable progress in general-purpose robotic manipulation. However, their visual representations often lack explicit modeling and supervision of 3D spatial structure and geometric relations, which results in degraded performance under environmental perturbations and ins…",
+      "summary": "Vision-Language-Action (VLA) models have achieved notable progress in general-purpose robotic manipulation. However, their visual representations often lack explicit modeling and supervision of 3D spatial structure and geometric relations, which results in degraded performance under environmental perturbations and insufficient precision for contact-rich, fine-grained tasks. While recent geometry-aware VLA methods incorporate geometric information into policy learning, they are often tightly coupled to backbone-specific architectures and cannot be easily adapted to different base VLAs. To address this limitation, we introduce GeoRefiner, a geometry-conditioned plug-and-play framework for inference-time action refinement. It leverages task-relevant geometric features to predict residual action corrections and employs a staged training strategy that progressively establishes geometry-aware representations and enables lightweight adaptation to new systems. Extensive experiments across multiple benchmarks and diverse base VLA models demonstrate that GeoRefiner consistently improves performance and can be adapted across architectures with limited additional training.",
       "tldr": "引入几何条件改进 VLA 的动作预测。",
       "tags": [
         "动作预测",
-        "VLA",
-        "具身策略"
+        "VLA"
       ]
     },
     {
@@ -200,7 +171,7 @@
       "kind": "研究论文",
       "category": "模型与工程",
       "publishedAt": "2026-12-10T09:19:58+00:00",
-      "summary": "Key-value (KV) cache sharing enables on-device large language models (LLMs) to improve inference accuracy by reusing latent representations from a more capable LLM at a base station. However, serving diverse request from multiple clients incurs heterogeneous communication and computation costs with different accuracy…",
+      "summary": "Key-value (KV) cache sharing enables on-device large language models (LLMs) to improve inference accuracy by reusing latent representations from a more capable LLM at a base station. However, serving diverse request from multiple clients incurs heterogeneous communication and computation costs with different accuracy gains, while purely efficiency-oriented scheduling may repeatedly overlook disadvantaged clients. This paper investigates multi-client KV-cache-based collaborative inference over wireless edge networks. We formulate a QoS-aware optimization problem that jointly determines collaboration decisions, transmission powers, bandwidths, and computing rates, balancing accuracy improvement, service-age coverage, latency, and energy consumption. We then develop a QoS-aware greedy alternating optimization (QGAO) algorithm that greedily admits clients according to their estimated net utilities and alternately optimizes the continuous resources. Experimental results show that QGAO enables efficient and QoS-aware KV-cache-based collaborative inference, consistently outperforming low-complexity baselines and matching exhaustive enumeration with substantially lower computational cost.",
       "tldr": "联合调度 KV Cache 与边缘计算资源，研究协作式大模型推理。",
       "tags": [
         "资源调度",
@@ -216,12 +187,10 @@
       "kind": "研究论文",
       "category": "后训练与强化学习",
       "publishedAt": "2026-12-10T09:15:43+00:00",
-      "summary": "Reinforcement learning (RL) post-training alternates between generating response trajectories during rollout and updating policy weights from completed trajectories. In asynchronous RL, new policy versions arrive while long-tailed trajectories from older versions are still decoding in shrinking batches. Because LLM se…",
-      "tldr": "研究聚焦语言模型或智能体的后训练。",
+      "summary": "Reinforcement learning (RL) post-training alternates between generating response trajectories during rollout and updating policy weights from completed trajectories. In asynchronous RL, new policy versions arrive while long-tailed trajectories from older versions are still decoding in shrinking batches. Because LLM serving engines bind each rollout instance to one policy version at a time, new-version requests cannot fill these idle batch slots, forcing existing systems either to interrupt unfinished trajectories and rebuild their KV caches or to isolate versions on separate instances. Yet policy consistency is required per trajectory, not per rollout instance. We present CoRoll, an asynchronous RL system that batches trajectories from multiple policy versions while keeping each on its bound policy. CoRoll builds on the observation that consecutive RL policies in our workloads differ in less than 1% of their BF16 weight bytes. Each instance stores its oldest active policy as a dense anchor and chains sparse BF16 updates across newer versions for exact reconstruction. Stage-aware kernels patch weights in place during prefill and fuse sparse reconstruction into shared-memory decode GEMMs to share anchor-tile reads across versions, while a version-aware scheduler consolidates stragglers and live-migrates KV caches. Across math and coding workloads on 2B--8B models and 8--64 GPUs, CoRoll achieves up to 2.90x and 2.53x higher throughput than Laminar and PSRL, respectively, and reaches partial rollout's peak reward in 24% less wall-clock time without mid-trajectory policy switches.",
+      "tldr": "Reinforcement learning (RL) post-training alternates between generating response trajectories during rollout and updating policy weights from complet…",
       "tags": [
-        "后训练",
-        "KV-Cache",
-        "推理服务"
+        "后训练"
       ]
     },
     {
@@ -232,45 +201,13 @@
       "kind": "研究论文",
       "category": "RSI",
       "publishedAt": "2026-12-10T06:36:18+00:00",
-      "summary": "Recursive self-improvement (RSI) enables LLM agents to automatically optimize LLM serving engines across kernels, schedulers, and parallel topologies, unlocking substantial throughput and latency gains. However, existing RSI frameworks fail to scale this optimization: serial loops advance one round at a time, statical…",
+      "summary": "Recursive self-improvement (RSI) enables LLM agents to automatically optimize LLM serving engines across kernels, schedulers, and parallel topologies, unlocking substantial throughput and latency gains. However, existing RSI frameworks fail to scale this optimization: serial loops advance one round at a time, statically bound parallel agents leave GPUs idle during LLM decision bubbles, and stateless accelerator pools trigger frequent engine restarts across heterogeneous serving configurations. Consequently, tuning a single deployment stretches into multi-day cycles with severely underutilized GPUs, failing to keep pace with rapid model and workload releases. We present FleetRSI, the first disaggregated RSI system that separates agent exploration from GPU execution to achieve two-sided scaling across both agent concurrency and GPU capacity. To scale orthogonal exploration without centralized dispatch bottlenecks, FleetRSI decouples trunk-level macro planning from snapshot-pinned local optimization, steering concurrent agents along distinct directions without disruptive mid-flight resynchronization. To overcome serial trunk verification, FleetRSI speculatively validates queued candidates along a gain-ranked, load-adaptive prefix chain, accelerating verified, monotonic trunk evolution without stalling the GPU pool. To prevent frequent engine restarts across mixed requests, FleetRSI models GPU groups as stateful entities -- bare GPUs or resident engines -- with affinity batching, maximizing warm engine reuse as cluster capacity scales. Evaluated on production LLM serving workloads scaling up to 128 agents and 64 GPUs, FleetRSI sustains up to 86% GPU pool occupancy, scales verified evaluation throughput by up to 55x, and reaches target serving throughput 1.58x faster than statically bound multi-agent RSI while outperforming stock SGLang by 35.9% within one hour.",
       "tldr": "分析面向推理引擎优化的 Agent 自我改进实验及计算资源配置。",
       "tags": [
         "推理引擎",
         "RSI",
         "推理服务",
         "大模型"
-      ]
-    },
-    {
-      "id": "release:huggingface/trl:1.20.0",
-      "title": "trl · v1.20.0",
-      "url": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
-      "source": "GitHub · huggingface/trl",
-      "kind": "开源发布",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T12:41:21+00:00",
-      "summary": "Add support for vLLM 0.35.x**, so the range is `vllm>=0.23.0,<0.36.0`. vLLM 0.35 reloads weights directly and refuses an update that leaves a weight out. The weight sync now sends every weight, frozen ones and persistent buffers included, and leaves out the ones the server keeps with `--sleep-preserve-parameter-names`…",
-      "tldr": "加入 AsyncGRPO 树状打包，并更新采样引擎兼容性与 FLOPs 统计。",
-      "tags": [
-        "AsyncGRPO",
-        "推理服务"
-      ]
-    },
-    {
-      "id": "release:vllm-project/vllm:0.35.0",
-      "title": "vllm · v0.35.0",
-      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
-      "source": "GitHub · vllm-project/vllm",
-      "kind": "开源发布",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-08T11:07:57+00:00",
-      "summary": "This release features 1709 commits from 571 contributors (193 new)! * **New models**: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701); Tencent HY4 and HY4 Flash with multimodal su…",
-      "tldr": "增加 Kimi K3.1 Pro 的推理支持，覆盖 Blackwell 和 AMD MI355X。",
-      "tags": [
-        "模型部署",
-        "推理服务",
-        "SFT / LoRA",
-        "KV-Cache"
       ]
     },
     {
@@ -289,20 +226,6 @@
       ]
     },
     {
-      "id": "release:verl-project/verl:0.10.0",
-      "title": "verl · v0.10.0",
-      "url": "https://github.com/verl-project/verl/releases/tag/v0.10.0",
-      "source": "GitHub · verl-project/verl",
-      "kind": "开源发布",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-03T05:41:04+00:00",
-      "summary": "Enabled **Ascend PD** (`MooncakeConnectorV1`) and single-node **multi-PD** (`N` prefill / `M` decode engines, #8686), plus NPU delta weight sync (#8718).；[single_controller] feat: discover TPU resource in Ray by @askhat-g in https://github.com/verl-project/verl/pull/7849；[rollout] feat: accept an existing resource poo…",
-      "tldr": "verl 更新 Ascend 分离式推理、单节点多 PD 与 NPU 权重同步支持。",
-      "tags": [
-        "分布式训练"
-      ]
-    },
-    {
       "id": "blog:https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
       "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
       "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
@@ -315,6 +238,20 @@
       "tags": [
         "文档理解",
         "视觉语言模型"
+      ]
+    },
+    {
+      "id": "blog:https://huggingface.co/blog/agent-evals-on-the-hub",
+      "title": "Evaluating agents entirely on the Hub",
+      "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+      "source": "Hugging Face Blog",
+      "kind": "官方博客",
+      "category": "Agent 与工具",
+      "publishedAt": "2026-11-28T00:00:00+00:00",
+      "summary": "",
+      "tldr": "Evaluating agents entirely on the Hub",
+      "tags": [
+        "Agent 评测"
       ]
     }
   ]

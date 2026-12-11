@@ -183,10 +183,14 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .trail-node-marker { position: absolute; z-index: 1; top: 23px; left: -20px; width: 12px; height: 12px; border: 3px solid #f5f3eb; border-radius: 50%; background: #557a5d; box-shadow: 0 0 0 1px #91a893; }
 .trail-node details { border: 1px solid #dce2d9; border-radius: 8px; background: #fffefa; }
 .trail-node details[open] { border-color: #b9cabb; box-shadow: 0 3px 12px #1b292608; }
-.trail-node summary { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 9px 13px; cursor: pointer; list-style: none; }
+.trail-node summary { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 13px; cursor: pointer; list-style: none; }
 .trail-node summary::-webkit-details-marker { display: none; }
 .trail-year { flex: 0 0 auto; min-width: 88px; color: #718076; font: 600 11px/1.3 "IBM Plex Mono", monospace; }
 .trail-stage { color: var(--ink); font-size: 14px; font-weight: 650; }
+.trail-summary-copy { min-width: 0; flex: 1 1 auto; }
+.trail-summary-copy strong { display: block; color: var(--ink); font-size: 13px; line-height: 1.45; }
+.trail-node-counts { display: inline-flex; flex: 0 0 auto; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.trail-node-counts span { padding: 4px 7px; border: 1px solid #d4dfd4; border-radius: 999px; background: #f0f4ed; color: #5f7165; font-size: 10px; white-space: nowrap; }
 .trail-chevron { margin-left: auto; color: #718076; transition: transform .15s ease; }
 .trail-node details[open] .trail-chevron { transform: rotate(180deg); }
 .trail-node-body { display: grid; gap: 14px; padding: 2px 16px 16px; }
@@ -224,14 +228,21 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .news-read h2 a, .news-read .news-tldr { color: var(--muted); }
 .news-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .news-tags span { padding: 2px 6px; border: 1px solid #d8dfd5; border-radius: 3px; color: #53645a; font-size: 10px; }
-.news-actions { display: inline-flex; flex-wrap: wrap; gap: 2px 12px; margin: 3px 12px 0 0; }
+.news-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 12px; margin: 7px 12px 0 0; }
 .news-actions button { min-height: 32px; padding-inline: 0; font-size: 12px; text-decoration: none; }
 .news-actions button:hover { text-decoration: underline; }
 .news-actions button[aria-pressed="true"] { font-weight: 700; }
+.news-more-actions { position: relative; display: inline-block; }
+.news-more-actions summary { min-height: 32px; padding: 0; color: var(--muted); cursor: pointer; font-size: 12px; line-height: 32px; list-style: none; }
+.news-more-actions summary::-webkit-details-marker { display: none; }
+.news-more-actions summary::after { content: "  ···"; color: #89958d; }
+.news-more-actions[open] { padding: 2px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--panel); }
+.news-more-actions[open] summary { line-height: 27px; }
+.news-more-actions button { display: block; width: 100%; min-height: 30px; text-align: left; }
 .news-summary { display: inline; color: var(--muted); font-size: 12px; }
 .news-summary summary { display: inline list-item; cursor: pointer; }
 .news-summary[open] { display: block; }
-.news-summary p { max-width: 90ch; margin: 5px 0 0; line-height: 1.65; }
+.news-summary p { max-width: 92ch; margin: 7px 0 0; color: #4d5e55; line-height: 1.7; white-space: pre-wrap; }
 .news-summary:not([open]) summary { min-height: 32px; line-height: 32px; }
 .frontier-empty { padding: 36px 10px; color: var(--muted); text-align: center; font-size: 13px; }
 .study-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 15px; padding: 32px 0 22px; border-bottom: 1px solid var(--rule); }
@@ -420,8 +431,8 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
   .study-dialog { padding: 15px; }
 }
 @media (forced-colors: active) {
-  select, .filter-switch input { appearance: auto; }
-  select { background-image: none; }
+  .filter-switch input { appearance: auto; }
+  select { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
   .filter-switch input::before { content: none; }
 }
 .job-radar { padding: 21px 0 25px; border-bottom: 1px solid var(--rule); }

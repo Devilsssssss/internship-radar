@@ -69,10 +69,12 @@ function renderNewsItem(item, expanded) {
       <div class="news-actions">
         <button type="button" class="text-button" data-news-action="saved" aria-pressed="${Boolean(saved)}">${saved ? "★" : "☆"} 收藏</button>
         <button type="button" class="text-button" data-news-action="read" aria-pressed="${Boolean(read)}">${read ? "标为未读" : "标为已读"}</button>
-        <button type="button" class="text-button" data-news-action="study">转存为八股笔记</button>
-        <button type="button" class="text-button" data-news-action="archive">归档到脉络</button>
+        <details class="news-more-actions"><summary aria-label="更多资讯操作">更多</summary>
+          <button type="button" class="text-button" data-news-action="study">转存为八股笔记</button>
+          <button type="button" class="text-button" data-news-action="archive">归档到脉络</button>
+        </details>
       </div>
-      ${item.summary ? `<details class="news-summary"${expanded ? " open" : ""}><summary>展开原文摘要</summary><p>${escapeHtml(item.summary)}</p></details>` : '<span class="news-summary">来源未提供摘要</span>'}
+      ${item.summary ? `<details class="news-summary"${expanded ? " open" : ""}><summary>${expanded ? "收起原文摘要" : "展开原文摘要"}</summary><p>${escapeHtml(item.summary)}</p></details>` : '<span class="news-summary">来源未提供摘要</span>'}
     </div>
   </article>`;
 }
@@ -87,6 +89,20 @@ for (const filter of [newsKind, newsPeriod, newsSaved, newsUnread]) filter.addEv
 document.addEventListener("backup-imported", renderNews);
 
 newsList.addEventListener("click", (event) => {
+  const titleLink = event.target.closest(".news-copy h2 a");
+  if (titleLink) {
+    const row = titleLink.closest("[data-news-id]");
+    const id = row.dataset.newsId;
+    const prefs = state.personal.newsPrefs[id] || {};
+    if (!prefs.read) {
+      savePersonalData({
+        ...state.personal,
+        newsPrefs: { ...state.personal.newsPrefs, [id]: { ...prefs, read: true } }
+      });
+      row.classList.add("news-read");
+    }
+    return;
+  }
   const button = event.target.closest("[data-news-action]");
   if (!button) return;
   const id = button.closest("[data-news-id]").dataset.newsId;
@@ -96,7 +112,8 @@ newsList.addEventListener("click", (event) => {
     const existing = state.personal.customQuestions.find((card) => card.sources?.some(({ url }) => url === item.url));
     openStudyEditor("question", existing || {
       title: item.title, category: newsStudyCategories[item.category],
-      answer: item.tldr, followups: "", sources: [{ label: "资讯原文", url: item.url }]
+      answer: [item.tldr, `核心标签：${item.tags.join("、")}`, item.summary ? `完整原文摘要\n${item.summary}` : ""].filter(Boolean).join("\n\n"),
+      followups: "", sources: [{ label: "资讯原文", url: item.url }]
     });
     return;
   }
@@ -114,7 +131,13 @@ newsList.addEventListener("click", (event) => {
   (row?.querySelector(`[data-news-action="${action}"]`) || (action === "saved" ? newsSaved : newsUnread)).focus({ preventScroll: true });
 });
 
-fetch("data/ai_news.json?v=brief-1", { cache: "no-cache" })
+newsList.addEventListener("toggle", (event) => {
+  if (!event.target.matches(".news-summary")) return;
+  const summary = event.target.querySelector("summary");
+  summary.textContent = event.target.open ? "收起原文摘要" : "展开原文摘要";
+}, true);
+
+fetch("data/ai_news.json?v=brief-4", { cache: "no-cache" })
   .then((response) => {
     if (!response.ok) throw new Error("AI brief unavailable");
     return response.json();

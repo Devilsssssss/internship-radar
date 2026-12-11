@@ -8,8 +8,8 @@
           "id": "rlhf",
           "year": "2022",
           "stage": "SFT 与 RLHF",
-          "pain": "模型不稳定遵循指令，偏好难转为训练目标。",
-          "breakthrough": "示范微调后训练奖励模型，再用 PPO 优化。",
+          "pain": "监督微调能让模型模仿示范，却无法单独表达回答偏好与多步任务质量。偏好标注、奖励模型误差和 PPO 训练成本会一起限制迭代速度。",
+          "breakthrough": "先用高质量示范做 SFT，再训练奖励模型拟合成对偏好，最后用 PPO 在参考策略附近优化。奖励模型将人类比较压成可计算信号，但它本身也需要校准和审计。",
           "milestones": [
             {
               "title": "InstructGPT",
@@ -20,19 +20,20 @@
               "url": "https://arxiv.org/abs/1707.06347"
             }
           ],
-          "bottleneck": "奖励偏差与标注成本。面试：SFT/PPO 优化什么？",
+          "bottleneck": "面试追问：PPO 的 clipping、KL 惩罚和 value baseline 各自约束什么？奖励模型在哪些分布外回答上容易给错分，如何用人工抽检和对抗样本发现？",
           "tags": [
             "SFT",
             "RLHF",
             "PPO"
-          ]
+          ],
+          "evolution": "示范学习到基于偏好的对齐"
         },
         {
           "id": "dpo",
           "year": "2023",
           "stage": "直接偏好优化",
-          "pain": "PPO 链路复杂。",
-          "breakthrough": "从 KL 正则目标推导偏好分类损失。",
+          "pain": "PPO 需要单独训练奖励模型并维护策略、参考策略和价值模型，工程链路较长。离线偏好对容易受标注噪声与策略分布变化影响。",
+          "breakthrough": "DPO 把 KL 正则奖励最大化目标改写成偏好对上的分类损失，直接用 chosen/rejected 样本更新策略。它省去显式奖励模型，却仍依赖偏好数据覆盖目标行为。",
           "milestones": [
             {
               "title": "DPO",
@@ -43,40 +44,42 @@
               "url": "https://arxiv.org/abs/2310.12036"
             }
           ],
-          "bottleneck": "离线泛化。面试：DPO 推导。",
+          "bottleneck": "面试追问：从最优策略表达式推到 DPO loss 时，reference policy 如何进入 log-ratio？beta、长度归一化和偏好噪声会怎样改变训练？",
           "tags": [
             "DPO",
             "preference"
-          ]
+          ],
+          "evolution": "偏好优化从奖励模型转向策略直接学习"
         },
         {
           "id": "grpo",
           "year": "2024",
           "stage": "GRPO 与可验证奖励",
-          "pain": "推理偏好数据昂贵且 value model 占显存。",
-          "breakthrough": "同题多采样按组比较奖励。",
+          "pain": "长推理任务的逐步过程奖励难收集，额外 value model 还会占用训练显存。单一结果奖励对错误步骤的归因能力有限。",
+          "breakthrough": "GRPO 对同一问题采样多条回答，用组内奖励相对基线构造 advantage，减少独立 value model 的需求。可验证奖励把数学或代码结果转成更可复现的监督信号。",
           "milestones": [
             {
               "title": "DeepSeekMath",
               "url": "https://arxiv.org/abs/2402.03300"
             },
             {
-              "title": "DeepSeek-R1",
-              "url": "https://arxiv.org/abs/2501.12948"
+              "title": "DAPO",
+              "url": "https://arxiv.org/abs/2503.14476"
             }
           ],
-          "bottleneck": "组内方差、稀疏奖励。面试：advantage/KL。",
+          "bottleneck": "面试追问：组内标准化在奖励方差为零时如何处理？序列级与 token 级 loss 归约、KL 项和长度偏置分别会造成什么影响？",
           "tags": [
             "GRPO",
             "RLVR"
-          ]
+          ],
+          "evolution": "从离线偏好进入可验证推理强化学习"
         },
         {
           "id": "agentic",
           "year": "2025–至今",
           "stage": "Agentic RL",
-          "pain": "多轮轨迹长时延、陈旧且难归因。",
-          "breakthrough": "联合环境反馈、验证奖励、异步 rollout。",
+          "pain": "静态问答奖励难衡量 Agent 多轮调用工具后的真实任务完成度。长轨迹带来延迟、异步采样陈旧和跨步骤信用分配问题。",
+          "breakthrough": "把可执行环境、工具反馈与终局验证纳入强化学习闭环，并用并行 rollout 提高采样效率。训练目标从单次回答质量扩展到整条行动轨迹的成功率与成本。",
           "milestones": [
             {
               "title": "DeepSeek-R1",
@@ -87,11 +90,12 @@
               "url": "https://arxiv.org/abs/2504.11536"
             }
           ],
-          "bottleneck": "奖励投机与轨迹新鲜度。",
+          "bottleneck": "面试追问：怎样定义轨迹级可验证奖励并识别 reward hacking？异步 rollout 的 policy staleness 如何量化，何时应丢弃旧样本？",
           "tags": [
             "Agentic RL",
             "rollout"
-          ]
+          ],
+          "evolution": "训练目标从单次回答扩展到环境中的多步行动"
         }
       ]
     },
@@ -103,8 +107,8 @@
           "id": "react",
           "year": "2022",
           "stage": "交错推理与行动",
-          "pain": "规划和执行脱节。",
-          "breakthrough": "交替输出行动与观察。",
+          "pain": "纯文本推理链不能执行外部操作，单独调用工具又容易丢失任务上下文。模型需要根据真实观察动态调整计划，而非一次性生成固定流程。",
+          "breakthrough": "ReAct 将思考、行动和环境观察交错起来，让新观察进入下一步决策。工具调用因此成为可检查的状态转移，错误也能在后续步骤中修正。",
           "milestones": [
             {
               "title": "ReAct",
@@ -115,18 +119,19 @@
               "url": "https://arxiv.org/abs/2302.04761"
             }
           ],
-          "bottleneck": "长链路可靠性。面试：状态/动作/观察。",
+          "bottleneck": "面试追问：如何区分模型计划、工具动作与环境状态？遇到工具超时、重复副作用和恶意返回内容时，执行器要如何处理？",
           "tags": [
             "ReAct",
             "tool use"
-          ]
+          ],
+          "evolution": "Agent 从文本规划走向观察驱动的工具行动"
         },
         {
           "id": "bench",
           "year": "2023",
           "stage": "真实任务基准",
-          "pain": "玩具任务不代表真实仓库能力。",
-          "breakthrough": "用真实 issue 和可执行测试评估。",
+          "pain": "玩具工具任务无法代表真实仓库里的依赖关系、代码约定和回归风险。只看模型生成补丁也无法判断问题是否真正解决。",
+          "breakthrough": "SWE-bench 用真实 issue 与仓库测试衡量端到端修复，SWE-agent 研究面向代码库的交互界面。任务结果由可执行测试和补丁质量共同检验。",
           "milestones": [
             {
               "title": "SWE-bench",
@@ -137,55 +142,61 @@
               "url": "https://arxiv.org/abs/2405.15793"
             }
           ],
-          "bottleneck": "污染和复现。面试：pass@k。",
+          "bottleneck": "面试追问：pass@k 与 resolved rate 的统计口径有何不同？如何防止测试泄漏、补丁硬编码和评测环境差异造成虚高？",
           "tags": [
             "SWE-bench",
             "coding agent"
-          ]
+          ],
+          "evolution": "评测从合成指令转向真实软件工程任务"
         },
         {
           "id": "mcp",
           "year": "2024",
           "stage": "专用界面与协议",
-          "pain": "工具接口不统一，权限边界模糊。",
-          "breakthrough": "专用 computer interface 和标准协议。",
+          "pain": "不同工具各自定义输入格式、认证方式和权限模型，Agent 集成成本随工具数增长。缺乏统一边界还会放大提示注入与越权执行风险。",
+          "breakthrough": "MCP 将上下文和工具能力通过统一协议暴露给模型应用，OSWorld 则以桌面环境中的真实操作任务检验 Agent。协议互通仍需配合最小权限和沙箱。",
           "milestones": [
-            {
-              "title": "SWE-agent",
-              "url": "https://arxiv.org/abs/2405.15793"
-            },
             {
               "title": "MCP",
               "url": "https://www.anthropic.com/news/model-context-protocol"
+            },
+            {
+              "title": "OSWorld",
+              "url": "https://arxiv.org/abs/2404.07972"
             }
           ],
-          "bottleneck": "提示注入、沙箱。",
+          "bottleneck": "面试追问：MCP 的 tool/resource/prompt 有何区别？如何验证工具参数、隔离凭证、限制副作用并防止工具返回内容改变系统指令？",
           "tags": [
             "MCP",
             "sandbox"
-          ]
+          ],
+          "evolution": "工具接入从私有适配器走向标准协议与真实环境评测"
         },
         {
           "id": "harness",
           "year": "2025–至今",
           "stage": "Harness 与长程 Agent",
-          "pain": "工具和状态管理影响底模表现。",
-          "breakthrough": "系统化管理上下文、检查点、重试和评测。",
+          "pain": "复杂任务中的上下文丢失、状态漂移和失败重试会让同一底模表现差异很大。仅扩大模型参数无法替代可恢复的执行流程与可靠评测。",
+          "breakthrough": "用图式状态编排、检查点、重试和可观测日志管理长程任务，并以 Agentless 等简化架构作对照。Harness 变成可评测、可迭代的系统组件。",
           "milestones": [
             {
               "title": "LangGraph",
               "url": "https://github.com/langchain-ai/langgraph"
             },
             {
-              "title": "SWE-agent",
-              "url": "https://arxiv.org/abs/2405.15793"
+              "title": "Agentless",
+              "url": "https://arxiv.org/abs/2407.01489"
             }
           ],
-          "bottleneck": "状态漂移与归因。",
+          "bottleneck": "面试追问：如何设计可恢复的 Agent 状态机和幂等工具？怎样通过消融区分模型能力、工具质量、上下文预算与编排策略的贡献？",
           "tags": [
             "harness",
-            "context engineering"
-          ]
+            "context engineering",
+            "Typed Plans",
+            "Tool Calling",
+            "LangGraph"
+          ],
+          "evolution": "Agent 竞争焦点从单轮工具调用转向长程运行框架"
         }
       ]
     },
@@ -197,8 +208,8 @@
           "id": "flash",
           "year": "2022–23",
           "stage": "IO 感知注意力",
-          "pain": "注意力受显存搬运限制。",
-          "breakthrough": "分块计算降低 HBM 读写。",
+          "pain": "标准注意力在长序列上的中间矩阵读写量巨大，实际速度常受显存带宽而非乘加峰值限制。直接物化注意力矩阵也增加显存占用。",
+          "breakthrough": "FlashAttention 通过分块和在线 softmax 在片上累积结果，减少 HBM 往返并保持精确注意力。后续实现继续调整并行划分与硬件利用率。",
           "milestones": [
             {
               "title": "FlashAttention",
@@ -209,18 +220,19 @@
               "url": "https://arxiv.org/abs/2307.08691"
             }
           ],
-          "bottleneck": "硬件适配。面试：IO complexity。",
+          "bottleneck": "面试追问：FlashAttention 如何计算分块 softmax 的全局归一化？IO complexity 如何比较，因果 mask、反向传播和不同头维度会改变哪些开销？",
           "tags": [
             "FlashAttention",
             "attention"
-          ]
+          ],
+          "evolution": "优化目标从算术复杂度转向数据搬运效率"
         },
         {
           "id": "lost",
           "year": "2023",
           "stage": "长上下文与流式缓存",
-          "pain": "长窗口中段信息易忽略，KV 增长。",
-          "breakthrough": "测位置偏差，用 sink/window 稳定推理。",
+          "pain": "名义窗口变长不保证模型能稳定使用所有位置的信息，关键信息放在上下文中段时表现可能下降。流式应用还需要在有限显存中保留有效历史。",
+          "breakthrough": "Lost in the Middle 系统测量上下文位置偏差，StreamingLLM 则保留注意力 sink 与近期窗口支持长流输入。两条路线分别处理有效利用率与持续推理缓存。",
           "milestones": [
             {
               "title": "Lost in the Middle",
@@ -231,18 +243,19 @@
               "url": "https://arxiv.org/abs/2309.17453"
             }
           ],
-          "bottleneck": "标称与有效窗口差异。",
+          "bottleneck": "面试追问：如何构造位置敏感的长上下文评测？attention sink 为何能稳定流式解码，它与滑动窗口丢失早期信息的取舍是什么？",
           "tags": [
             "long context",
             "attention sink"
-          ]
+          ],
+          "evolution": "从扩展上下文长度转向有效利用与流式维护"
         },
         {
           "id": "kv",
           "year": "2023–24",
           "stage": "KV Cache 与服务",
-          "pain": "显存碎片及缓存读写限制解码。",
-          "breakthrough": "分页管理 KV、连续批处理。",
+          "pain": "自回归解码不断累积 KV 状态，连续请求的动态长度会带来显存碎片和低批处理效率。缓存布局因此直接影响吞吐、尾延迟与并发上限。",
+          "breakthrough": "PagedAttention 将 KV Cache 按块管理并减少外部碎片，vLLM 把这一设计扩展成高吞吐推理服务。缓存复用、连续批处理和调度共同决定实际服务效率。",
           "milestones": [
             {
               "title": "PagedAttention",
@@ -253,33 +266,35 @@
               "url": "https://github.com/vllm-project/vllm"
             }
           ],
-          "bottleneck": "命中率与尾延迟。",
+          "bottleneck": "面试追问：KV Cache 显存如何按层数、头数、序列长和精度估算？分页如何处理块表、共享前缀、请求完成和 beam 重排？",
           "tags": [
             "KV cache",
             "vLLM"
-          ]
+          ],
+          "evolution": "推理优化从算子层进入缓存管理与服务调度"
         },
         {
           "id": "inference",
           "year": "2025–至今",
           "stage": "上下文与推理协同",
-          "pain": "长轨迹挤占延迟显存预算。",
-          "breakthrough": "联合压缩、prefix cache、推测解码和调度。",
+          "pain": "长上下文与 Agent 轨迹把显存、prefill 计算和 decode 延迟同时推高。单独优化某一个 kernel 往往无法解决多请求混部下的端到端瓶颈。",
+          "breakthrough": "SGLang 和 DistServe 代表运行时与服务部署层的协同优化方向，围绕缓存、请求调度和 prefill/decode 资源配置提高利用率。优化需同时看吞吐、首 token 延迟与尾延迟。",
           "milestones": [
-            {
-              "title": "vLLM",
-              "url": "https://github.com/vllm-project/vllm"
-            },
             {
               "title": "SGLang",
               "url": "https://github.com/sgl-project/sglang"
+            },
+            {
+              "title": "DistServe",
+              "url": "https://arxiv.org/abs/2401.09670"
             }
           ],
-          "bottleneck": "压缩不能破坏指令优先级。",
+          "bottleneck": "面试追问：如何读懂 TTFT、TPOT、吞吐和 P99 的权衡？prefill/decode 分离在何种负载下有效，KV 迁移成本如何计入？",
           "tags": [
             "context engineering",
             "prefix cache"
-          ]
+          ],
+          "evolution": "推理优化演进到上下文、缓存与集群调度协同"
         }
       ]
     },
@@ -291,8 +306,8 @@
           "id": "self-refine",
           "year": "2023",
           "stage": "语言反馈自修订",
-          "pain": "首轮生成易错，训练更新成本高。",
-          "breakthrough": "基于反馈反思修订并记录经验。",
+          "pain": "一次生成之后缺少外部反馈时，模型很难识别并修正事实或推理错误。纯自评又可能重复原有偏差，形成无效循环。",
+          "breakthrough": "Reflexion 将语言反馈与可复用经验写入后续尝试，Self-Refine 通过生成、反馈、修订循环改善输出。早期方法主要改进推理过程与记忆，不直接更新模型权重。",
           "milestones": [
             {
               "title": "Reflexion",
@@ -303,18 +318,19 @@
               "url": "https://arxiv.org/abs/2303.17651"
             }
           ],
-          "bottleneck": "自评偏差循环放大。",
+          "bottleneck": "面试追问：反馈来自环境、模型自评还是外部验证器？怎样设计停止条件、比较基线并防止错误经验跨任务传播？",
           "tags": [
             "Reflexion",
             "self-refine"
-          ]
+          ],
+          "evolution": "从一次性生成走向带反馈的推理时迭代"
         },
         {
           "id": "search",
           "year": "2023–24",
           "stage": "搜索与自动评估",
-          "pain": "人工试验无法覆盖大量候选。",
-          "breakthrough": "生成候选，由执行器/基准筛选。",
+          "pain": "自动生成候选不等于产生可靠改进，人工逐个运行和判断的成本会限制搜索规模。若评估器只代理真实目标，搜索还会利用指标漏洞。",
+          "breakthrough": "Eureka 和 FunSearch 将候选生成与可执行奖励或程序评估结合，通过筛选保留有效方案。结果质量依赖评测器、搜索预算与候选多样性。",
           "milestones": [
             {
               "title": "Eureka",
@@ -325,55 +341,59 @@
               "url": "https://www.nature.com/articles/s41586-023-06924-6"
             }
           ],
-          "bottleneck": "代理指标被利用。",
+          "bottleneck": "面试追问：程序搜索如何避免数据泄漏并确保结果复现？如何发现候选利用奖励函数而非改善目标本身？",
           "tags": [
             "program search",
             "evaluator"
-          ]
+          ],
+          "evolution": "模型提案与自动验证开始形成搜索闭环"
         },
         {
           "id": "evolve",
           "year": "2025",
           "stage": "自动算法发现",
-          "pain": "提案实验判断循环缓慢。",
-          "breakthrough": "模型提案、执行代码、自动评价。",
+          "pain": "算法改进通常依赖研究者反复提出假设、运行实验和分析结果，循环速度受人工带宽限制。开放式搜索还需要把不确定提案约束在可执行评估中。",
+          "breakthrough": "FunSearch 将语言模型提案与程序化筛选组合，AlphaEvolve 扩展到模型提出算法、运行器执行并按目标指标保留候选。可验证反馈让搜索结果能进入下一轮迭代。",
           "milestones": [
             {
               "title": "AlphaEvolve",
               "url": "https://arxiv.org/abs/2506.13131"
-            },
-            {
-              "title": "FunSearch",
-              "url": "https://www.nature.com/articles/s41586-023-06924-6"
+        },
+        {
+          "title": "The AI Scientist-v2",
+          "url": "https://arxiv.org/abs/2504.08066"
             }
           ],
-          "bottleneck": "目标难定义。",
+          "bottleneck": "面试追问：如何定义可被优化又不易被投机的目标函数？候选评估预算、随机种子、基线和人工复核如何设计？",
           "tags": [
             "AlphaEvolve",
             "discovery"
-          ]
+          ],
+          "evolution": "自动实验循环从局部代码搜索推进到算法发现"
         },
         {
           "id": "recursive",
           "year": "2025–至今",
           "stage": "Harness 递归改进",
-          "pain": "工具和执行框架限制模型上限。",
-          "breakthrough": "Agent 修改自身 harness 并测回归。",
+          "pain": "如果改进器只能修改任务答案而不能改进自身的工作流程，迭代能力仍受固定优化器限制。允许系统修改执行代码后，回归、安全与能力退化会成为核心问题。",
+          "breakthrough": "Darwin Gödel Machine 维护并评估自我修改的 Agent 后代，A Self-Improving Coding Agent 展示了代码 Agent 修改自身实现并在基准上改进的路径。每轮改动都需要沙箱测试和可回滚版本。",
           "milestones": [
             {
               "title": "Darwin Gödel Machine",
               "url": "https://arxiv.org/abs/2505.22954"
             },
             {
-              "title": "AlphaEvolve",
-              "url": "https://arxiv.org/abs/2506.13131"
+              "title": "A Self-Improving Coding Agent",
+              "url": "https://arxiv.org/abs/2504.15228"
             }
           ],
-          "bottleneck": "跨任务收益、权限和回滚。",
+          "bottleneck": "面试追问：何时可称为递归改进，而非普通 prompt 搜索？如何测量跨任务迁移、回归率和安全边界，并确保候选修改可审计回滚？",
           "tags": [
             "RSI",
-            "harness evolution"
-          ]
+            "harness evolution",
+            "self-modifying agent"
+          ],
+          "evolution": "改进对象从任务策略扩展到产生改进的 Agent 程序本身"
         }
       ]
     },
@@ -385,8 +405,8 @@
           "id": "clip",
           "year": "2021–22",
           "stage": "图文表征预训练",
-          "pain": "视觉语言各自训练，迁移有限。",
-          "breakthrough": "大规模图文对比学习共享表征。",
+          "pain": "视觉与语言系统缺少统一语义空间，开放词汇识别和零样本迁移能力受限。训练数据规模与类别覆盖决定跨任务泛化边界。",
+          "breakthrough": "CLIP 用大规模图文对比学习对齐视觉与文本表征，Flamingo 展示冻结视觉编码器与语言模型之间的多模态交互。该阶段建立了视觉语言模型的通用接口。",
           "milestones": [
             {
               "title": "CLIP",
@@ -397,18 +417,19 @@
               "url": "https://arxiv.org/abs/2204.14198"
             }
           ],
-          "bottleneck": "数据偏差与空间推理。",
+          "bottleneck": "面试追问：对比损失中的正负样本和温度如何影响表示？数据重复、图文错配和长尾概念会怎样影响零样本评测？",
           "tags": [
             "CLIP",
             "VLM"
-          ]
+          ],
+          "evolution": "图文预训练建立可迁移的视觉语言语义表征"
         },
         {
           "id": "llava",
           "year": "2023",
           "stage": "视觉指令与 VLA",
-          "pain": "图文模型不能直接完成开放问答或动作。",
-          "breakthrough": "连接视觉编码器与 LLM，将动作编码为 token。",
+          "pain": "视觉问答模型仍停留在描述与问答，机器人需要把语言目标映射为连续环境中的动作。动作空间和语言 token 之间存在表示与时序差异。",
+          "breakthrough": "LLaVA 用视觉指令数据连接视觉编码器与语言模型，RT-2 将机器人动作编码进序列并联合视觉语言数据训练。研究由多模态理解迈向视觉语言动作模型。",
           "milestones": [
             {
               "title": "LLaVA",
@@ -419,19 +440,20 @@
               "url": "https://arxiv.org/abs/2307.15818"
             }
           ],
-          "bottleneck": "视觉 token 成本与动作误差。",
+          "bottleneck": "面试追问：视觉 token 如何与语言 token 对齐？离散动作 token 与连续控制相比有什么优缺点，闭环延迟会怎样影响成功率？",
           "tags": [
             "LLaVA",
             "RT-2",
             "VLA"
-          ]
+          ],
+          "evolution": "视觉语言理解开始连接可执行机器人动作"
         },
         {
           "id": "imitation",
           "year": "2023–24",
           "stage": "模仿学习与开放 VLA",
-          "pain": "演示昂贵、迁移受限。",
-          "breakthrough": "动作分块、扩散策略和多机器人数据。",
+          "pain": "机器人真实示范昂贵且覆盖有限，单步动作预测在多峰行为和长时序控制中容易平均化。跨机器人、跨场景迁移还会遇到观测与执行分布偏移。",
+          "breakthrough": "ACT 通过动作块预测减少控制时序抖动，Diffusion Policy 表达多模态动作分布，OpenVLA 探索多机器人数据上的开放 VLA。模仿学习成为通用策略预训练的重要路径。",
           "milestones": [
             {
               "title": "ACT",
@@ -446,19 +468,20 @@
               "url": "https://arxiv.org/abs/2406.09246"
             }
           ],
-          "bottleneck": "数据规模与误差累积。",
+          "bottleneck": "面试追问：动作 chunk 大小如何影响延迟与误差累积？扩散策略的采样成本如何控制，离线模仿成功率为何不能替代真机闭环评测？",
           "tags": [
             "ACT",
             "Diffusion Policy",
             "OpenVLA"
-          ]
+          ],
+          "evolution": "从单任务行为克隆推进到多模态策略与跨机器人数据"
         },
         {
           "id": "general",
           "year": "2024–至今",
           "stage": "通用动作生成",
-          "pain": "回归难表达多峰动作，长任务需记忆。",
-          "breakthrough": "预训练 VLM、flow matching 与动作块结合。",
+          "pain": "回归式动作输出难表达多个合理动作分支，长任务又要求模型记住历史状态与约束。仿真表现无法直接保证真实机器人上的安全与稳定。",
+          "breakthrough": "π₀ 将预训练视觉语言模型与 flow matching 动作生成结合，LeRobot 推动数据、模型和真实机器人训练工具链开放。通用策略仍需在闭环环境中持续验证。",
           "milestones": [
             {
               "title": "π₀",
@@ -469,13 +492,21 @@
               "url": "https://github.com/huggingface/lerobot"
             }
           ],
-          "bottleneck": "Sim-to-real 与安全。",
+          "bottleneck": "面试追问：Flow Matching 的训练目标与扩散去噪有何区别？怎样设计 sim-to-real 评测、动作安全约束和长程任务失败归因？",
           "tags": [
             "VLA",
             "flow matching"
-          ]
+          ],
+          "evolution": "通用 VLA 开始结合生成式动作建模与开放机器人数据生态"
         }
       ]
     }
-  ]
+  ],
+  "categoryTracks": {
+    "RSI": "rsi",
+    "Agent 与工具": "coding",
+    "后训练与强化学习": "rl",
+    "多模态与具身": "embodied",
+    "模型与工程": "context"
+  }
 }
