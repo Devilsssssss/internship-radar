@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=brief-1">
+  <link rel="stylesheet" href="styles.css?v=jobs-1">
 </head>
 <body>
   <header class="topbar">
@@ -36,7 +36,42 @@
       <div class="radar" aria-hidden="true"><span class="radar-core"></span><span class="radar-sweep"></span></div>
     </section>
 
-    <section class="company-board" aria-labelledby="company-heading">
+    <section id="job-radar" class="job-radar" aria-labelledby="job-radar-heading">
+      <div class="job-radar-heading">
+        <div><h2 id="job-radar-heading">实习岗位</h2><p>岗位链接直达来源页面，标明最近核验时间。</p></div>
+        <button id="add-job-button" class="action-button primary" type="button" aria-haspopup="dialog">手动收录岗位</button>
+      </div>
+      <div class="job-radar-tabs" role="tablist" aria-label="岗位与公司目录">
+        <button type="button" role="tab" id="job-list-tab" aria-controls="job-list-panel" aria-selected="true">岗位机会</button>
+        <button type="button" role="tab" id="company-list-tab" aria-controls="company-board" aria-selected="false" tabindex="-1">目标公司</button>
+      </div>
+      <section id="job-list-panel" role="tabpanel" aria-labelledby="job-list-tab">
+        <div class="job-filters">
+          <label class="search-box"><span class="sr-only">搜索岗位</span><span aria-hidden="true">⌕</span><input id="job-search" type="search" placeholder="搜岗位、公司、技能或城市" autocomplete="off"></label>
+          <label class="select-wrap"><span class="sr-only">岗位城市</span><select id="job-city"><option value="">全部城市</option><option>上海</option><option>北京</option><option>杭州</option><option>深圳</option><option>其他</option></select></label>
+          <label class="select-wrap"><span class="sr-only">岗位方向</span><select id="job-direction"><option value="">全部方向</option><option>大模型</option><option>Agent</option><option>后训练 / RL</option><option>多模态</option><option>具身智能</option><option>AI 工程</option></select></label>
+          <label class="filter-switch"><input id="job-unapplied" type="checkbox" role="switch"><span>仅看待投</span></label>
+        </div>
+        <p id="job-feed-status" class="study-count" role="status">正在载入岗位…</p>
+        <div id="job-list" class="job-list" tabindex="-1"></div>
+        <p class="job-source-note">自动更新来自可公开核验的企业招聘页聚合目录。BOSS 直聘、小红书等需登录或限制自动访问的平台，支持手动收录并保留原链接。</p>
+      </section>
+    </section>
+    <dialog id="job-dialog" class="study-dialog" aria-labelledby="job-dialog-heading">
+      <form id="job-form" method="dialog">
+        <div class="dialog-heading"><h2 id="job-dialog-heading">手动收录岗位</h2><button class="dialog-close" type="button" aria-label="关闭岗位收录窗口">×</button></div>
+        <label>公司<input name="company" required maxlength="100"></label>
+        <label>岗位名称<input name="title" required maxlength="160"></label>
+        <label>城市<input name="city" required maxlength="60" placeholder="上海 / 北京 / 全国"></label>
+        <label>方向<input name="direction" maxlength="60" placeholder="Agent、后训练、多模态"></label>
+        <label>岗位原文链接<input name="sourceUrl" type="url" required placeholder="https://…"></label>
+        <label>核心要求摘要<textarea name="requirements" maxlength="900" rows="4"></textarea></label>
+        <p id="job-form-error" class="form-error" role="alert"></p>
+        <div class="dialog-actions"><button class="action-button" type="button" id="cancel-job">取消</button><button class="action-button primary" type="submit">保存岗位</button></div>
+      </form>
+    </dialog>
+
+    <section id="company-board" class="company-board" role="tabpanel" aria-labelledby="company-list-tab" hidden>
       <div class="company-heading-row">
         <h2 id="company-heading">个人投递进度</h2>
         <div class="company-actions">
@@ -196,6 +231,7 @@
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
   <script src="app.js?v=brief-1" defer></script>
+  <script src="jobs.js?v=1" defer></script>
   <script src="study.js?v=brief-1" defer></script>
   <script src="news.js?v=brief-3" defer></script>
   <script src="trails.js?v=1" defer></script>

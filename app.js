@@ -20,7 +20,7 @@ const legacyData = {
 };
 const state = {
   personal: {
-    interviews: [], customQuestions: [], questionPrefs: {}, newsPrefs: {}, trailNotes: {}, trailArchives: {},
+    interviews: [], customQuestions: [], questionPrefs: {}, newsPrefs: {}, trailNotes: {}, trailArchives: {}, jobPrefs: {}, customJobs: [],
     ...readStorage(storageKey, legacyData)
   },
   companies: [],
@@ -376,7 +376,7 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
 
 function downloadBackup() {
   const backup = {
-    version: 6,
+    version: 7,
     exportedAt: new Date().toISOString(),
     ...state.personal
   };
@@ -394,7 +394,7 @@ function isRecord(value) {
 }
 
 function validateBackup(backup) {
-  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6, 7].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
     throw new Error("请选择实习雷达导出的 JSON 备份");
   }
   const customIds = new Set();
@@ -432,7 +432,8 @@ function validateBackup(backup) {
   const study = backup.version >= 3 ? validateStudyBackup(backup) : {};
   const newsPrefs = backup.version >= 5 ? validateNewsPrefs(backup.newsPrefs) : {};
   const trailData = backup.version >= 6 ? validateTrailData(backup.trailNotes, backup.trailArchives) : { trailNotes: {}, trailArchives: {} };
-  return { companyPrefs, customCompanies, study, newsPrefs, ...trailData };
+  const jobData = backup.version >= 7 ? validateJobData(backup.jobPrefs, backup.customJobs) : { jobPrefs: {}, customJobs: [] };
+  return { companyPrefs, customCompanies, study, newsPrefs, ...trailData, ...jobData };
 }
 
 function isNewsArticle(article) {
@@ -475,6 +476,32 @@ function validateTrailData(notes, archives) {
   return { trailNotes, trailArchives };
 }
 
+function validateJobData(prefs, customJobs) {
+  const validUrl = (value) => typeof value === "string" && Boolean(httpSource(value));
+  if (!isRecord(prefs) || !Array.isArray(customJobs)) throw new Error("备份包含无效的岗位记录");
+  const jobPrefs = Object.fromEntries(Object.entries(prefs).map(([id, record]) => {
+    if (!/^[\w-]{1,180}$/.test(id) || ["__proto__", "constructor", "prototype"].includes(id) || !isRecord(record) ||
+        (record.status !== undefined && !["待投递", "已投", "约面", "挂", "收藏"].includes(record.status)) ||
+        (record.statusChangedAt !== undefined && !formatDate(record.statusChangedAt)) ||
+        (record.note !== undefined && (typeof record.note !== "string" || record.note.length > 1000))) {
+      throw new Error("备份包含无效的岗位跟进状态");
+    }
+    return [id, { status: record.status, statusChangedAt: record.statusChangedAt, note: record.note }];
+  }));
+  const ids = new Set();
+  const jobs = customJobs.map((job) => {
+    if (!isRecord(job) || typeof job.id !== "string" || !/^custom-job-[\w-]+$/.test(job.id) || ids.has(job.id) ||
+        !["company", "title", "city", "direction", "sourceUrl", "requirements"].every((key) => typeof job[key] === "string") ||
+        job.company.length > 100 || job.title.length > 160 || job.city.length > 60 || job.direction.length > 60 ||
+        job.requirements.length > 900 || !job.company.trim() || !job.title.trim() || !job.city.trim() || !validUrl(job.sourceUrl)) {
+      throw new Error("备份包含无效或重复的手动岗位");
+    }
+    ids.add(job.id);
+    return { ...job, source: "手动收录", status: "来源状态未核实", custom: true };
+  });
+  return { jobPrefs, customJobs: jobs };
+}
+
 document.querySelector("#export-data").addEventListener("click", downloadBackup);
 document.querySelector("#import-data-button").addEventListener("click", () => document.querySelector("#import-data").click());
 document.querySelector("#import-data").addEventListener("change", async (event) => {
@@ -500,9 +527,13 @@ document.querySelector("#import-data").addEventListener("change", async (event) 
       for (const entry of entries) merged.set(entry.article.id, entry);
       trailArchives[key] = [...merged.values()];
     }
+    const jobPrefs = { ...state.personal.jobPrefs, ...backup.jobPrefs };
+    const customJobs = new Map(state.personal.customJobs.map((job) => [job.id, job]));
+    backup.customJobs.forEach((job) => customJobs.set(job.id, job));
     if (!savePersonalData({
       ...state.personal, ...mergeStudyBackup(backup.study),
-      companyPrefs, customCompanies: [...customCompanies.values()], newsPrefs, trailNotes, trailArchives
+      companyPrefs, customCompanies: [...customCompanies.values()], newsPrefs, trailNotes, trailArchives,
+      jobPrefs, customJobs: [...customJobs.values()]
     })) return;
     refreshBoard();
     document.dispatchEvent(new Event("backup-imported"));
