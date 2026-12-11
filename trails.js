@@ -13,7 +13,7 @@
   const trailState = { tracks: [], selectedTrack: "rl", items: [], pendingArticle: null };
   const keyFor = (trackId, nodeId) => `${trackId}:${nodeId}`;
 
-  function setView(view) {
+  function setView(view, shouldRender = true) {
     const showTrails = view === "trails";
     briefPanel.hidden = showTrails;
     trailsPanel.hidden = !showTrails;
@@ -22,7 +22,7 @@
       tab.setAttribute("aria-selected", String(selected));
       tab.tabIndex = selected ? 0 : -1;
     });
-    if (showTrails) renderTrails();
+    if (showTrails && shouldRender) renderTrails();
   }
 
   tabs.forEach((tab, index) => {
@@ -65,7 +65,7 @@
   function renderNode(track, node) {
     const nodeKey = keyFor(track.id, node.id);
     const openNodes = new Set([...timelineRoot.querySelectorAll("details[open]")].map((element) => element.dataset.nodeKey));
-    const open = openNodes.has(nodeKey) ? " open" : "";
+    const open = openNodes.has(nodeKey) || trailState.openNode === nodeKey ? " open" : "";
     const note = state.personal.trailNotes[nodeKey] || "";
     return `<article class="trail-node"><span class="trail-node-marker" aria-hidden="true"></span>
       <details data-node-key="${escapeHtml(nodeKey)}"${open}><summary><span class="trail-year">${escapeHtml(node.year)}</span><span class="trail-stage">${escapeHtml(node.stage)}</span><span class="trail-chevron" aria-hidden="true">⌄</span></summary>
@@ -86,6 +86,7 @@
     const track = selectedTrack();
     timelineRoot.innerHTML = `<header class="trail-track-heading"><h2>${escapeHtml(track.title)}</h2><p>${track.nodes.length} 个关键阶段 · 展开节点查看要点、资料和个人笔记</p></header>
       <div class="trail-track-timeline">${track.nodes.map((node) => renderNode(track, node)).join("")}</div>`;
+    trailState.openNode = "";
   }
 
   trackRoot.addEventListener("click", (event) => {
@@ -108,13 +109,26 @@
     if (selectedNodeId) nodeSelect.value = selectedNodeId;
   }
 
+  function recommendDestination(article) {
+    const articleText = [article.title, article.tldr, article.category, ...article.tags].join(" ").toLocaleLowerCase();
+    let best = null;
+    for (const track of trailState.tracks) {
+      for (const node of track.nodes) {
+        const score = node.tags.reduce((total, tag) => total + (articleText.includes(tag.toLocaleLowerCase()) ? 1 : 0), 0);
+        if (!best || score > best.score) best = { trackId: track.id, nodeId: node.id, score };
+      }
+    }
+    return best;
+  }
+
   function openArchive(article) {
     if (!trailState.tracks.length) return;
     trailState.pendingArticle = article;
     archiveError.textContent = "";
+    const recommendation = recommendDestination(article);
     trackSelect.replaceChildren(...trailState.tracks.map((track) => new Option(track.title, track.id)));
-    trackSelect.value = trailState.selectedTrack;
-    updateNodeOptions(trackSelect.value);
+    trackSelect.value = recommendation?.trackId || trailState.selectedTrack;
+    updateNodeOptions(trackSelect.value, recommendation?.nodeId);
     archiveDialog.showModal();
   }
 
@@ -136,13 +150,16 @@
     };
     if (!savePersonalData({ ...state.personal, trailArchives })) return;
     trailState.selectedTrack = trackSelect.value;
+    trailState.openNode = key;
     trailArchiveSaved();
   });
 
   function trailArchiveSaved() {
     archiveDialog.close();
-    setView("trails");
+    setView("trails", false);
+    const nodeKey = trailState.openNode;
     renderTrails();
+    timelineRoot.querySelector(`[data-node-key="${CSS.escape(nodeKey)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 
   document.addEventListener("archive-brief-to-trail", (event) => openArchive(event.detail.item));
