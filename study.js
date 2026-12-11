@@ -609,7 +609,7 @@ function openStudyEditor(kind, record) {
     collected: ["粘贴收录面经", "编辑收录面经"],
     question: ["新增题卡", "编辑题卡"]
   };
-  get("study-dialog-heading").textContent = titles[kind][Number(Boolean(record))];
+  get("study-dialog-heading").textContent = titles[kind][Number(Boolean(record?.id))];
   editorError.textContent = "";
   const isQuestion = kind === "question";
   const filter = get("interview-company").value;
@@ -676,16 +676,22 @@ editorForm.addEventListener("submit", (event) => {
       editorError.textContent = "请填写题目和参考答案要点。";
       return;
     }
-    const question = { id: record?.id || studyId("question"), title: values.title, category: values.category, ...fields };
+    const question = { ...record, id: record?.id || studyId("question"), title: values.title, category: values.category, ...fields };
     if (!savePersonalData({ ...state.personal, customQuestions: replaceStudyRecord(state.personal.customQuestions, question) })) {
       editorError.textContent = boardFeedback.textContent;
       return;
     }
     study.questionId = question.id;
-    if (!record || record.category !== question.category) {
+    if (!record?.id || record.category !== question.category || get("frontier").hidden === false) {
       study.category = question.category;
       get("question-search").value = "";
       get("question-mastery").value = "";
+    }
+    if (!get("frontier").hidden) {
+      study.pathId = "";
+      study.dueOnly = false;
+      study.selfTest = false;
+      selectMainTab("questions");
     }
     renderQuestions();
     focusTarget = get("question-title");
@@ -743,7 +749,9 @@ function validateStudyBackup({ interviews, customQuestions, questionPrefs }) {
   });
   const validQuestions = validRecords(customQuestions, (record) =>
     isRecord(record) && safeId(record.id, "question-") && questionCategories.includes(record.category) &&
-    allText(record, ["title", "answer", "followups"]) && record.title.trim() && record.answer.trim());
+    allText(record, ["title", "answer", "followups"]) && record.title.trim() && record.answer.trim() &&
+    (record.sources === undefined || Array.isArray(record.sources) && record.sources.every((source) =>
+      isRecord(source) && allText(source, ["label", "url"]) && Boolean(httpSource(source.url)))));
   const validPrefs = isRecord(questionPrefs) && Object.entries(questionPrefs).every(([id, prefs]) =>
     (safeId(id, "seed-") || safeId(id, "question-")) && isRecord(prefs) &&
     (prefs.mastery === undefined || masteryLevels.includes(prefs.mastery)) && (prefs.note === undefined || typeof prefs.note === "string") &&

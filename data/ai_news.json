@@ -1,607 +1,321 @@
 {
-  "generatedAt": "2026-12-10T16:18:43+00:00",
-  "windowDays": 60,
+  "generatedAt": "2026-12-11T04:34:48+00:00",
+  "windowDays": 14,
   "sourceErrors": [],
   "items": [
     {
-      "id": "github:huggingface/lerobot:tag:github.com,2008:Repository/748713144/v0.7.1",
-      "title": "Release v0.7.1",
+      "id": "paper:2612.17231",
+      "title": "Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents",
+      "url": "https://arxiv.org/abs/2612.17231",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "Agent 与工具",
+      "publishedAt": "2026-12-10T18:13:41+00:00",
+      "summary": "Tool-calling agents let language models act through external APIs and are now used in many assistants and automation pipelines. Existing works improve tool planning by adding a large reviewer model that checks every provisional call, or by structuring the problem with graphs and search-based methods. These approaches…",
+      "tldr": "对比结构化工具调用计划与轻量评审器，研究如何验证 Agent 的行动计划。",
+      "tags": [
+        "规划与验证",
+        "Tool Calling",
+        "SFT / LoRA"
+      ]
+    },
+    {
+      "id": "release:langchain-ai/langgraph:1.3.2",
+      "title": "langgraph · langgraph==1.3.2",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.2",
+      "source": "GitHub · langchain-ai/langgraph",
+      "kind": "开源发布",
+      "category": "Agent 与工具",
+      "publishedAt": "2026-12-10T17:48:10+00:00",
+      "summary": "feat(langgraph): wire TranscriptChannel into Pregel (#10097)；feat(langgraph): add TranscriptChannel (#10089)",
+      "tldr": "LangGraph 新增 TranscriptChannel 并接入 Pregel 执行框架。",
+      "tags": [
+        "状态管理"
+      ]
+    },
+    {
+      "id": "paper:2612.17024",
+      "title": "DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2612.17024",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-10T16:15:30+00:00",
+      "summary": "Vision-Language-Action (VLA) models have demonstrated strong capabilities in robotic manipulation, but ensuring safety while maintaining task performance remains challenging. Existing runtime safety filters typically enforce geometric constraints by minimizing deviations from nominal actions, yet lack explicit guidanc…",
+      "tldr": "研究聚焦视觉、语言与动作的联合建模。",
+      "tags": [
+        "VLA",
+        "具身策略"
+      ]
+    },
+    {
+      "id": "release:huggingface/lerobot:0.7.1",
+      "title": "lerobot · Release v0.7.1",
       "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
       "source": "GitHub · huggingface/lerobot",
       "kind": "开源发布",
       "category": "多模态与具身",
       "publishedAt": "2026-12-10T15:58:04+00:00",
-      "summary": "What's Changed chore(dependencies): Bump lerobot to 0.7.1 by @imstevenpmwork in #5269 fix(docker): resolve robosuite with RoboCasa's MuJoCo pin by @Maximellerbach in #5293 chore(dependencies): update uv.lock by @imstevenpmwork in #5271 docs: add RoboColosseum benchmark guide by @sangnt1552314 in #5274 feat(policies): sharded safetensors checkpoints in the transformers layout by @imstevenpmwork in #5306 fix(processor): refuse rename_map collisions instead of silently dropping a key by @CarolinePascal in #5316 fix(tests): checkpoint resolution molmoact2 by @imstevenpmwork in #5322 feat(policies): add Praxis-1 by @imstevenpmwork in #5321 docs(praxis): refresh stale statements; no internal path in the base fixture by @hzhang86 in #5325 feat(dataset): support storage options for remote Lance datasets by @yanghua in #4794 refactor(g1): clarify controller naming and fix stale exo joystick…"
+      "summary": "feat(policies): sharded safetensors checkpoints in the transformers layout by @imstevenpmwork in https://github.com/huggingface/lerobot/pull/5306；feat(policies): add Praxis-1 by @imstevenpmwork in https://github.com/huggingface/lerobot/pull/5321；feat(dataset): support storage options for remote Lance datasets by @yang…",
+      "tldr": "新增切分的 safetensors 检查点、Praxis-1 策略和远程 Lance 数据集配置。",
+      "tags": [
+        "模型检查点"
+      ]
     },
     {
-      "id": "github:langchain-ai/langgraph:tag:github.com,2008:Repository/676672661/1.3.1",
-      "title": "langgraph==1.3.1",
-      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.1",
-      "source": "GitHub · langchain-ai/langgraph",
-      "kind": "开源发布",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T01:28:12+00:00",
-      "summary": "Changes since 1.3.0 release(langgraph): 1.3.1 ( #10096 ) perf(langgraph): avoid copying already-stamped message writes ( #10080 ) perf(langgraph): maintain message ID index across supersteps ( #10071 ) test(langgraph): pin message id behavior on langchain-core 1.9 ( #10084 )"
-    },
-    {
-      "id": "github:langchain-ai/langgraph:tag:github.com,2008:Repository/676672661/sdk==0.4.15",
-      "title": "langgraph-sdk==0.4.15",
-      "url": "https://github.com/langchain-ai/langgraph/releases/tag/sdk%3D%3D0.4.15",
-      "source": "GitHub · langchain-ai/langgraph",
-      "kind": "开源发布",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:54:58+00:00",
-      "summary": "Changes since sdk==0.4.14 release(sdk-py): 0.4.15 ( #10095 ) release(langgraph): 1.3.0 ( #9994 ) chore(deps): bump langchain-core from 1.8.5 to 1.9.0 in /libs/sdk-py in the minor-and-patch group ( #10056 ) chore(deps): bump websockets from 16.1.1 to 17.4 in /libs/sdk-py in the major group ( #10062 ) chore(deps): bump the minor-and-patch group across 1 directory with 8 updates ( #9987 ) feat(sdk-py): type gap stream events ( #10017 ) docs(sdk-py): clarify what stream_resumable controls ( #10012 ) chore: remove obsolete Python 3.10 compatibility paths ( #9985 ) chore(sdk-py): drop Python 3.10 support ( #9979 ) chore(prebuilt): drop Python 3.10 support ( #9978 ) chore(langgraph): drop Python 3.10 support ( #9977 ) chore(cli): drop Python 3.10 support ( #9976 ) release(langgraph): 1.2.25 ( #9968 ) chore(deps): bump the minor-and-patch group across 1 directory with 8 updates ( #9533 )…"
-    },
-    {
-      "id": "hf:2611.41556",
-      "title": "Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers",
-      "url": "https://huggingface.co/papers/2611.41556",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Open LLMs are heavily remixed, so their lineages are difficult to trace. Existing weight-based model lineage measurements are restricted to models of the same size or tokenizers or do not properly handle model symmetries. Output-based lineage measurements cannot distinguish weight descent from distillation. We introduce Spanner (D), a weights-only pseudometric that projects attention and MLP invariants onto shared tokens and compares layer spans with Yanai's GCD. Spanner compares LLMs across architectures, tokenizers, and dimensions while ignoring symmetries such as residual stream rotation that do not change the models' outputs. We show that D is invariant to model symmetries, that D^2 is an effective measurement of cumulative learning rate on Pythia (R^2 = 0.98), and that D is competitive with or outperforms published baselines (0.991 AUROC on AWM, 0.889 on LLM Biometrics). We also…"
-    },
-    {
-      "id": "hf:2612.11711",
-      "title": "Action Decision Models for Computer Use",
-      "url": "https://huggingface.co/papers/2612.11711",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and actor improvement. A teacher uses privileged lookahead to compare short continuations of competing actions; a student learns these preferences from the current observation and interaction history alone. Across three web benchmarks, ADM-based decisions improve mean task success by over 5% with local browsers and 7.2%% under stealth browsers, including about 10%% on WebVoyager. Qwen3.5-9B SFT with ADM reaches 60.1%% success on OSWorld-Verified. A compact 4M-parameter head matches the 4B decoder's web success with about 40%% fewer system FLOPs. Reusing the preferences for actor learning improves success by 5.7%% through offline preference training and by up to 8% over outcome-only baselines in…"
-    },
-    {
-      "id": "hf:2612.11940",
-      "title": "Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?",
-      "url": "https://huggingface.co/papers/2612.11940",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Temporal video benchmarks are meant to reward models that watch the video. We show that, to a large degree, they reward two statistics of the annotations instead: how long the annotated moments last, and how evenly event boundaries are spaced. A predictor that never reads a frame (returning the whole video, a fixed window, or a regular grid of boundaries) earns 79% of the best published score on the median of nine main grounding benchmarks (47% across all 15 with a published comparison), is at or above most published video LLMs on six of nine, and ties a strong supervised boundary detector on Avg F1. In our own runs, three of eight open video LLMs score below predicting the whole video on ActivityNet Captions, and in an exploratory control two frontier models are only 3 to 4 points above it, although shuffling their frames costs them 12 to 19. The labels also decide which models rank…"
-    },
-    {
-      "id": "hf:2612.13385",
-      "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
-      "url": "https://huggingface.co/papers/2612.13385",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Looped language models execute a block of layers more than once with shared weights, which adds computational depth without adding parameters. Controlled studies have so far stopped at tens of billions of parameters. We scale looping to a 700B-parameter mixture-of-experts (MoE) language model built on the HySparse2 architecture: we add a second pass over a 22-layer block of its self-decoder, fine-tune on agentic trajectories, and compare three loops with the unlooped model and depth upcycling, which gives the second pass its own copy of the block. The best of the three, the expert-tied loop, shares only the experts between its two passes; we call HySparse2 with this loop MiMiMo. At this scale, looping is parameter-efficient: this loop adds 0.74% to the parameter count, yet ends with the lowest validation and held-out losses of all models and matches depth upcycling, which adds 38%, on…"
-    },
-    {
-      "id": "hf:2612.14607",
-      "title": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
-      "url": "https://huggingface.co/papers/2612.14607",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy graphics pipelines, creating a visual concurrency wall: opening photorealistic cameras collapses single-GPU concurrency to ~1,000 worlds and stalls online training on headless compute clusters. We present SpatialRT, a standalone pure-CUDA rendering engine that completely decouples physics from visual rendering, paired with SpatialWorld, a city-scale interactive world connecting streets and airspace to enterable two-story interiors. SpatialRT compiles static geometry and global illumination in seconds into one shared O(1) GPU scene cache, fusing it in CUDA registers by metric depth with dynamic robots, objects, and peer agents stepped by any physics backend. Compatible…"
-    },
-    {
-      "id": "hf:2611.37825",
-      "title": "Edit the Shoot, Not the Shot: Aesthetic Portrait Reshooting with Video Action Simulators",
-      "url": "https://huggingface.co/papers/2611.37825",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Aesthetic portrait reshooting aims to improve portrait aesthetics through adjustments available during a photoshoot, including camera control, pose, expression, and lighting. Existing image editors can produce appealing outputs without realizing the requested photographic changes, and their single-image outputs make the extent of each adjustment hard to control. We propose SimShoot, a framework that edits the shoot rather than the shot by decoupling which adjustment to make from how far to execute it. A vision-language planner proposes one photographic action at a time; a video diffusion model, adapted as an action simulator, generates it as a gradual transition whose frames expose increasing extents; and a vision-language selector keeps the most suitable frame or rejects the action, informing the next round of planning in a closed loop. To ensure faithful and isolated action execution,…"
-    },
-    {
-      "id": "hf:2611.37830",
-      "title": "Metric-VLA: Closing the Loop Between 3D Object Pose and Action",
-      "url": "https://huggingface.co/papers/2611.37830",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Vision-language-action (VLA) policies learn diverse manipulation skills from large-scale, task-oriented datasets, yet often struggle with metric instructions such as \"move the bottle 10 cm to the right\". Following these commands requires tracking the object's motion and determining how much remains to reach the target, quantities that current VLAs typically leave implicit. We present Metric-VLA, which closes the loop directly between 3D object pose and action. A goal reasoner combines visual grounding with geometric composition to translate the instruction into a 3D object goal pose. Two continuous pose tokens provide the action expert with the current pose of the commanded object and its remaining residual to the goal. After each action chunk, a CAD-free tracker fuses visual tracks with gripper kinematics to update the object pose and goal residual. The consequence of acting becomes…"
-    },
-    {
-      "id": "hf:2612.14592",
-      "title": "ReDefiNER: Rule-Defined Named Entity Recognition",
-      "url": "https://huggingface.co/papers/2612.14592",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "In real-world entity extraction, the entity types, the span boundaries and the way overlapping types are resolved differ from one application to another, and they keep changing as the requirements change. In this work, we present ReDefiNER, a 0.8B-parameter non-generative model which extracts and labels exact character spans as per a plain-English rulebook consisting of entity types with one-line descriptions, numbered rules, precedence rules and exclusions. A Qwen3.5-0.8B backbone encodes the rulebook once, with a marker after the section of each type, and its states are reused for all subsequent texts. Each input text is given twice, so that under causal attention the second copy has seen the complete text; a span head scores all spans of up to 16 tokens in this copy, and a label head matches every span with the marker states. The rulebook can be edited at inference time without…"
-    },
-    {
-      "id": "hf:2611.37241",
-      "title": "Scene-Graph Steering for Video Diffusion Models",
-      "url": "https://huggingface.co/papers/2611.37241",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Text-to-video diffusion models can generate remarkable videos, but still struggle when prompts involve multiple relations between objects, often missing or misplacing some of them. Existing approaches tackle this problem using box-based guidance to enforce the desired relations. However, this requires defining the scene layout in advance, manually or using an LLM, for every prompt. This makes the process impractical when scaling to more complex scenes, as it relies on a fixed layout that does not account for what the generator actually produces. We address these limitations by introducing GraphSteer, a plug-and-play method that uses scene graphs to guide generation towards satisfying multiple relations, without requiring any predefined layout. GraphSteer represents the prompt as a scene graph, whose nodes are objects and whose edges describe their spatial relations. We design a Graph…"
-    },
-    {
-      "id": "hf:2612.15336",
-      "title": "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity",
-      "url": "https://huggingface.co/papers/2612.15336",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Weight pruning provides an effective means of deploying vision-language models (VLMs) under resource constraints. However, existing methods typically rely on a fixed calibration dataset and a shared multimodal forward stream across heterogeneous modules, leaving the optimization potential of calibration data largely unexplored. In this work, we present the first systematic study of this overlooked design space and explore two fundamental questions: what calibration data should be used, and how should it be used across heterogeneous VLM modules? Specifically, across five VLM backbones spanning frozen and multimodally adapted language models, representative pruning families, and four evaluation benchmarks, we establish three key findings. First, task matching is an unreliable calibration-source heuristic. Input-representation proximity to the evaluation data does not predict post-pruning…"
-    },
-    {
-      "id": "hf:2612.13810",
-      "title": "Hy-Embodied-Apexio-1.0: Always-On Perceptual Embodied X-agent for Interactive Operations",
-      "url": "https://huggingface.co/papers/2612.13810",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Autonomous robots operating continuously in open environments must organize behavior around extrinsic and intrinsic goals, deciding when to act, wait, or re-plan. This requires an uninterrupted perception-action loop balancing cognitive capability, responsiveness, and compute cost, avoiding per-step deliberation and fixed schedules that waste idle calls or miss critical events. We present Hy-Embodied-Apexio-1.0, a stratified embodied architecture decoupling an on-demand cognition tier from an always-on perception-action (PerAction) core via top-down delegation and bottom-up escalation. Cognition-Sys2 handles deliberative planning for complex tasks and escalated events, while Cognition-Sys1 grounds routine requests and subgoals in the current scene as goal tokens cached outside the control loop. PerAction unifies three experts in a latent Mixture-of-Transformers (MoT) backbone: a…"
-    },
-    {
-      "id": "hf:2612.11425",
-      "title": "Code2LiveDeck: Agentic Generation of Dynamic Presentations",
-      "url": "https://huggingface.co/papers/2612.11425",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Existing presentation generation systems focus on static slide appearance, overlooking the animations and interactions of live presentations. While recent code-to-video agents use executable programs to create dynamic visuals, they produce non-interactive videos rather than decks that speakers and audiences can control live. We introduce Code2LiveDeck for live HTML presentation generation, transforming natural language requests into self-contained, browser-executable decks satisfying both visual and runtime behavioral requirements. However, frontier models often omit requested runtime behaviors in their initial outputs, while authoring trajectories that capture inspection and revision with browser feedback remain scarce. We propose LiveDeck, an agentic framework that collects complete authoring trajectories with browser feedback to build LiveDeck-SFT-8k. These trajectories enable…"
-    },
-    {
-      "id": "hf:2612.13801",
-      "title": "MiniMax Code: Harness Engineering for Agent Efficiency",
-      "url": "https://huggingface.co/papers/2612.13801",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Agent harnesses are often dismissed as thin wrappers around a model, yet running the same M4 checkpoint across eight mainstream coding harnesses on 230 tasks shows that while top-tier scores converge, per-task token cost varies nearly threefold. Because an agent that saves compute by exhausting its user merely shifts the bill into a human attention tax, we formulate whole-system efficiency -- accepted work per unit of scarce resource under a non-inferiority quality gate -- across three human-centered layers: Token Efficiency (eliminating quadratic context re-reading), Attention Efficiency (freeing developers from multi-window supervision via asymmetric model coordination), and Leverage Efficiency (packaging proven workflows into reusable skills, plugins, and Mini Apps that compound across tasks). Engineered across all three layers, MiniMax Code stands on the Pareto frontier -- matching…"
-    },
-    {
-      "id": "hf:2612.09588",
-      "title": "MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving",
-      "url": "https://huggingface.co/papers/2612.09588",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Sparse attention makes long-context LLM inference tractable, yet multi-turn agent workflows still accumulate massive KV histories across tool calls and reasoning turns. With relevant blocks shifting dynamically across steps, retaining the full KV state remains essential, quickly exhausting GPU HBM and costly host DRAM. Offloading cold KV to a disaggregated SSD pool offers scalable, low-cost capacity, but incurs long cross-node read latency. As existing sparse-attention offloading systems treat the model as a black box, they lose the opportunity to hide this latency behind inference computation. We present MFlashKV, a model-storage co-design for serving sparse attention from an HBM-SSD hierarchy, saving the cost of additional host DRAM. Its key insight is to make KV selection timing a model design choice. Specifically, a trained 2-layer lookahead produces the actual selections that…"
-    },
-    {
-      "id": "hf:2612.14375",
-      "title": "A^2-R1: Aesthetics Censorship Circumvention via Reinforcement Learning",
-      "url": "https://huggingface.co/papers/2612.14375",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Text-to-image (T2I) models tuned for mainstream beauty often block users from making raw or ``ugly'' (anti-aesthetic) images, a form of aesthetic censorship. Existing fixes need negative prompts or model edits, which many APIs and distilled models do not support. We build ACC-Bench (17 anti-aesthetic dimensions) and A^2-R1, a prompt rewriter trained with reinforcement learning (DAPO) to turn user requests into positive-only prompts for a frozen generator. On Z-Image-Turbo, A^2-R1 gets the highest dimension score (4.124) and lowest HPSv3 (7.898), beating base rewriters and fixed negative guidance (NAG) on anti-aesthetic strength; pairing it with NAG brings further gains where supported. It also generalizes to unseen styles, transfers across generators to varying degrees, and does not spontaneously generate unsafe images."
-    },
-    {
-      "id": "hf:2609.27461",
-      "title": "Invisible in Space, Visible in Time: Motion Vision CAPTCHA against GUI Agents",
-      "url": "https://huggingface.co/papers/2609.27461",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Most existing visual CAPTCHAs remain spatially solvable: the required information is exposed by static appearance, local structure, and interface state. This assumption is weakened by advances in multimodal large language models (MLLMs) and Graphical User Interface (GUI) agents, which exhibit strong visual perception, reasoning, and browser interaction capabilities. We propose Motion Vision CAPTCHA (MVCAP), a hierarchical motion-based CAPTCHA framework in which target semantics are instantiated as motion-defined foreground structures and become recoverable only through temporal segregation from a dynamically evolving background. Built on this shared principle, MVCAP is instantiated in three perceptually progressive levels: coherent motion, structural motion, and biological motion. To evaluate this framework, we introduce MVCAP-Bench, a browser-based benchmark with 600 live CAPTCHA…"
-    },
-    {
-      "id": "hf:2612.14415",
-      "title": "ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA",
-      "url": "https://huggingface.co/papers/2612.14415",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "KV-cache eviction and prompt compression decide what a long-context model keeps by scoring tokens, chunks, or heads one at a time. Multi-hop questions break that assumption: the answer needs every link of an evidence chain. On MuSiQue, SnapKV keeps 90.5% of gold-evidence tokens across its caches yet answers at 14.3 F1: no cache holds a complete chain. ProofKV reads a document once into a reusable evidence index, composes evidence chains for each question with a small scorer, and prefills the decoder only over the chains that fit a KV-byte budget. On a held-out MuSiQue test (n=500), 46.0% of questions keep a complete gold chain at 512 tokens, against 27.0% when the same scorer ranks spans independently. On five structured-evidence QA tasks with two decoders and exact 128/256/512-token caps, ProofKV is the best compact method in every cell: +13.32 F1 over same-scorer independent ranking…"
-    },
-    {
-      "id": "hf:2612.10052",
-      "title": "Training at Long Context via an Adaptive-Size Refreshable Memory",
-      "url": "https://huggingface.co/papers/2612.10052",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Memory in Transformers is passively retained: key-value pairs grow linearly with context, dominating peak memory and latency in training and inference. Human and chip memory, by contrast, survives only when actively refreshed. Existing methods either re-assess the whole memory at every step, which does not scale, or evict tokens regardless of future information. We propose Refreshable Memory (RefMem): every key-value pair is re-assessed against the latest query, per layer and head, each time it crosses a window boundary. This turns the KV cache into an adaptive-size recurrent state, with a policy learnt first by self-distillation and then from task rewards, under a penalty enforcing sub-linear memory growth. The same recurrence applies in training: sequences are processed chunk by chunk and the compressed memory is carried across them, while the gradient flows throughout the sequence.…"
-    },
-    {
-      "id": "hf:2612.15467",
-      "title": "MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design",
-      "url": "https://huggingface.co/papers/2612.15467",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Recurrent computation in latent space has emerged as an efficient and promising paradigm for solving complex and logic-intensive tasks. Recent looped architectures realize this paradigm by recurrently applying the same stack of Transformer layers before generating each token, decoupling the amount of computation from the number of parameters. We observe that varying recurrence depth offers a range of accuracy-latency trade-offs, creating an opportunity to accommodate requests with diverse compute budgets. Exploiting this flexibility requires improving both model quality at target recurrence depths and system efficiency when serving requests with heterogeneous compute budgets. This paper presents MixLoop, a system for mixed-depth serving of looped language models (LoopLMs) that efficiently serves requests with heterogeneous, user-specified compute budgets. At its core is a depth-specific…"
-    },
-    {
-      "id": "hf:2612.07627",
-      "title": "MaskWM: Object-Centric World Modeling via Mask-Derived Geometry",
-      "url": "https://huggingface.co/papers/2612.07627",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "A key question in visual world modeling is how to represent objects to predict their motion and interactions. Many object-centric world models encode geometry implicitly in learned slots or estimate explicit geometric attributes with learned encoders. We introduce MaskWM, an object-centric world model that constructs one state for each tracked object from the masks of a frozen segmentation model. Each state combines explicit 5D geometry computed from the moments of the object's mask, capturing center, size, orientation, and elongation, with appearance features pooled within the same mask from a frozen visual encoder. A causal tracker maintains object correspondence across frames, and a Transformer-based dynamics predictor, trained without image reconstruction, autoregressively forecasts per-step changes in geometry and appearance. Compared with the evaluated object-centric world models,…"
-    },
-    {
-      "id": "hf:2612.12549",
-      "title": "WaDi: Weight Direction-aware Distillation for Few-step Visual Generation",
-      "url": "https://huggingface.co/papers/2612.12549",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Despite the impressive performance of diffusion models in image and video generation, their slow inference limits practical deployment. Recent works accelerate inference by distilling multi-step diffusion into one- or few-step generators. To better understand the distillation mechanism, we analyze U-Net/DiT weight changes between one-step image generators and their multi-step teacher counterparts. Our analysis reveals that changes in weight direction far exceed those in weight norm and exhibit a low-rank structure, suggesting that direction is a key factor in distillation. We further observe similar direction-dominated weight changes in few-step video distillation. Motivated by this insight, we propose the Low-rank Rotation of weight Direction (LoRaD), a parameter-efficient adapter tailored to diffusion distillation. LoRaD models these structured directional changes with learnable…"
-    },
-    {
-      "id": "hf:2612.03679",
-      "title": "LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training",
-      "url": "https://huggingface.co/papers/2612.03679",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Effective context compression for Retrieval-Augmented Generation (RAG) requires a careful balance among three competing objectives: preserving evidence for accurate answer generation, achieving substantial context reduction, and minimizing latency introduced by the compression process. However, existing approaches struggle to harmonize these aspects, relying either on heuristic supervision or on large language models (LLMs), which fail to serve sufficient compression and incur considerable latency overhead. In this paper, we introduce LEAN, a lightweight, goal-aligned context compression framework that optimizes this triad of objectives through a tailored reward design and document-level inference. LEAN undergoes supervised warm-up to establish an evidence-aware policy and achieves a favorable balance through goal-aligned reinforcement learning, which employs answer quality and…"
-    },
-    {
-      "id": "hf:2612.15485",
-      "title": "DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion",
-      "url": "https://huggingface.co/papers/2612.15485",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Distractor-free 3D reconstruction aims to recover static scenes from casually captured images, where transient objects, or distractors, cause occlusions. Existing approaches filter out distractors, either as outliers during per-scene optimization, which requires dense captures, or as low-confidence regions in feed-forward 3D foundation models. Such filtering, however, only removes distractors without recovering the static content they occlude, leaving holes in the reconstruction. We present DiFF3R, a feed-forward framework that approaches distractor-free reconstruction as a completion task, performed directly in the representation space of a 3D foundation model. Our key insight is that this space inherently supports both identifying the distractor-corrupted tokens and retrieving the occluded content from other views. DiFF3R learns a flow-matching model that transports the features of…"
-    },
-    {
-      "id": "hf:2612.13254",
-      "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
-      "url": "https://huggingface.co/papers/2612.13254",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Coding agents are increasingly expected to build software from scratch, working from a natural language description of the program and making every design decision themselves. A benchmark in this setting should leave the design to the agent and use unit tests to check the correctness of the code. Existing benchmarks for code generation at the repository level include the module layout or the function signature and types in the input document, or check the correctness of a submission against a reference solution. We introduce Spec2Repo to evaluate the ability of language models to generate code for a software repository across 150 tasks in five programming languages from a behavioral specification and an empty workspace. The test suite contains a total of 16,597 test cases to verify the correctness of a submission through the declared public interface alone, checking requirements…"
-    },
-    {
-      "id": "hf:2612.14234",
-      "title": "Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back",
-      "url": "https://huggingface.co/papers/2612.14234",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Vision-language-action (VLA) policies follow instructions reliably on training scenes. However, given a new instruction in a familiar scene, a frozen policy often starts toward the named object and drifts back to the side its training prior prefers in closed loop. On two mugs differing only in color, π_{0.5} aims its first action at the named mug on every start, yet picks it in only half of episodes, failing on the same side as visual feedback overwhelms the language cue. Probing nine VLA families, we find two regimes: instruction-infused (Type A) models carry language features into the image keys and values read by the action expert, while text-confined (Type B) models do not. In Type A models like π_{0.5}, this visual cue is too weak to resist the prior. Leveraging this property, instruction write-back amplifies the differential signal in image keys and values attended by the action…"
-    },
-    {
-      "id": "hf:2612.14355",
-      "title": "Bind-and-Reconstruct Post-Training for VLA In-Context Learning",
-      "url": "https://huggingface.co/papers/2612.14355",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Vision-Language-Action (VLA) policies are fine-tuned to perform new tasks. However, fine-tuning for each newly encountered task incurs cumulative computational costs and task execution delays. Recent approaches thus enable In-Context Learning (ICL) in VLA policies through post-training, since pretrained VLA policies do not readily support ICL. Yet these approaches do not fully utilize demonstration information given as context, limiting task adaptation. To address this, we propose BRIDGE (Binding and Reconstruction for In-context Demonstration-Guided Execution), a post-training recipe that enhances the use of multimodal information in demonstrations by (1) binding action tokens to observation and instruction tokens within each demonstration to better capture their mappings and (2) reconstructing demonstration actions to encourage the use of demonstration information when predicting…"
-    },
-    {
-      "id": "hf:2612.14240",
-      "title": "SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale",
-      "url": "https://huggingface.co/papers/2612.14240",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Pixel-level abilities let a multimodal large language model (MLLM) perceive and refer to image regions. SAMTok shows that two discrete tokens can represent an object, enabling an unchanged MLLM to learn region understanding and mask generation through next-token prediction. However, its tokenizer requires mask inputs, its training data provide limited dense grounded descriptions, and balancing region understanding with mask generation remains challenging. We present SAMTok-v2 with four significant improvements: (1) A flexible-prompt object tokenizer maps point, box, and mask prompts to a shared two-token representation. (2) DenseWorld-v2 annotates 11.2M SA-1B images with object masks and dense captions linked through phrase-to-object associations. We use these interleaved text and object tokens for mid-training with general VQA replay. (3) Post-training constructs experts for…"
-    },
-    {
-      "id": "hf:2612.06803",
-      "title": "Learning Variable Length Visual Tokens for Efficient Vision Language Models",
-      "url": "https://huggingface.co/papers/2612.06803",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Image tokens account for much of the compute cost of vision language models (VLMs), particularly at high resolution. Prior research has sought to reduce this cost by pruning tokens deemed redundant or uninformative, primarily through training-free approaches focusing on general visual understanding tasks. In this work, we show that these approaches incur substantial accuracy losses on text-rich images, where they are outperformed by a simple finetuning strategy that pools consecutive fixed-size groups of image tokens. However, fixed pooling is fundamentally limited in that it compresses all regions uniformly, despite differences in the amount of information they might contain. We introduce VLVLM, a training-based approach that dynamically chunks image tokens using a lightweight boundary predictor. At 4x compression (i.e., using only 25% of the original image tokens), VLVLM retains 89%…"
-    },
-    {
-      "id": "hf:2612.14085",
-      "title": "ReCAST: Long-Horizon Multi-Turn Image Editing via Sequential Resampling",
-      "url": "https://huggingface.co/papers/2612.14085",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Multi-turn image editing requires each new edit to follow its instruction while preserving earlier modifications and unrelated image content. However, unintended changes can accumulate as models repeatedly edit their own outputs, leading to progressive visual drift over long editing sequences. We introduce ReCAST, which combines high-fidelity multi-turn editing trajectories with sequential resampling to address this challenge. We construct a dataset of up to 10-turn editing trajectories from real-world images, combining pixel-preserving local edits with quality-verified global transformations across general-purpose and goal-oriented tasks to provide reliable reference supervision. We then propose a supervised training strategy that sequentially resamples reference latents, conditioned on the original image, previously resampled state, and the corresponding editing instruction, exposing…"
-    },
-    {
-      "id": "hf:2612.13820",
-      "title": "PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?",
-      "url": "https://huggingface.co/papers/2612.13820",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Vision-language models (VLMs) are increasingly used to infer human states from video. These states show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical exertion. Yet existing human-centric benchmarks focus on facial cues, leaving VLMs' ability to perceive the full range of human states untested. We introduce PsyPhys-Bench, a systematic evaluation of both kinds of cues: 10,110 test items from 21 public datasets that cover six facial and physiological signals, with physiological labels from contact sensors, and three states that depend on these signals. Across 31 VLMs, emotion and eye state are recognized well above chance and gaze partly, but physiological estimates do not follow the contact sensors (r leq 0.17), regardless of model size or thinking mode. States follow the same split: driver attention, which depends on gaze, is…"
-    },
-    {
-      "id": "hf:2612.14021",
-      "title": "RobotDLSS: Sim-to-Real Rendering from Reference Images",
-      "url": "https://huggingface.co/papers/2612.14021",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Simulation is fundamental to scaling robot learning, yet images rendered in simulation differ significantly from real images. This visual sim-to-real gap limits the use of simulated data. No standardized sim-to-real rendering technique yet exists for robotics. Existing methods generalize poorly beyond specific scenarios, have weak geometric consistency, and lack flexibility across robotics applications. We present RobotDLSS, a one-step diffusion renderer inspired by DLSS for video games. Given simulated images and a few reference real images of target scenes and objects, RobotDLSS synthesizes photorealistic, pixel-aligned video frames grounded in the references. RobotDLSS outperforms existing image-editing, video-generation, and neural-rendering methods on image quality for static and moving cameras over diverse robots, while running at 14.5 FPS on a single H100. We demonstrate two…"
-    },
-    {
-      "id": "hf:2612.14317",
-      "title": "Easy to Reconstruct, Hard to Generate: Measuring the Writability of Speech Generation Targets",
-      "url": "https://huggingface.co/papers/2612.14317",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "Speech generators are usually built on representations chosen for how faithfully they reconstruct audio: acoustic codec tokens or semantic speech tokens. We argue for a second criterion: how close a generator trained under a fixed budget gets to the representation's own reconstruction reference, which we call writability. We train the same 350M autoregressive talker, with the same data, architecture, steps and audio exposure, to write ten targets. With reconstruction references within 0.4 CER points, the writability gap on long Chinese and English replies is +0.4-0.8 points for the audio encoder space of a speech LLM (before or after its projector), +1.9 for semantic S3 tokens at a matching frame rate, and +2.9 for codec tokens, across two training seeds. Discreteness accounts for a large part of the codec's gap: regressing the continuous latent of the same codec, rendered by the same…"
-    },
-    {
-      "id": "hf:2612.12528",
-      "title": "Exploring Visual Representations for World-Action Models",
-      "url": "https://huggingface.co/papers/2612.12528",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T00:00:00+00:00",
-      "summary": "In this paper, we study which visual representation a world-action model should use as its state, the space in which it predicts how a scene evolves and which actions to take. Specifically, we conduct a controlled study (VR4WAM) that varies only this space and trains more than 100 world-action models of the same architecture from scratch. We first compare single spaces, two reconstruction latents from video and image generators and four representation latents from pretrained encoders, and evaluate each in and out of domain: representation latents provide a better state, predominantly out of domain. We then study how to couple a representation latent with a second space, through aligning or input couplings: the second space helps when it serves as a training target rather than as an input, and as a target it lets the model attain the strengths of both spaces. These findings yield a…"
-    },
-    {
-      "id": "arxiv:2612.15449v1",
-      "title": "Time-Domain Similarity Search on a Reconfigurable CAM with Latch-Based Top-1 and Fixed-Radius Selection",
-      "url": "https://arxiv.org/abs/2612.15449v1",
+      "id": "paper:2612.16918",
+      "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
+      "url": "https://arxiv.org/abs/2612.16918",
       "source": "arXiv",
       "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-09T18:43:20+00:00",
-      "summary": "Similarity search includes pairwise distance computation followed by top candidate selection, is critical in any classification tasks spanning classical machine learning to advanced large language model. In this work, we present an energy efficient, fast and scalable time-domain similarity search engine with three contributions. First, a reconfigurable chunk interconnect supports variable vector dimensions with multiple connection configurations, reducing transmission-gate count by 79.2% versus all-to-all connection for 16 CAM chunks with 4 max connection per row. Second, a top-1 selection circuit operates directly on time-domain distances, using triggered level-sensitive latches that require fewer transistors than edge-triggered latches and provide a tunable latching window. Third, a counter-controlled latching window enables fixed-radius search, retrieving all neighbors within a…"
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-10T15:22:19+00:00",
+      "summary": "Vision-language-action (VLA) models are promising for general-purpose robotic manipulation, but their reliance on large-scale teleoperated trajectories limits scalability. We propose \\textbf{MiDiVLA}, a framework for learning latent actions from unlabeled Internet videos through multi-scale decoupled dynamics modeling…",
+      "tldr": "从互联网视频学习多尺度解耦潜在动作，用于 VLA 预训练。",
+      "tags": [
+        "动作表示",
+        "VLA",
+        "具身策略",
+        "量化"
+      ]
     },
     {
-      "id": "arxiv:2612.15445v1",
-      "title": "Training LLMs to Guide Research by Studying AI Research Papers",
-      "url": "https://arxiv.org/abs/2612.15445v1",
+      "id": "paper:2612.16742",
+      "title": "When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation",
+      "url": "https://arxiv.org/abs/2612.16742",
       "source": "arXiv",
       "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T18:40:59+00:00",
-      "summary": "Training language models to make progress on open-ended research problems is difficult because useful feedback is hard to predictably attribute to individual research decisions, such as proposing an idea, developing a method, or designing an experiment. Directly specifying rewards for such intermediate decisions can also become overly prescriptive, narrowing what counts as a promising strategy to make progress. In AI research, even obtaining sufficient reliable, not noisy feedback is quite expensive. We introduce PESTO, or \"Paper-Extracted Surrogate Task Optimization\", an approach for improving a model's ability to provide research guidance by learning from focused research tasks from scientific papers. We decompose papers into connected decisions such as identifying literature gaps, proposing methods, designing experiments, and interpreting results, and turn them into shorter-horizon…"
+      "category": "Agent 与工具",
+      "publishedAt": "2026-12-10T13:19:36+00:00",
+      "summary": "In industrial post-training, evaluation scores directly govern operational decisions: whether to collect data, revise a recipe, or deploy a checkpoint. We analyze four recurring measurement failure modes in a production multi-document audit agent and its post-training stack, where initial conclusions reversed once the…",
+      "tldr": "研究评分标准、采样与评测模型的变化如何影响后训练和 Agent 的测量结果。",
+      "tags": [
+        "评测可靠性",
+        "Agent 评测",
+        "后训练",
+        "Tool Calling"
+      ]
     },
     {
-      "id": "arxiv:2612.15419v1",
-      "title": "When English Says Only \"You\": Script and Social Register in LLM Generation",
-      "url": "https://arxiv.org/abs/2612.15419v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-09T18:22:03+00:00",
-      "summary": "Does requesting Latin-script romanization change the address register an LLM chooses when translating English \"you\"? We test eight models from five vendors on seven languages, with 242 message frames in three social contexts. Under the tested prompts, judges label romanized output as more familiar in every language; the instruction's friend cue may contribute. Judge-derived sensitivity does not detectably decrease in Telugu or Kannada (Telugu is exploratory), and increases in Hindi under both LLM judges. The predicted ordering by romanized volume reverses under the primary judge only. Urdu moves like Hindi; Russian loses sensitivity, mostly through one or two models. Bengali and Japanese estimates depend on judge coding. Hypotheses were preregistered; analysis deviations are disclosed. All effects are judge-derived. Partial post-review human analyses do not replace submitted results:…"
-    },
-    {
-      "id": "arxiv:2612.15417v1",
-      "title": "A Spatially Structured Field-to-LLM Interface for Scientific Numerical Reasoning",
-      "url": "https://arxiv.org/abs/2612.15417v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-09T18:19:53+00:00",
-      "summary": "Numerical simulations represent physical quantities as spatial fields, whose analysis often requires retrieving values and comparing different locations or regions. Large language models (LLMs) offer a natural-language interface for such queries, but connecting their token-based computation to numerical fields requires preserving both scalar values and spatial relationships. We introduce a spatially structured interface that enables a frozen LLM to answer natural-language questions about single-variable, two-dimensional numerical fields. The interface partitions each field into rectangular blocks and represents each block with paired contextual and numerical features. A field encoder and spatial adapter capture spatial context, while a numerical encoder embeds the scalar values within each block. Through gated cross-attention, the LLM uses contextual features to locate relevant spatial…"
-    },
-    {
-      "id": "arxiv:2612.15402v1",
-      "title": "MAPP: Cross-Lingual Transfer through Representation Alignment with Performance-Gap Probing",
-      "url": "https://arxiv.org/abs/2612.15402v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-09T18:11:18+00:00",
-      "summary": "Cross-lingual representation alignment aims to improve large language model (LLM) performance in low-resource languages by encoding semantically equivalent inputs similarly across languages. This approach is motivated by the observed correlation between performance gaps relative to English and differences in middle-layer representations. Common alignment objectives, such as distance-based and contrastive losses, reward complete match between the representations of parallel sentences without explicitly distinguishing task-relevant differences from language identity. In a controlled steering experiment where we decompose cross-lingual representation differences into language and performance components, we find that steering along the full representation difference not only erodes output-language identity, but also yields smaller performance gains compared to steering along the estimated…"
-    },
-    {
-      "id": "arxiv:2612.15396v1",
-      "title": "SwitchXL-Think - Pick Any Language of Thought: A Cold-Start Recipe for Switchable Reasoning Languages in LLMs",
-      "url": "https://arxiv.org/abs/2612.15396v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T18:06:55+00:00",
-      "summary": "Chain-of-thought (CoT) reasoning in large language models is overwhelmingly produced in English, regardless of the user's language, leaving non-English speakers unable to follow or audit the model's thinking. We present, to the best of our knowledge, the first recipe that yields a cold-start model in which the reasoning language is a per-request controllable parameter at inference time. We show that very little is needed: we sample ${\\sim}$4,000 unique prompts from the parallel ReasonXL corpus (5 languages), expand them into all 25 combinations of five prompt ${\\times}$ five reasoning languages (${\\sim}$100 K examples), and fine-tune SmolLM3-3B and OpenThinker3-7B. At inference time, a modified chat template selects the reasoning language by appending a language tag inside the thinking block. On WildChat prompts machine-translated into eight languages, including three (Catalan, Basque,…"
-    },
-    {
-      "id": "arxiv:2612.15384v1",
-      "title": "How Trustworthy Are Partial Spoof Detectors? A Cross-Domain Operational Audit for Speaker Recognition",
-      "url": "https://arxiv.org/abs/2612.15384v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-09T17:54:42+00:00",
-      "summary": "Partial spoof detection is harder than full-utterance detection because only a small part of the signal is manipulated. At the same time, the rest stays bonafide, so a detector needs to decide both whether an utterance is manipulated and where it happens. Existing systems do well on PartialSpoof, but newer datasets use more realistic attacks (LLM-guided word replacement, modern multilingual TTS, neural speech editing), so it is unclear whether cues learned from older attacks still transfer or whether different architectures fail in different ways. We audit three representative localization detectors, MRM, BAM, and CFPRF, across PartialSpoof, LlamaPartialSpoof, PartialEdit, and the English subset of HQ-MPSD, with thresholds calibrated in-domain and applied without target-domain recalibration. Detectors that perform well on PartialSpoof degrade sharply once the attack distribution…"
-    },
-    {
-      "id": "arxiv:2612.15369v1",
-      "title": "Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups",
-      "url": "https://arxiv.org/abs/2612.15369v1",
+      "id": "paper:2612.16674",
+      "title": "Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books",
+      "url": "https://arxiv.org/abs/2612.16674",
       "source": "arXiv",
       "kind": "研究论文",
       "category": "RSI",
-      "publishedAt": "2026-12-09T17:46:54+00:00",
-      "summary": "Recursive collective intelligence (RCI) is the collective counterpart of recursive self-improvement: a group of large language model (LLM) agents is trained on its own verified discussions, generation after generation, and its accuracy on tasks with distributed information rises without answer labels. We ask what such a multi-agent system learns. We rebuild the RCI chain of He et al. (2026) with a 4B model and low-rank adapters on one consumer GPU, run four generations in two independent lineages, and write group accuracy as a sum over the number of private facts available to an agent. The distribution of available facts measures sharing, accuracy at a given number of facts measures reasoning, and 7,326 runs let us measure both. (1) Sharing improves in every generation: the share of runs with every private fact stated rises from 0 to about 0.86, while accuracy reaches 0.80 after one…"
+      "publishedAt": "2026-12-10T12:46:28+00:00",
+      "summary": "Recursive Self-Improvement (RSI) seeks agents that rewrite their own code so that task gains strengthen future self-improvement. Standard evaluations track final task accuracy alone, leaving open whether an improved agent becomes better at improving itself. Auditing HyperAgents (DGM-H) on IMO-GradingBench under same-s…",
+      "tldr": "研究 Agent 自我改进过程中的能力退化及其评测问题。",
+      "tags": [
+        "回归评测",
+        "RSI"
+      ]
     },
     {
-      "id": "arxiv:2612.15351v1",
-      "title": "Efficient Real-World RL Post-Training in OOD Environments",
-      "url": "https://arxiv.org/abs/2612.15351v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T17:36:19+00:00",
-      "summary": "Pretrained robot policies, such as Vision-Language-Action (VLA) models, can fail after supervised fine-tuning (SFT) when the task setup changes, especially on contact-rich tasks. Real-world reinforcement learning (RL) is widely used to adapt such policies, but when the SFT policy rarely succeeds in the target environment, existing real-world RL methods become inefficient and can fail to improve the policy. We study real-world RL in such out-of-distribution (OOD) target environments. Unlike most real-world RL methods, we collect no additional demonstrations in the OOD target environment, and instead reuse the demonstrations already collected for SFT. Our key insight is that the dynamics and the task progress captured by the demonstrations transfer to the OOD target environment even when the demonstrated actions do not. We propose DEPO, Dynamics-guided Exploration and Policy Optimization,…"
-    },
-    {
-      "id": "arxiv:2612.15338v1",
-      "title": "C-Vis: Targeted Self-Evolution of Vision-Language Models via Autonomous Curriculum Synthesis",
-      "url": "https://arxiv.org/abs/2612.15338v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T17:24:47+00:00",
-      "summary": "Self-evolution has become an effective post-training scheme for vision-language models (VLMs) due to its requirement of minimal external supervision. Current self-evolving frameworks typically rely on Proposer-Solver self-play to escalate task difficulty, yet may not reliably identify the specific topical knowledge gaps where the solver struggles, leading to training bottlenecks. To this end, we propose C-Vis, a framework that steers VLM self-evolution via autonomous curriculum synthesis. First, a curriculum scheduler evaluates the current solver on a separate probe set. It then allocates the data generation budget across topics and difficulty levels, prioritizing weaker tasks while adjusting the difficulty distribution based on performance dynamics. Second, to scalably generate data matching the curriculum without external labels or models, a data synthesis pipeline comprising a…"
-    },
-    {
-      "id": "arxiv:2612.15249v1",
-      "title": "HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses",
-      "url": "https://arxiv.org/abs/2612.15249v1",
+      "id": "paper:2612.16642",
+      "title": "LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints",
+      "url": "https://arxiv.org/abs/2612.16642",
       "source": "arXiv",
       "kind": "研究论文",
       "category": "RSI",
-      "publishedAt": "2026-12-09T16:27:07+00:00",
-      "summary": "Recursive self-improvement allows agents to automate part of harness design by revising the software that governs how they act. Testing candidate edits across tasks requires repeated model calls and environment interactions. A world model could reduce this cost by predicting edit effects before execution. Yet one-step scores can undervalue edits that enable later gains, and a fixed model may lose accuracy as state and edit distributions shift. We introduce HarnessWorld, which models harness edits as state transitions and jointly predicts agent behavior and task performance. During multi-step lookahead, HarnessWorld proposes follow-up edits from predicted successor states and ranks paths by a weighted average of predicted task scores. It evaluates only the first edit of the highest-scoring path on real tasks and updates its World Model online using observed transitions from accepted and…"
+      "publishedAt": "2026-12-10T12:23:54+00:00",
+      "summary": "Embodied recursive self-improvement (RSI) endows robots with the capacity to progressively refine manipulation skills through real-world physical interaction, representing a cornerstone toward general-purpose embodied intelligence. Yet existing embodied RSI frameworks largely remain simulation-bound: they fail to real…",
+      "tldr": "研究机器人动作改进时如何引入逻辑与物理约束。",
+      "tags": [
+        "具身安全",
+        "RSI",
+        "具身策略"
+      ]
     },
     {
-      "id": "arxiv:2612.15230v1",
-      "title": "Rethinking Search Agents Beyond Weights: Harness Evolution via Recursive Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.15230v1",
+      "id": "paper:2612.16508",
+      "title": "Flow Model Post-Training as Representation Distribution Matching",
+      "url": "https://arxiv.org/abs/2612.16508",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-10T10:33:43+00:00",
+      "summary": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). I…",
+      "tldr": "将流模型后训练描述为表示空间的分布匹配问题。",
+      "tags": [
+        "生成模型",
+        "后训练",
+        "PPO",
+        "奖励模型"
+      ]
+    },
+    {
+      "id": "paper:2612.16476",
+      "title": "Accurate Rounding Needn't Be Slow: FastRound for Post-Training Quantization of Vision Transformers",
+      "url": "https://arxiv.org/abs/2612.16476",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-10T10:05:59+00:00",
+      "summary": "Rounding-based reconstruction methods achieve state-of-the-art accuracy in low-bit Post-Training Quantization (PTQ) of Vision Transformers (ViTs). However, these methods typically rely on AdaRound-style optimization with 20k iterations, resulting in reconstruction times of 52.0--282.0 mins per ViT on average. This cos…",
+      "tldr": "研究视觉 Transformer 的快速训练后量化与舍入优化。",
+      "tags": [
+        "PTQ",
+        "后训练",
+        "量化"
+      ]
+    },
+    {
+      "id": "paper:2612.16444",
+      "title": "FocalRoute: Where to Focus, What to Preserve for Visual Token Compression in Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2612.16444",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-10T09:42:20+00:00",
+      "summary": "Robotic manipulation requires precise visual detail and broader scene context, yet their relevance shifts across camera views as a task unfolds. Vision-language-action (VLA) models typically pass dense visual tokens from every view to the policy backbone at each planning step, incurring computation for both task-relev…",
+      "tldr": "对 VLA 的视觉 token 做压缩，研究各视角中应保留哪些信息。",
+      "tags": [
+        "Token 压缩",
+        "VLA",
+        "具身策略"
+      ]
+    },
+    {
+      "id": "paper:2612.16438",
+      "title": "GeoRefiner: Geometry-Conditioned Plug-and-Play Action Refinement for Vision-Language-Action Models",
+      "url": "https://arxiv.org/abs/2612.16438",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-10T09:39:50+00:00",
+      "summary": "Vision-Language-Action (VLA) models have achieved notable progress in general-purpose robotic manipulation. However, their visual representations often lack explicit modeling and supervision of 3D spatial structure and geometric relations, which results in degraded performance under environmental perturbations and ins…",
+      "tldr": "引入几何条件改进 VLA 的动作预测。",
+      "tags": [
+        "动作预测",
+        "VLA",
+        "具身策略"
+      ]
+    },
+    {
+      "id": "paper:2612.16402",
+      "title": "Joint KV Cache Scheduling and Resource Allocation for Collaborative LLM Inference in Wireless Edge Networks",
+      "url": "https://arxiv.org/abs/2612.16402",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-10T09:19:58+00:00",
+      "summary": "Key-value (KV) cache sharing enables on-device large language models (LLMs) to improve inference accuracy by reusing latent representations from a more capable LLM at a base station. However, serving diverse request from multiple clients incurs heterogeneous communication and computation costs with different accuracy…",
+      "tldr": "联合调度 KV Cache 与边缘计算资源，研究协作式大模型推理。",
+      "tags": [
+        "资源调度",
+        "KV-Cache",
+        "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.16393",
+      "title": "CoRoll: Fast and Memory-Efficient Mixed-Version Rollout for Asynchronous RL Post-Training",
+      "url": "https://arxiv.org/abs/2612.16393",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-10T09:15:43+00:00",
+      "summary": "Reinforcement learning (RL) post-training alternates between generating response trajectories during rollout and updating policy weights from completed trajectories. In asynchronous RL, new policy versions arrive while long-tailed trajectories from older versions are still decoding in shrinking batches. Because LLM se…",
+      "tldr": "研究聚焦语言模型或智能体的后训练。",
+      "tags": [
+        "后训练",
+        "KV-Cache",
+        "推理服务"
+      ]
+    },
+    {
+      "id": "paper:2612.16214",
+      "title": "FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation",
+      "url": "https://arxiv.org/abs/2612.16214",
       "source": "arXiv",
       "kind": "研究论文",
       "category": "RSI",
-      "publishedAt": "2026-12-09T16:17:22+00:00",
-      "summary": "A search agent's open-web capabilities depend not only on model weights but also on its harness, motivating test-time Harness Recursive Self-Improvement (Harness RSI). However, applying existing methods to open-web search presents challenges in verification, attribution, and editing: silent retrieval failures and noisy judge scores undermine verification, coupled layers without a causal ordering complicate failure attribution, and long, noisy execution trajectories make edit effects difficult to predict. We introduce SearchEvo, comprising two components: (1) a seven-layer decomposition that separates three Locked Evaluation Layers (sandbox, zero-cache gateway, and judge) from four causally ordered Evolvable Execution Layers (retrieval tools, evidence memory, loop control, and research planning); and (2) an evolution loop restricted to practice tasks that performs bottom-up diagnosis…"
+      "publishedAt": "2026-12-10T06:36:18+00:00",
+      "summary": "Recursive self-improvement (RSI) enables LLM agents to automatically optimize LLM serving engines across kernels, schedulers, and parallel topologies, unlocking substantial throughput and latency gains. However, existing RSI frameworks fail to scale this optimization: serial loops advance one round at a time, statical…",
+      "tldr": "分析面向推理引擎优化的 Agent 自我改进实验及计算资源配置。",
+      "tags": [
+        "推理引擎",
+        "RSI",
+        "推理服务",
+        "大模型"
+      ]
     },
     {
-      "id": "arxiv:2612.15224v1",
-      "title": "DModel: Scheduling Communication-Computation Overlap for Hybrid-Parallel Foundation Model Training",
-      "url": "https://arxiv.org/abs/2612.15224v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T16:13:15+00:00",
-      "summary": "Modern foundation models combine mixture-of-experts (MoE) layers, diverse attention mechanisms, multimodal encoders, and million-token contexts. Training them requires fast architectural iteration and high cluster throughput. Exposed communication stalls computation, while overlapped collectives can contend with computation for streaming multiprocessors (SMs). We present DModel, a distributed training framework that jointly schedules communication and memory transfers across data, expert, and context parallelism. It combines FSDP2 with prefetched SM-free all-gather and low-SM multi-buffered reduce-scatter over a unified memory pool, pipelined and megakernel expert parallelism, dependency-aware asynchronous context parallelism, and contention-aware offloading with selective activation checkpointing. DModel configures parallelism layouts externally and routes custom kernels through a…"
-    },
-    {
-      "id": "arxiv:2612.15208v1",
-      "title": "Genius-Holo: Unified Robot Learning with Semantic World Prediction",
-      "url": "https://arxiv.org/abs/2612.15208v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T15:59:55+00:00",
-      "summary": "World-action models (WAMs) enhance dynamics modeling in robotic policies by predicting physical world changes. However, their visual prediction representations struggle to balance physical fidelity with action relevance. Moreover, existing WAMs encode task semantics and given actions through separate conditioning pathways. Their understanding module remains isolated from prediction and control objectives, which decouples task semantics from action-induced state changes. We propose Genius-Holo, a Mixture-of-Transformers (MoT) model that jointly learns vision-language understanding, world prediction, and action generation. First, we introduce the Temporally Consistent Representation Autoencoder (T-RAE), which combines pretrained visual semantic features with temporally consistent reconstruction to construct a semantically rich, decodable video latent space. This space maintains video…"
-    },
-    {
-      "id": "github:huggingface/trl:tag:github.com,2008:Repository/250510075/v1.20.0",
-      "title": "v1.20.0",
+      "id": "release:huggingface/trl:1.20.0",
+      "title": "trl · v1.20.0",
       "url": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
       "source": "GitHub · huggingface/trl",
       "kind": "开源发布",
       "category": "后训练与强化学习",
-      "publishedAt": "2026-12-09T12:48:44+00:00",
-      "summary": "Features 🌳 Qwen4 and Qwen3.8-Flash-Next in AsyncGRPO AsyncGRPO now tree-packs indexed attention models: Qwen4 ( qwen4_moe ) and Qwen3.8-Flash-Next ( qwen4_exp ). Their n-gram shift, PLE short convolution and indexer token selection read each sample's own path. Under tree attention, a Triton kernel makes each indexed layer attend only to the keys its indexer selects, instead of running SDPA over a mask: one Qwen4-35B-A3B indexed layer at 64k tokens runs 6.4× faster (6.22 s → 0.98 s forward + backward on an H100). Tree-pack Qwen3.8-Flash-Next in AsyncGRPO by @3outeille in #8604 Tree-pack Qwen4 in AsyncGRPO by @albertvillanova in #8782 Tree-pack indexed attention models through transformers' shared functions, from transformers 5.27.0, by @albertvillanova in #8797 Speed up the tree packing of Qwen3.8-Flash-Next and Qwen4 with a sparse attention kernel by @albertvillanova in #8837 🚀 vLLM…"
+      "publishedAt": "2026-12-09T12:41:21+00:00",
+      "summary": "Add support for vLLM 0.35.x**, so the range is `vllm>=0.23.0,<0.36.0`. vLLM 0.35 reloads weights directly and refuses an update that leaves a weight out. The weight sync now sends every weight, frozen ones and persistent buffers included, and leaves out the ones the server keeps with `--sleep-preserve-parameter-names`…",
+      "tldr": "加入 AsyncGRPO 树状打包，并更新采样引擎兼容性与 FLOPs 统计。",
+      "tags": [
+        "AsyncGRPO",
+        "推理服务"
+      ]
     },
     {
-      "id": "arxiv:2612.14864v1",
-      "title": "Recursive Self-Improvement of Large Language Models: A Meta-Analysis",
-      "url": "https://arxiv.org/abs/2612.14864v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-09T12:10:15+00:00",
-      "summary": "Large language models are increasingly trained on their own outputs: a model samples solutions, a scoring rule selects among them, and the model is trained on the selection, often over several rounds. Studies of such loops report gains on their own models, benchmarks and numbers of rounds, so the size, variability and correlates of the change remain unknown. We present a systematic review and meta-analysis of weight-updating recursive self-improvement on verifiable mathematical and programming benchmarks. We define recursion as a composition of rounds and show, in an idealised model, that one round of filtering shifts the log odds of a correct answer by a constant, which yields reference shapes for trajectories across rounds. Each change is measured as a log odds ratio between the model before and after the loop on the same items, with an asymptotic variance derived under item-level…"
+      "id": "release:vllm-project/vllm:0.35.0",
+      "title": "vllm · v0.35.0",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "source": "GitHub · vllm-project/vllm",
+      "kind": "开源发布",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-08T11:07:57+00:00",
+      "summary": "This release features 1709 commits from 571 contributors (193 new)! * **New models**: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701); Tencent HY4 and HY4 Flash with multimodal su…",
+      "tldr": "增加 Kimi K3.1 Pro 的推理支持，覆盖 Blackwell 和 AMD MI355X。",
+      "tags": [
+        "模型部署",
+        "推理服务",
+        "SFT / LoRA",
+        "KV-Cache"
+      ]
     },
     {
-      "id": "arxiv:2612.14114v1",
-      "title": "Preserving Task Principles in Recursive Self-Play",
-      "url": "https://arxiv.org/abs/2612.14114v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-09T00:15:44+00:00",
-      "summary": "Task-generating recursive self-play enables language models to improve through iterative task generation and learning. However, its learning objective primarily focuses on performance over evolving curricula, without explicitly accounting for continued adherence to the principles governing valid reasoning and behavior. Models can improve overall task performance while becoming less reliable at following task principles they previously followed, a phenomenon we call principle forgetting. We operationalize adherence to these principles as Constraint Fidelity, covering Protocol, Grounding, and Representation. We propose Retention-Guided Self-Play (RGSP), a framework in which a Questioner generates reference tasks, a verification step validates candidate task-response pairs, and only tasks solvable by the current Solver are admitted into a dynamically refreshed reference bank. RGSP combines…"
+      "id": "blog:https://huggingface.co/blog/qwen4",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "url": "https://huggingface.co/blog/qwen4",
+      "source": "Hugging Face Blog",
+      "kind": "官方博客",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-04T00:00:00+00:00",
+      "summary": "",
+      "tldr": "发布面向设备端运行的 Qwen 4 模型，重点关注端侧部署。",
+      "tags": [
+        "端侧推理",
+        "大模型"
+      ]
     },
     {
-      "id": "hf:2612.11416",
-      "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
-      "url": "https://huggingface.co/papers/2612.11416",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-09T00:00:00+00:00",
-      "summary": "Multimodal agents operating in digital and physical environments must repeatedly choose among alternatives grounded in the current observation, from interface elements on a screen to feasible robot trajectories. We introduce VLX-Decide, a System 1 decision model that maps an instruction and multimodal context to a probability distribution over supplied candidates in a single forward pass. VLX-Decide introduces a Mixture of Readouts (MoR) that combines answer-code prediction with a learned gate for matching the query to each candidate's representation. We train 2B and 27B models using recursive self-improvement (RSI), with recurring evaluation errors guiding successive training runs. In a controlled three-seed text study, MoR improves in-domain accuracy by 1.0 percentage point overall and by 4.1 points on questions with ten or more candidates. Over successive RSI rounds, the 2B model…"
+      "id": "release:verl-project/verl:0.10.0",
+      "title": "verl · v0.10.0",
+      "url": "https://github.com/verl-project/verl/releases/tag/v0.10.0",
+      "source": "GitHub · verl-project/verl",
+      "kind": "开源发布",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-03T05:41:04+00:00",
+      "summary": "Enabled **Ascend PD** (`MooncakeConnectorV1`) and single-node **multi-PD** (`N` prefill / `M` decode engines, #8686), plus NPU delta weight sync (#8718).；[single_controller] feat: discover TPU resource in Ray by @askhat-g in https://github.com/verl-project/verl/pull/7849；[rollout] feat: accept an existing resource poo…",
+      "tldr": "verl 更新 Ascend 分离式推理、单节点多 PD 与 NPU 权重同步支持。",
+      "tags": [
+        "分布式训练"
+      ]
     },
     {
-      "id": "hf:2612.11567",
-      "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
-      "url": "https://huggingface.co/papers/2612.11567",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-09T00:00:00+00:00",
-      "summary": "Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its own modifications, gating promotions solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs. We introduce Armil, a system for verifiable recursive self-improvement (VRSI). In Armil, a self-hosted optimizer improves its own execution stack and continues on each promoted version only after independent operator verification by Aritheia and promotion by Armil's automated controller. In serving, DeepSeek V4.1 Flash ran on and autonomously improved its own eight-GPU stack across 11 promoted versions while preserving a 1M-token context. Throughput rose 10.17x under adaptive trial lengths (75.40 to 766.51 correct answers per minute at…"
-    },
-    {
-      "id": "hf:2612.12838",
-      "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
-      "url": "https://huggingface.co/papers/2612.12838",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-09T00:00:00+00:00",
-      "summary": "Large language model (LLM) agents can autonomously perform the research loop for hours, revising code, running experiments, and incorporating the results into the next revision. However, a loop that runs is not a loop that improves: an agent can increase the metric that it observes while producing a method that fails on unseen inputs. Existing evaluations largely assess whether an agent can complete a task from a specification, leaving open whether it can improve a method that already works such that the gain holds on unseen inputs. We introduce RSI-Exam 1.0, a benchmark of 80 research tasks in six domains, with 35 public and 45 private tasks. In each task, an agent has up to 12 hours to improve a working method with a self-check on visible inputs, and a separate verifier then executes the submitted method once on hidden inputs, so that the score measures whether the improvement…"
-    },
-    {
-      "id": "arxiv:2612.13474v1",
-      "title": "CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation",
-      "url": "https://arxiv.org/abs/2612.13474v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-08T16:33:14+00:00",
-      "summary": "Pretrained vision-language-action (VLA) policies often fail to recover once compounding errors push them into out-of-distribution states. DAgger addresses this distribution shift through expert interventions, but online human takeover is hard to scale. Replacing humans with agentic teachers in simulation raises two challenges. Unlike a human expert, an imperfect teacher makes mistakes during recovery and struggles to adapt across failures with static knowledge. Meanwhile, when the teacher takes over the rest of the episode, its programmatic trajectories diverge from the student's pretrained distribution, and fine-tuning on them degrades prior skills. We introduce CoEvoDAgger, an agentic DAgger framework that addresses both challenges in a single loop, co-evolving the teacher and a standalone student without online human supervision. Because recovery involves trial and error, CoEvoDAgger…"
-    },
-    {
-      "id": "arxiv:2612.13350v2",
-      "title": "The Hegel Machine: Epistemic Recursive Self-Improvement Where the History of Assumptions Is the Theory Itself",
-      "url": "https://arxiv.org/abs/2612.13350v2",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-08T15:15:31+00:00",
-      "summary": "Science neither discards refuted theories to keep only the latest winner nor replays raw laboratory logs before every calculation. When an anomaly breaks a law, scientists narrow its domain of validity, keep the older equation where it still holds, and lift shared structure into a broader concept. Continual LLM agents instead sit at two brittle extremes: appending raw history inflates compute and degrades under drift, while flat memory archives lose the causal lineage needed to tell parameter drift from structural failure, upgrade shared abstractions safely, or keep old laws active as fast limiting cases."
-    },
-    {
-      "id": "arxiv:2612.13251v1",
-      "title": "When Does Evaluation-Policy Self-Rewriting Pay Off? Scheduling Dominance, Structural-Prior Erosion, and Guarded Code Adaptation",
-      "url": "https://arxiv.org/abs/2612.13251v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-08T14:17:28+00:00",
-      "summary": "Self-improving agents increasingly rewrite not only candidate solutions, but also the evaluation policies allocating scarce testing budgets across heterogeneous regimes. Whether evaluation-policy self-rewriting pays back its meta-overhead remains unclear. We map a theoretical and empirical phase diagram across two domains---2D diffusion-inversion PDEs (7,056 solves) and real 20,640-row tabular ML under distribution shift (68,308 fits across four blind studies)---two model families (gpt-6.2-sol, deepseek-flash), three policy classes (scalar DSL, unconstrained Python, host-guarded code hooks), and four horizons ($T \\in \\{1, 2, 3, \\infty\\}$) under blind isolation. First, under sub-coverage ($B < NG$), shortlist-confirmation scheduling dominates flat screening (+29.17 pp on PDE, +12.50 pp on ML). Second, under stationary or loose-coverage regimes with weak mismatch, scalar rewriting (-4.17…"
-    },
-    {
-      "id": "arxiv:2612.13193v1",
-      "title": "Robota-RSI: Toward Unified Harness Pre-Training, Consolidation, and Post-Training for Robot-Use Agents",
-      "url": "https://arxiv.org/abs/2612.13193v1",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-08T13:47:09+00:00",
-      "summary": "Robota-RSI automates recursive self-improvement of robot-use harnesses. Coding agents revise harness instructions and executable tools using execution feedback while model weights remain fixed. Pre-training learns one shared strategy and executable library across source tasks. Consolidation packages tool compositions, checks, and recovery into skills exposed as native tools, producing Robota-Harness. Post-training adapts the strategy of a separate copy to each target task, retaining the inherited skills. On 34 RoboDojo configurations, Robota-Harness raises Opus 5.5 success from 9.1% to 49.4%. On jointly successful layouts, it runs 1.49 times faster and reduces model cost by 45.5% relative to the pretrained harness. The Opus-pretrained and consolidated harnesses transfer unchanged to PEAR and GPT-6.2 Astra. Direct reuse of Robota-Harness yields 24.4% and 65.3% success, respectively. With…"
+      "id": "blog:https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+      "source": "Hugging Face Blog",
+      "kind": "官方博客",
+      "category": "多模态与具身",
+      "publishedAt": "2026-11-30T15:10:01+00:00",
+      "summary": "",
+      "tldr": "用紧凑的视觉语言模型做端到端文档转换。",
+      "tags": [
+        "文档理解",
+        "视觉语言模型"
+      ]
     }
   ]
 }

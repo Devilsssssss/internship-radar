@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=study-9">
+  <link rel="stylesheet" href="styles.css?v=brief-1">
 </head>
 <body>
   <header class="topbar">
@@ -119,9 +119,8 @@
 
     <section id="frontier" class="study-panel" role="tabpanel" aria-labelledby="tab-frontier" hidden>
       <header class="study-heading">
-        <div><h1>AI 前沿资讯</h1><p>研究论文、Agent 与 RL、模型和开源工程动态。每天更新。</p></div>
+        <div><h1>AI 前沿简报</h1><p>每天精选研究论文、官方技术文章和开源发布。</p></div>
       </header>
-      <aside class="frontier-rsi-note"><strong>RSI</strong><span>递归自我改进，关注系统如何利用自己的输出改进代码、实验或后续模型。这里展示相关论文与项目动态，打开原文查看具体定义和证据。</span></aside>
       <div class="frontier-toolbar">
         <div id="news-categories" class="study-segments" role="group" aria-label="资讯主题">
           <button type="button" data-news-category="all" aria-pressed="true">全部</button>
@@ -132,6 +131,13 @@
           <button type="button" data-news-category="模型与工程" aria-pressed="false">模型与工程</button>
         </div>
         <label class="search-box"><span class="sr-only">搜索资讯</span><span aria-hidden="true">⌕</span><input id="news-search" type="search" placeholder="搜索标题、摘要或来源" autocomplete="off"></label>
+      </div>
+      <aside id="news-rsi-note" class="frontier-rsi-note" hidden><strong>RSI</strong><span>递归自我改进。读论文时留意每一轮改动的是模型权重、数据，还是 Agent 的工具和执行框架，以及下一轮能否继承改进。</span></aside>
+      <div class="news-filters study-filters" role="group" aria-label="简报筛选">
+        <label class="select-wrap"><span class="sr-only">资讯类型</span><select id="news-kind"><option value="">全部类型</option><option>研究论文</option><option>官方博客</option><option>开源发布</option></select></label>
+        <label class="select-wrap"><span class="sr-only">发布时间</span><select id="news-period"><option value="">全部日期</option><option value="1">仅看今日</option><option value="3">近 3 天</option></select></label>
+        <label class="filter-switch"><input id="news-saved" type="checkbox" role="switch"><span>仅看收藏</span></label>
+        <label class="filter-switch"><input id="news-unread" type="checkbox" role="switch"><span>仅看未读</span></label>
       </div>
       <p id="news-status" class="study-count" role="status">正在载入资讯…</p>
       <div id="news-list" class="news-list"></div>
@@ -169,8 +175,8 @@
     <p id="board-feedback" class="board-feedback" role="status" hidden></p>
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
-  <script src="app.js?v=study-3" defer></script>
-  <script src="study.js?v=study-9" defer></script>
-  <script src="news.js?v=news-1" defer></script>
+  <script src="app.js?v=brief-1" defer></script>
+  <script src="study.js?v=brief-1" defer></script>
+  <script src="news.js?v=brief-1" defer></script>
 </body>
 </html>

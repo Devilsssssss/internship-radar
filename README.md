@@ -2,9 +2,9 @@
 
 AI 算法实习求职工作台。投递作战台记录公司入口、状态历史和备注。面经库按公司归档个人复盘与收录内容。高频八股与手撕包含预置题卡、分阶段学习路线、到期复习和限时模拟面试，可补充自定义题卡、个人笔记与掌握度。题卡按专题提供课程、视频、官方文档和代码练习入口，并保留题目讲解与验证步骤。
 
-## AI 前沿资讯
+## AI 前沿简报
 
-`scripts/fetch_ai_news.py` 从 arXiv、Hugging Face Daily Papers、OpenAI 官方动态、Hugging Face 官方博客和相关 GitHub Releases 汇总近期研究与工程更新。`.github/workflows/daily-ai-news.yml` 每天 20:00（北京时间）刷新静态资讯快照并部署到 Pages。条目保留来源、日期和原文摘要，RSI 相关研究单独归类。
+`scripts/fetch_ai_news.py` 汇总 arXiv、Hugging Face Daily Papers、Anthropic Engineering、OpenAI、Google DeepMind、Qwen、Hugging Face Blog，以及 vLLM、SGLang 等项目的发布说明。脚本合并重复论文，按主题筛选，再从近 14 天挑选至多 20 条。候选不足时按实际数量发布。规则生成中文速览与标签，原文摘要节选默认折叠。每日北京时间 20:00 由 GitHub Actions 刷新并发布到 Pages。阅读状态、收藏及转存到题库的笔记纳入统一 JSON 备份。
 
 ## 本地预览
 

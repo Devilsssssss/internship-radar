@@ -20,7 +20,7 @@ const legacyData = {
 };
 const state = {
   personal: {
-    interviews: [], customQuestions: [], questionPrefs: {},
+    interviews: [], customQuestions: [], questionPrefs: {}, newsPrefs: {},
     ...readStorage(storageKey, legacyData)
   },
   companies: [],
@@ -376,7 +376,7 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
 
 function downloadBackup() {
   const backup = {
-    version: 4,
+    version: 5,
     exportedAt: new Date().toISOString(),
     ...state.personal
   };
@@ -394,7 +394,7 @@ function isRecord(value) {
 }
 
 function validateBackup(backup) {
-  if (!isRecord(backup) || ![1, 2, 3, 4].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+  if (!isRecord(backup) || ![1, 2, 3, 4, 5].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
     throw new Error("请选择实习雷达导出的 JSON 备份");
   }
   const customIds = new Set();
@@ -430,7 +430,28 @@ function validateBackup(backup) {
     }];
   }));
   const study = backup.version >= 3 ? validateStudyBackup(backup) : {};
-  return { companyPrefs, customCompanies, study };
+  const newsPrefs = backup.version === 5 ? validateNewsPrefs(backup.newsPrefs) : {};
+  return { companyPrefs, customCompanies, study, newsPrefs };
+}
+
+function isNewsArticle(article) {
+  return isRecord(article) && ["id", "title", "url", "source", "publishedAt", "summary", "tldr"].every((key) => typeof article[key] === "string")
+    && Boolean(httpSource(article.url)) && Boolean(formatDate(article.publishedAt))
+    && ["研究论文", "官方博客", "开源发布"].includes(article.kind)
+    && ["RSI", "Agent 与工具", "后训练与强化学习", "多模态与具身", "模型与工程"].includes(article.category)
+    && Array.isArray(article.tags) && article.tags.every((tag) => typeof tag === "string");
+}
+
+function validateNewsPrefs(prefs) {
+  if (!isRecord(prefs)) throw new Error("备份包含无效的资讯阅读状态");
+  return Object.fromEntries(Object.entries(prefs).map(([id, record]) => {
+    if (!/^(?:paper|blog|release):\S{1,500}$/.test(id) || !isRecord(record) ||
+        !["saved", "read"].every((key) => record[key] === undefined || typeof record[key] === "boolean") ||
+        (record.article !== undefined && (!isNewsArticle(record.article) || record.article.id !== id))) {
+      throw new Error("备份包含无效的资讯阅读状态");
+    }
+    return [id, Object.fromEntries(["saved", "read", "article"].filter((key) => record[key] !== undefined).map((key) => [key, record[key]]))];
+  }));
 }
 
 document.querySelector("#export-data").addEventListener("click", downloadBackup);
@@ -449,12 +470,15 @@ document.querySelector("#import-data").addEventListener("change", async (event) 
       if (prefs.status && existing.status !== prefs.status && !prefs.statusHistory) imported.statusHistory = [];
       companyPrefs[id] = { ...existing, ...imported };
     }
+    const newsPrefs = { ...state.personal.newsPrefs };
+    for (const [id, prefs] of Object.entries(backup.newsPrefs)) newsPrefs[id] = { ...newsPrefs[id], ...prefs };
     if (!savePersonalData({
       ...state.personal, ...mergeStudyBackup(backup.study),
-      companyPrefs, customCompanies: [...customCompanies.values()]
+      companyPrefs, customCompanies: [...customCompanies.values()], newsPrefs
     })) return;
     refreshBoard();
-    showFeedback("JSON 备份已合并。备份中的字段已更新到对应公司。");
+    document.dispatchEvent(new Event("backup-imported"));
+    showFeedback("JSON 备份已合并。");
   } catch (error) {
     showFeedback(`无法导入备份。${error.message}`, true);
   } finally {

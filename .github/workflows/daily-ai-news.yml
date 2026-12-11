@@ -23,6 +23,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Collect research and release updates
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python scripts/fetch_ai_news.py
       - name: Commit the refreshed snapshot
         run: |
