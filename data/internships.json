@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-12-14T02:42:32.582771+00:00",
+  "generatedAt": "2026-12-15T08:59:00.680126+00:00",
   "sourceCount": 3,
   "sourceErrors": [],
   "items": [
     {
-      "id": "a8b5c08d8b0a3c0b050e",
-      "company": "字节跳动",
-      "title": "数据科学实习生（搜索） - 抖音电商",
+      "id": "b88f3df0e7eb40a94cf2",
+      "company": "MEG",
+      "title": "LLM算法/机器学习/AIGC算法（J107907）",
       "city": "上海",
-      "locations": "字节跳动 · 上海",
-      "direction": "大模型",
-      "requirements": "本科及以上学历在读，统计、数学、计算机、AI等相关专业优先； 熟练SQL+Python，具备数据分析与建模基础； 理解常见统计方法、机器学习基础和实验评估； 对AI/大模型有强兴趣，有实际探索项目经验。",
-      "publishedAt": "2026-12-11",
+      "locations": "MEG · 北京市,上海市",
+      "direction": "多模态",
+      "requirements": "-本科及以上学历在读，人工智能、计算机、自动化、数学等相关专业优先 -扎实的数据结构与算法基础，熟练掌握 Python，熟悉 PyTorch 等主流深度学习框架；熟悉多模态大模型、扩散生成模型（文生图/图生图）、计算机视觉、NLP、强化学习中的一个或多个方向，有相关研究或工程经验者优先 -有 AIGC、图像生成、图文相关性、RLHF/DPO、Agent 等相关项目经验，或在 CVPR、ICCV、NeurIPS、ICLR、SIGGRAPH 等顶会发表论文者优先；良好的英文读写能力与数学基础，能够快速跟踪并复现前沿论文；责任心强，积极主动，具备良好的沟通表达与团队协作能力",
+      "publishedAt": "2026-12-15",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717870396011219205",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7717870396011219205/detail",
-      "lastCheckedAt": "2026-12-14T02:42:28.743050+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/baidu_campus/internship%3A5c1d6dae-18cf-40ae-9e78-6af2faa0d95b",
+      "applyUrl": "https://talent.baidu.com/jobs/detail/INTERN/5c1d6dae-18cf-40ae-9e78-6af2faa0d95b",
+      "lastCheckedAt": "2026-12-15T08:58:57.671853+00:00"
     },
     {
-      "id": "64b7a9672aedc267f089",
-      "company": "字节跳动",
-      "title": "AI数据策略工程实习生（大模型推理部署优化方向） - 模型数据工程",
+      "id": "1a57ea86856c3ed83bd8",
+      "company": "哔哩哔哩",
+      "title": "内容审核算法实习生",
       "city": "上海",
-      "locations": "字节跳动 · 北京、上海",
-      "direction": "AI 工程",
-      "requirements": "本科及以上学历在读，计算机、人工智能、软件工程、电子信息等相关专业； 具备扎实的工程与编程基础，熟练掌握C++/Python（熟悉CUDA、Go或Rust更佳）；深入理解大模型推理全流程与底层系统架构，具备较强的性能分析和收益量化能力，熟练使用Nsight Systems/Nsight Compute/PyTorch Profiler等工具定位Compute-bound、Memory-bound或调度/通信瓶颈； 具备良好的系统抽象与工程落地意识，能够将单点调优经验沉淀为通用推理框架特性或平台化能力，与算法、数据及底层Infra团队高效协同解决复杂性能问题。 加分项： 大模型推理引擎与算子优化：熟悉vLLM、SGLang、TensorRT-LLM等至少一种主流推理框架源码与性能调优，深入理解Continuous Batching、Chunked Prefill、PagedAttention、Prefix Caching或多卡并行（TP/DP/EP）；具备Custom CUDA Kernel、Triton或CUTLASS算子开发与融合经验； 推理低精度量化与加速：熟悉推理侧主流量化方案（FP INT INT AWQ、GPTQ、SmoothQuant等）的原理与工程落地，能够设计精度与吞吐/显存占用的Tradeoff评估方案并推动大规模生产上线； 大规模分布式推理调度与异构流水线优化：熟悉Ray等分布式计算/推理调度框架，具备高吞吐离线批处理推理的CPU-GPU异构流水线（数据加载、预处理、模型推理、结果写回）Overlap优化、I/O瓶颈治理及大规模集群资源调度经验。",
-      "publishedAt": "2026-12-11",
+      "locations": "哔哩哔哩 · 上海",
+      "direction": "多模态",
+      "requirements": "本科及以上学历，计算机科学/人工智能/机器学习等相关专业优先； 对AI技术充满好奇心，主动关注大模型、搜推广系统、NLP、强化学习等领域前沿进展； 掌握机器学习基础理论，了解搜、推、广系统/自然语言处理/多模态等至少一个领域； 具备良好的沟通能力，较强的问题拆解能力，能通过数据分析定位业务痛点并提出创新思路。",
+      "publishedAt": "2026-12-14",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717906760897874181",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7717906760897874181/detail",
-      "lastCheckedAt": "2026-12-14T02:42:28.800689+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bilibili_campus/internship%3A31720",
+      "applyUrl": "https://jobs.bilibili.com/campus/positions/31720?type=0",
+      "lastCheckedAt": "2026-12-15T08:58:57.609696+00:00"
     },
     {
       "id": "ad927819d5233554d0b6",
@@ -46,22 +46,37 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/dewu_campus/7717975021424494899",
       "applyUrl": "https://campus.dewu.com/578078/position/7717975021424494899/detail",
-      "lastCheckedAt": "2026-12-14T02:42:31.136025+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:57.638853+00:00"
     },
     {
-      "id": "e1b254e5682a9130bd36",
+      "id": "64b7a9672aedc267f089",
       "company": "字节跳动",
-      "title": "AI数据开发实习生 - 国际支付",
+      "title": "AI数据策略工程实习生（大模型推理部署优化方向） - 模型数据工程",
       "city": "上海",
-      "locations": "字节跳动 · 深圳、上海、北京",
-      "direction": "Agent",
-      "requirements": "本科及以上学历在读，计算机、软件工程、数据科学、人工智能、应用数学等相关专业； 具备扎实的数据结构、算法及软件工程基础；精通SQL，熟悉数据仓库建模理论与分层实践，具备完整的数据链路开发经验；熟练掌握Python、Java、Scala或Go中的至少一种编程语言，具备良好的工程编码能力； 熟悉Hive、Spark、Flink、Kafka及ClickHouse、StarRocks、Doris等主流联机分析处理引擎中的一种或多种，了解数据倾斜、内存溢出、查询加速等常见问题的定位与优化方法； 熟悉大模型应用开发流程，具备检索增强生成、向量检索、知识库建设、自然语言转SQL、提示词设计与优化、智能体开发等相关实践经验，了解可复用技能封装及基于模型上下文协议的工具接入，具备效果评测与迭代优化意识； 具备良好的业务抽象能力、数据敏感度与跨团队协作能力，重视数据准确性与系统稳定性。",
-      "publishedAt": "2026-12-10",
+      "locations": "字节跳动 · 北京、上海",
+      "direction": "AI 工程",
+      "requirements": "本科及以上学历在读，计算机、人工智能、软件工程、电子信息等相关专业； 具备扎实的工程与编程基础，熟练掌握C++/Python（熟悉CUDA、Go或Rust更佳）；深入理解大模型推理全流程与底层系统架构，具备较强的性能分析和收益量化能力，熟练使用Nsight Systems/Nsight Compute/PyTorch Profiler等工具定位Compute-bound、Memory-bound或调度/通信瓶颈； 具备良好的系统抽象与工程落地意识，能够将单点调优经验沉淀为通用推理框架特性或平台化能力，与算法、数据及底层Infra团队高效协同解决复杂性能问题。 加分项： 大模型推理引擎与算子优化：熟悉vLLM、SGLang、TensorRT-LLM等至少一种主流推理框架源码与性能调优，深入理解Continuous Batching、Chunked Prefill、PagedAttention、Prefix Caching或多卡并行（TP/DP/EP）；具备Custom CUDA Kernel、Triton或CUTLASS算子开发与融合经验； 推理低精度量化与加速：熟悉推理侧主流量化方案（FP INT INT AWQ、GPTQ、SmoothQuant等）的原理与工程落地，能够设计精度与吞吐/显存占用的Tradeoff评估方案并推动大规模生产上线； 大规模分布式推理调度与异构流水线优化：熟悉Ray等分布式计算/推理调度框架，具备高吞吐离线批处理推理的CPU-GPU异构流水线（数据加载、预处理、模型推理、结果写回）Overlap优化、I/O瓶颈治理及大规模集群资源调度经验。",
+      "publishedAt": "2026-12-11",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717683250635688197",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7717683250635688197/detail",
-      "lastCheckedAt": "2026-12-14T02:42:28.703008+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717906760897874181",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7717906760897874181/detail",
+      "lastCheckedAt": "2026-12-15T08:58:58.004096+00:00"
+    },
+    {
+      "id": "a8b5c08d8b0a3c0b050e",
+      "company": "字节跳动",
+      "title": "数据科学实习生（搜索） - 抖音电商",
+      "city": "上海",
+      "locations": "字节跳动 · 上海",
+      "direction": "大模型",
+      "requirements": "本科及以上学历在读，统计、数学、计算机、AI等相关专业优先； 熟练SQL+Python，具备数据分析与建模基础； 理解常见统计方法、机器学习基础和实验评估； 对AI/大模型有强兴趣，有实际探索项目经验。",
+      "publishedAt": "2026-12-11",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717870396011219205",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7717870396011219205/detail",
+      "lastCheckedAt": "2026-12-15T08:58:59.170745+00:00"
     },
     {
       "id": "8b4fd5728404fd3f7c1c",
@@ -76,37 +91,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717513390860732725",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717513390860732725/detail",
-      "lastCheckedAt": "2026-12-14T02:42:28.922501+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:58.357904+00:00"
     },
     {
-      "id": "72215d148af5aeef9ea7",
+      "id": "e1b254e5682a9130bd36",
       "company": "字节跳动",
-      "title": "数据科学实习生 - 抖音电商",
+      "title": "AI数据开发实习生 - 国际支付",
       "city": "上海",
-      "locations": "字节跳动 · 上海、杭州",
-      "direction": "大模型",
-      "requirements": "本科及以上学历在读，统计、数学、计算机、AI等相关专业优先； 熟练SQL+Python，具备数据分析与建模基础； 理解常见统计方法、机器学习基础和实验评估； 对AI/大模型有强兴趣，有实际探索项目经验。",
-      "publishedAt": "2026-12-09",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717184138129934645",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7717184138129934645/detail",
-      "lastCheckedAt": "2026-12-14T02:42:29.232646+00:00"
-    },
-    {
-      "id": "acd1ad4be4fa887638b4",
-      "company": "字节跳动",
-      "title": "AI Agent/平台研发实习生 - 集团信息系统",
-      "city": "上海",
-      "locations": "字节跳动 · 北京、上海",
+      "locations": "字节跳动 · 深圳、上海、北京",
       "direction": "Agent",
-      "requirements": "2027届本科及以上学历在读，计算机、机械、电子、建筑、生物、法律等相关专业优先； AI Native：熟练将AI编程与Agent工具融入日常学习与研发，善于用AI快速拆解问题、验证假设，同时保持独立思考并对结果真实性负责； 扎实底子与高自驱：具备良好的编程基础与工程习惯（熟悉Python、Go、Java、TypeScript等至少一门语言），不以资深年限设限，看重快速学习能力、强自驱力与面对模糊问题的高韧性； 工程实干精神：乐于深入真实业务与行业场景，愿意动手做实验、看数据、追归因，不满足于跑通Demo，有把方案打磨到真实可用的耐心与责任心； 协作与时间投入：表达清晰、善于跨方向配合；每周可实习4天及以上、持续3个月以上优先。 加分项 有开源项目、AI作品或竞赛/科研工程实践更佳。",
-      "publishedAt": "2026-12-09",
+      "requirements": "本科及以上学历在读，计算机、软件工程、数据科学、人工智能、应用数学等相关专业； 具备扎实的数据结构、算法及软件工程基础；精通SQL，熟悉数据仓库建模理论与分层实践，具备完整的数据链路开发经验；熟练掌握Python、Java、Scala或Go中的至少一种编程语言，具备良好的工程编码能力； 熟悉Hive、Spark、Flink、Kafka及ClickHouse、StarRocks、Doris等主流联机分析处理引擎中的一种或多种，了解数据倾斜、内存溢出、查询加速等常见问题的定位与优化方法； 熟悉大模型应用开发流程，具备检索增强生成、向量检索、知识库建设、自然语言转SQL、提示词设计与优化、智能体开发等相关实践经验，了解可复用技能封装及基于模型上下文协议的工具接入，具备效果评测与迭代优化意识； 具备良好的业务抽象能力、数据敏感度与跨团队协作能力，重视数据准确性与系统稳定性。",
+      "publishedAt": "2026-12-10",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717187172722837765",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7717187172722837765/detail",
-      "lastCheckedAt": "2026-12-14T02:42:29.976603+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717683250635688197",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7717683250635688197/detail",
+      "lastCheckedAt": "2026-12-15T08:58:59.182260+00:00"
     },
     {
       "id": "919485485aa82323928c",
@@ -121,7 +121,37 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717149556550437125",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717149556550437125/detail",
-      "lastCheckedAt": "2026-12-14T02:42:32.102097+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:58.367971+00:00"
+    },
+    {
+      "id": "acd1ad4be4fa887638b4",
+      "company": "字节跳动",
+      "title": "AI Agent/平台研发实习生 - 集团信息系统",
+      "city": "上海",
+      "locations": "字节跳动 · 北京、上海",
+      "direction": "Agent",
+      "requirements": "2027届本科及以上学历在读，计算机、机械、电子、建筑、生物、法律等相关专业优先； AI Native：熟练将AI编程与Agent工具融入日常学习与研发，善于用AI快速拆解问题、验证假设，同时保持独立思考并对结果真实性负责； 扎实底子与高自驱：具备良好的编程基础与工程习惯（熟悉Python、Go、Java、TypeScript等至少一门语言），不以资深年限设限，看重快速学习能力、强自驱力与面对模糊问题的高韧性； 工程实干精神：乐于深入真实业务与行业场景，愿意动手做实验、看数据、追归因，不满足于跑通Demo，有把方案打磨到真实可用的耐心与责任心； 协作与时间投入：表达清晰、善于跨方向配合；每周可实习4天及以上、持续3个月以上优先。 加分项 有开源项目、AI作品或竞赛/科研工程实践更佳。",
+      "publishedAt": "2026-12-09",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717187172722837765",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7717187172722837765/detail",
+      "lastCheckedAt": "2026-12-15T08:58:59.562279+00:00"
+    },
+    {
+      "id": "72215d148af5aeef9ea7",
+      "company": "字节跳动",
+      "title": "数据科学实习生 - 抖音电商",
+      "city": "上海",
+      "locations": "字节跳动 · 上海、杭州",
+      "direction": "大模型",
+      "requirements": "本科及以上学历在读，统计、数学、计算机、AI等相关专业优先； 熟练SQL+Python，具备数据分析与建模基础； 理解常见统计方法、机器学习基础和实验评估； 对AI/大模型有强兴趣，有实际探索项目经验。",
+      "publishedAt": "2026-12-09",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717184138129934645",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7717184138129934645/detail",
+      "lastCheckedAt": "2026-12-15T08:58:59.634319+00:00"
     },
     {
       "id": "20e3ca003d7921f3977c",
@@ -136,67 +166,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7716846974664313093",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7716846974664313093/detail",
-      "lastCheckedAt": "2026-12-14T02:42:32.209343+00:00"
-    },
-    {
-      "id": "67c4cd4f867e6a954726",
-      "company": "字节跳动",
-      "title": "多模态大模型推理框架研发实习生（视频生成/世界模型） - Seed大模型人才实习",
-      "city": "上海",
-      "locations": "字节跳动 · 北京、上海",
-      "direction": "具身智能",
-      "requirements": "2028届及以后本科及以上学历在读，计算机及相关专业； 熟练掌握Python、C++中至少一门，具备扎实的数据结构、操作系统与并发编程基础，能够独立完成核心模块的设计、开发与调试； 熟悉深度学习模型推理流程及PyTorch等主流框架，理解Attention、KV Cache、批处理、显存管理等机制，具备推理框架、分布式系统或高性能计算相关研发经验； 理解多机多卡执行原理，熟悉张量并行、流水线并行、专家并行中的一种或多种，能够分析通信同步、数据依赖与任务调度对性能和正确性的影响； 具备系统化的性能分析能力，了解GPU计算与存储体系，能够使用Profiling、tracing等工具定位计算、访存、通信及CPU调度瓶颈，并通过实验验证优化效果； 具备良好的工程设计与协作能力，重视接口边界、代码质量、测试与可维护性，能够与算法、计算库及基础设施团队协作，推动复杂问题闭环。 加分项 参与过大模型推理引擎、分布式执行框架或高性能推理服务的核心开发，有开源项目贡献或大规模生产实践经验； 有视频生成、世界模型、多模态或MoE模型推理优化经验，熟悉推理阶段拆分、KV Cache传输、计算通信重叠、异步调度等技术； 具备CUDA/Triton算子开发、NCCL/RDMA通信优化、低精度推理或多代GPU性能适配经验，熟悉Kubernetes/Docker，有GPU集群部署与故障排查经验。",
-      "publishedAt": "2026-12-08",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7716855480514529541",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7716855480514529541/detail",
-      "lastCheckedAt": "2026-12-14T02:42:32.335112+00:00"
-    },
-    {
-      "id": "41d2975be458cf6b727a",
-      "company": "哔哩哔哩",
-      "title": "视频多模态大模型算法实习生（内容理解与推荐方向）",
-      "city": "上海",
-      "locations": "哔哩哔哩 · 上海",
-      "direction": "多模态",
-      "requirements": "计算机科学、人工智能、数学等相关专业硕士或博士在校生。 具备视频多模态大模型相关知识，熟悉视频多模态大模型及长视频内容理解，了解主流开源模型。 对视频内容理解在推荐系统中的价值有基本认知，愿意深入理解 caption、标签、实体识别等能力如何服务于推荐效果。 关注技术前沿，对人工智能技术开发与应用充满热情，具备优秀的学习能力和自我驱动力。 每周到岗不少于 4 天，连续实习不少于 3 个月。 加分项 有业务场景视频 caption 落地经验，尤其是推荐系统、内容理解、视频搜索/推荐相关场景。 做过视频 caption 优化与评测闭环，包括数据建设、标注规范、质量评估、badcase 分析和效果迭代。 有视频实体识别、人物/角色归一化、影视/动漫 IP",
-      "publishedAt": "2026-12-08",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bilibili_campus/internship%3A31654",
-      "applyUrl": "https://jobs.bilibili.com/campus/positions/31654?type=0",
-      "lastCheckedAt": "2026-12-14T02:42:32.459075+00:00"
-    },
-    {
-      "id": "ca226eafdf3ad119c07c",
-      "company": "字节跳动",
-      "title": "豆包语音大模型计算语言学实习生（阿拉伯语/葡萄牙语/意大利语） - Data语音",
-      "city": "上海",
-      "locations": "字节跳动 · 北京、上海",
-      "direction": "大模型",
-      "requirements": "本科及以上学历在读，翻译、小语种（阿拉伯语/葡萄牙语/意大利语等）、计算语言学等相关专业优先； 对人工智能、大语言模型、自然语言处理有相关经验或兴趣者优先； 有翻译理论基础，或参与口笔译相关经验者优先； 具备基本的数据分析能力，熟练使用Excel、Python等工具者优先； 英文方向有CATTI口/笔译二级及以上证书者优先；小语种方向（阿拉伯语/西班牙语等）有相关小语种能力证书或证明者优先； 每周出勤至少4天，能够长期实习者优先。",
-      "publishedAt": "2026-12-08",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7716839040046254341",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7716839040046254341/detail",
-      "lastCheckedAt": "2026-12-14T02:42:32.495676+00:00"
-    },
-    {
-      "id": "66b0c5515345993fce39",
-      "company": "字节跳动",
-      "title": "AIGC产品实习生 - Data-抖音/直播/电商/剪映",
-      "city": "上海",
-      "locations": "字节跳动 · 北京、上海、深圳",
-      "direction": "Agent",
-      "requirements": "本科及以上学历在读； 有AIGC视觉产品、大模型、智能Agent工具产品经验者优先；熟悉互联网产品研发全流程，可独立负责产品需求设计、迭代推进与跨部门协作，具备较强问题攻坚能力； 热衷AI新技术探索，日常熟练使用Codex、ClaudeCode等AI辅助工具，具备产品提效、场景创新思维； 逻辑清晰、细心负责，具备优秀的需求拆解、流程梳理、数据复盘和文案沉淀能力，有前后端开发经验者优先。",
-      "publishedAt": "2026-12-08",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7716817537443399989",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7716817537443399989/detail",
-      "lastCheckedAt": "2026-12-14T02:42:32.582000+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:58.429118+00:00"
     },
     {
       "id": "173ec0fa7bfd11e8bd2a",
@@ -211,7 +181,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709837103472134453",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7709837103472134453/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.491644+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:59.972013+00:00"
     },
     {
       "id": "f2d8c7797af4ae51c2b5",
@@ -226,22 +196,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709837048687233285",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7709837048687233285/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.503624+00:00"
-    },
-    {
-      "id": "f19009a18659e99c2506",
-      "company": "字节跳动",
-      "title": "算力资源调度平台研发实习生 - Commercial AI",
-      "city": "上海",
-      "locations": "字节跳动 · 上海、北京",
-      "direction": "AI 工程",
-      "requirements": "本科及以上学历在读； 计算机基础知识扎实，熟悉常见的服务端技术组件，具备服务端系统或基础平台研发经验； 编码能力优秀，对代码质量与代码风格有高标准要求，对所熟悉的编程语言有一定的深入了解； 能够理解复杂业务约束并进行合理的抽象，有良好的系统设计能力，对算力资源管理、调度与效率优化方向有浓厚兴趣，有GPU资源管理与调度经验优先； 逻辑清晰、沟通高效，主动性、自驱力与学习能力强，擅长使用大模型能力辅助研发、分析与问题解决。",
-      "publishedAt": "2026-11-18",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709426690371864885",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7709426690371864885/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.548383+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:59.997998+00:00"
     },
     {
       "id": "39d0354209ff3a2720ab",
@@ -256,7 +211,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709459017546402101",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7709459017546402101/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.553113+00:00"
+      "lastCheckedAt": "2026-12-15T08:59:00.234452+00:00"
+    },
+    {
+      "id": "f19009a18659e99c2506",
+      "company": "字节跳动",
+      "title": "算力资源调度平台研发实习生 - Commercial AI",
+      "city": "上海",
+      "locations": "字节跳动 · 上海、北京",
+      "direction": "AI 工程",
+      "requirements": "本科及以上学历在读； 计算机基础知识扎实，熟悉常见的服务端技术组件，具备服务端系统或基础平台研发经验； 编码能力优秀，对代码质量与代码风格有高标准要求，对所熟悉的编程语言有一定的深入了解； 能够理解复杂业务约束并进行合理的抽象，有良好的系统设计能力，对算力资源管理、调度与效率优化方向有浓厚兴趣，有GPU资源管理与调度经验优先； 逻辑清晰、沟通高效，主动性、自驱力与学习能力强，擅长使用大模型能力辅助研发、分析与问题解决。",
+      "publishedAt": "2026-11-18",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709426690371864885",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7709426690371864885/detail",
+      "lastCheckedAt": "2026-12-15T08:59:00.277778+00:00"
     },
     {
       "id": "6543df1521249232d7fa",
@@ -271,22 +241,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7708593744442886453",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7708593744442886453/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.703292+00:00"
-    },
-    {
-      "id": "a5b1cf6c6b0fcf9b3784",
-      "company": "字节跳动",
-      "title": "Agent开发实习生 - APM",
-      "city": "上海",
-      "locations": "字节跳动 · 北京、上海、深圳",
-      "direction": "Agent",
-      "requirements": "本科及以上学历在读，计算机、软件工程等相关专业优先； 具有扎实的编程功底，良好的设计能力和编程习惯； 熟练掌握Objective-C/Swift/Java/Kotlin/C++中至少一门语言； 有丰富的AI工具使用经验。 加分项 有LLM应用或Agent开发经验，或深度使用AI编程工具的实践； 有全栈技术基础。",
-      "publishedAt": "2026-11-13",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7707589374913759541",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7707589374913759541/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.854030+00:00"
+      "lastCheckedAt": "2026-12-15T08:59:00.302294+00:00"
     },
     {
       "id": "04a2886357b2f6b0ded8",
@@ -301,7 +256,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7707586792893843717",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7707586792893843717/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.930821+00:00"
+      "lastCheckedAt": "2026-12-15T08:59:00.353554+00:00"
+    },
+    {
+      "id": "a5b1cf6c6b0fcf9b3784",
+      "company": "字节跳动",
+      "title": "Agent开发实习生 - APM",
+      "city": "上海",
+      "locations": "字节跳动 · 北京、上海、深圳",
+      "direction": "Agent",
+      "requirements": "本科及以上学历在读，计算机、软件工程等相关专业优先； 具有扎实的编程功底，良好的设计能力和编程习惯； 熟练掌握Objective-C/Swift/Java/Kotlin/C++中至少一门语言； 有丰富的AI工具使用经验。 加分项 有LLM应用或Agent开发经验，或深度使用AI编程工具的实践； 有全栈技术基础。",
+      "publishedAt": "2026-11-13",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7707589374913759541",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7707589374913759541/detail",
+      "lastCheckedAt": "2026-12-15T08:59:00.364667+00:00"
     },
     {
       "id": "f430b8b8916c49e1d41b",
@@ -316,52 +286,52 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7706848791382919429",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7706848791382919429/detail",
-      "lastCheckedAt": "2026-12-14T02:42:31.113938+00:00"
+      "lastCheckedAt": "2026-12-15T08:59:00.657507+00:00"
     },
     {
-      "id": "3d4c42abde7ad1a63f6a",
+      "id": "97bbfa971ec3809a09e5",
+      "company": "快手",
+      "title": "推荐算法实习生-【新回推荐／大模型与Agent方向】",
+      "city": "北京",
+      "locations": "快手 · 北京",
+      "direction": "Agent",
+      "requirements": "计算机、人工智能、数学、统计学或相关专业硕士及以上在读； 熟悉 Python，了解 C++ 或 Java，具备扎实的数据结构和算法基础、良好的编码能力；熟悉 Linux 开发环境，能够使用 PyTorch、TensorFlow 等至少一种主流深度学习框架开展实验； 了解大语言模型的基本原理，具有大模型、agent 等相关方向的科研、项目或实习经历，在模型微调、检索增强生成（RAG）、agent 开发、模型评测等一个或多个方向具备实践经验； 具备扎实的机器学习、深度学习基础，了解推荐系统的基本架构与常用算法，包括召回、排序、用户兴趣建模等，对用户冷启动、数据稀疏等问题有基本认识； 善于阅读英文文献，具备良好的学习能力、数据分析能力和问题解决能力，对探索 AI 技术在真实推荐场景中的应用有热情，具有良好的沟通协作能力。",
+      "publishedAt": "2026-12-14",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33748",
+      "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33748",
+      "lastCheckedAt": "2026-12-15T08:58:57.685761+00:00"
+    },
+    {
+      "id": "001ba6897287805b922d",
       "company": "字节跳动",
-      "title": "AI研发实习生 - 中国交易与广告",
-      "city": "上海",
-      "locations": "字节跳动 · 上海",
+      "title": "抖音作者变现治理策略（大模型识别方向）实习生 - 抖音社区治理",
+      "city": "北京",
+      "locations": "字节跳动 · 北京",
       "direction": "Agent",
-      "requirements": "本科及以上学历在读，计算机、通信和电子信息科学等相关专业优先； 热爱计算机科学和技术，熟悉至少一门编程语言，包括但不仅限于：C/C++、Python、Go、Java； 掌握扎实的计算机基础知识，深入理解数据结构、算法和操作系统知识； 有优秀的逻辑分析能力，能够对业务逻辑进行合理的抽象和拆分； 对AIGC相关技术感兴趣，有AI Agent建设经验者优先； 有项目经验优先，每周出勤至少4天，实习4-6个月及以上。",
-      "publishedAt": "2026-11-06",
+      "requirements": "本科及以上学历在读； 具有一定实习经验，实习期间负责过大模型Agent应用/内容运营/作者运营等相关工作；对数据有敏感性，有模型应用能力，具备较强的数据分析、使用和总结能力，善于通过数据发现和论证问题； 模型运营策略、作者变现治理策略、电商行业生态、生态角色运营等相关经验者优先。",
+      "publishedAt": "2026-12-14",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7704991696806824245",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7704991696806824245/detail",
-      "lastCheckedAt": "2026-12-14T02:42:31.082684+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7719044032741968133",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7719044032741968133/detail",
+      "lastCheckedAt": "2026-12-15T08:58:57.698685+00:00"
     },
     {
-      "id": "6df0a7fffff49c586ce0",
-      "company": "快手",
-      "title": "应用算法实习生（增长方向）",
+      "id": "c324749d077cfc77aeea",
+      "company": "字节跳动",
+      "title": "语音大模型数据实习生（音频生成和小语种方向） - Data语音",
       "city": "北京",
-      "locations": "快手 · 北京",
+      "locations": "字节跳动 · 北京",
       "direction": "Agent",
-      "requirements": "计算机、数学、统计等相关专业，机器学习、深度学习、人工智能等方向的硕士或博士优先； 熟悉常用机器学习算法，了解因果推断或 uplift 建模方法，了解时序预测或回归类模型； 了解大模型的微调和训练方法，了解 Agent 的相关技术，如工具调用、规划、检索增强； 优秀的算法和编程能力，熟悉 Python、Java 或 C++ 中的一门以上，了解 Hive、Spark 等大数据处理工具，了解主流深度学习框架； 良好的团队协作意识，有技术激情，能够胜任有挑战的工作； 在顶级机器学习、NLP 和 AI 领域的会议或期刊有文章发表者优先考虑。",
-      "publishedAt": "2026-12-11",
+      "requirements": "本科及以上学历在读，语音学、语言学、计算语言学、小语种、英语、汉语言、录音艺术等相关专业； 熟练掌握至少1门小语种； 具备优秀的听觉审美，对配音风格和语音生成效果有敏锐的感知能力； 具备较强的逻辑思维，富有创新精神，解决问题能力强；较强的分析和沟通能力，擅长从评测数据中发现有价值的产品改善建议，并能推动落地； 有大语言模型任务设计和数据分析工作经历者优先，有语音学或音系学研究经历/感知实验设计/论文发表优先；会使用AI工具/Agent/Workflow/基础编程/了解语音生成大模型原理或评测方案者优先；具备配音相关经历、文本创作能力、熟练使用Adobe Audition等软件处理音频者优先；一周可到岗五天、可长期实习者优先。",
+      "publishedAt": "2026-12-14",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33736",
-      "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33736",
-      "lastCheckedAt": "2026-12-14T02:42:31.226754+00:00"
-    },
-    {
-      "id": "d71f6d2bf584e621b489",
-      "company": "快手",
-      "title": "AI产品实习生（小游戏 AIGC平台）-【商业化】",
-      "city": "北京",
-      "locations": "快手 · 北京",
-      "direction": "多模态",
-      "requirements": "本科及以上在校生，计算机、统计学、交互设计或相关专业优先；每周可到岗4—5天，实习3个月以上，能长期实习者优先； 具备良好的产品思维与逻辑分析能力，能将模糊需求拆解为具体问题与可执行方案；有AI产品、创作工具、内容平台或游戏相关实习经验者优先； 对大语言模型（LLM）、多模态模型及Agent有浓厚兴趣，熟悉主流AI工具，愿意动手验证技术能力与应用边界；具备AI相关实践作品者优先，如使用AI制作的小游戏、小工具、小应用等，或参与的Agent项目等，请在简历中附上链接或说明； 具备良好的数据分析能力，掌握SQL及常用数据分析工具，能够围绕业务问题拆解指标、分析原因，并通过数据验证产品效果； 热爱游戏，游戏体验丰富，对小游戏生态、内容创作及用户需求有敏锐感知，能够从创作者与玩家双重视角发现问题、提出优化建议； 自驱力强，乐于探索并拥抱变化，具备良好的沟通协调能力与执行力，能够主动推动跨团队协作，对解决复杂问题有耐心、有热情。",
-      "publishedAt": "2026-12-11",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33733",
-      "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33733",
-      "lastCheckedAt": "2026-12-14T02:42:31.282517+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7719049674053011765",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7719049674053011765/detail",
+      "lastCheckedAt": "2026-12-15T08:58:57.715703+00:00"
     },
     {
       "id": "1565c5bcc1b9e575d063",
@@ -376,22 +346,37 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911060001",
       "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911060001",
-      "lastCheckedAt": "2026-12-14T02:42:31.429920+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:57.629086+00:00"
     },
     {
-      "id": "d96a05030ebb08b0ddaf",
-      "company": "阿里巴巴",
-      "title": "研究型实习生-AIGC 训练系统与算法优化",
-      "city": "杭州",
-      "locations": "阿里巴巴 · 杭州",
-      "direction": "后训练 / RL",
-      "requirements": "计算机、人工智能、软件工程、数学、统计等相关专业硕士或博士在读，可连续全职实习至少 6 个月。 具备扎实的机器学习、深度学习与优化理论基础，熟悉 Diffusion、Flow Matching 等生成建模方法，能够分析训练目标、噪声调度与采样过程对模型质量和稳定性的影响。 理解 DiT、VAE 与条件编码器在 AIGC 模型中的作用，熟悉 LoRA 等参数高效微调方法，以及监督微调、偏好优化与强化学习的原理和适用条件。 熟练使用 Python、PyTorch 和 Linux，熟悉 1～2 种训练框架或工具库，如 Diffusers、DiffSynth-Studio、DeepSpeed 等，能够独立实现算法、修改训练流程并定位数值或性能问题。 具备独立研究与实验分析能力，能够建立合理的基线与消融对照，综合生成质量、泛化表现和训练成本评估方案，识别数据与评测偏差，判断结论的适用范围。 具备良好的英文论文阅读、写作与技术表达能力，对 AIGC 与 AI Infra 研究有持续兴趣，能够形成独立判断并与算法、平台团队有效协作。 加分项 以下任一项均可作为加分。 有图像或视频生成、编辑、个性化定制等方向的研究经验，提出并实现过模型结构、微调方法或采样与蒸馏算法的改进，并在生成质量、泛化能力或计算效率上取得可复现的收益。 有训练框架、分布式计算或 GPU 性能优化的核心研发经验，能够结合算法与系统分析瓶颈，并取得可复现的效率或稳定性改进。 以主要作者身份在 CVPR、ICCV、ECCV、NeurIPS、ICML、ICLR、ACM MM、MLSys、OSDI、SOSP 等相关会议发表过论文，或有高质量开源贡献、相关竞赛优异成绩。",
+      "id": "6df0a7fffff49c586ce0",
+      "company": "快手",
+      "title": "应用算法实习生（增长方向）",
+      "city": "北京",
+      "locations": "快手 · 北京",
+      "direction": "Agent",
+      "requirements": "计算机、数学、统计等相关专业，机器学习、深度学习、人工智能等方向的硕士或博士优先； 熟悉常用机器学习算法，了解因果推断或 uplift 建模方法，了解时序预测或回归类模型； 了解大模型的微调和训练方法，了解 Agent 的相关技术，如工具调用、规划、检索增强； 优秀的算法和编程能力，熟悉 Python、Java 或 C++ 中的一门以上，了解 Hive、Spark 等大数据处理工具，了解主流深度学习框架； 良好的团队协作意识，有技术激情，能够胜任有挑战的工作； 在顶级机器学习、NLP 和 AI 领域的会议或期刊有文章发表者优先考虑。",
       "publishedAt": "2026-12-11",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911020003",
-      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911020003",
-      "lastCheckedAt": "2026-12-14T02:42:31.604135+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33736",
+      "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33736",
+      "lastCheckedAt": "2026-12-15T08:58:57.653544+00:00"
+    },
+    {
+      "id": "d71f6d2bf584e621b489",
+      "company": "快手",
+      "title": "AI产品实习生（小游戏 AIGC平台）-【商业化】",
+      "city": "北京",
+      "locations": "快手 · 北京",
+      "direction": "多模态",
+      "requirements": "本科及以上在校生，计算机、统计学、交互设计或相关专业优先；每周可到岗4—5天，实习3个月以上，能长期实习者优先； 具备良好的产品思维与逻辑分析能力，能将模糊需求拆解为具体问题与可执行方案；有AI产品、创作工具、内容平台或游戏相关实习经验者优先； 对大语言模型（LLM）、多模态模型及Agent有浓厚兴趣，熟悉主流AI工具，愿意动手验证技术能力与应用边界；具备AI相关实践作品者优先，如使用AI制作的小游戏、小工具、小应用等，或参与的Agent项目等，请在简历中附上链接或说明； 具备良好的数据分析能力，掌握SQL及常用数据分析工具，能够围绕业务问题拆解指标、分析原因，并通过数据验证产品效果； 热爱游戏，游戏体验丰富，对小游戏生态、内容创作及用户需求有敏锐感知，能够从创作者与玩家双重视角发现问题、提出优化建议； 自驱力强，乐于探索并拥抱变化，具备良好的沟通协调能力与执行力，能够主动推动跨团队协作，对解决复杂问题有耐心、有热情。",
+      "publishedAt": "2026-12-11",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33733",
+      "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33733",
+      "lastCheckedAt": "2026-12-15T08:58:57.961958+00:00"
     },
     {
       "id": "7f097b3bc96049b8d10e",
@@ -406,22 +391,37 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911020002",
       "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911020002",
-      "lastCheckedAt": "2026-12-14T02:42:31.653291+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:57.966301+00:00"
     },
     {
-      "id": "cfef4869b0bf40d8c420",
-      "company": "字节跳动",
-      "title": "数据科学实习生 - 抖音电商",
-      "city": "北京",
-      "locations": "字节跳动 · 北京",
-      "direction": "大模型",
-      "requirements": "本科及以上学历在读，统计、数学、计算机、AI等相关专业优先； 熟练SQL+Python，具备数据分析与建模基础； 理解常见统计方法、机器学习基础和实验评估； 对AI/大模型有强兴趣，有实际探索项目经验。",
+      "id": "d96a05030ebb08b0ddaf",
+      "company": "阿里巴巴",
+      "title": "研究型实习生-AIGC 训练系统与算法优化",
+      "city": "杭州",
+      "locations": "阿里巴巴 · 杭州",
+      "direction": "后训练 / RL",
+      "requirements": "计算机、人工智能、软件工程、数学、统计等相关专业硕士或博士在读，可连续全职实习至少 6 个月。 具备扎实的机器学习、深度学习与优化理论基础，熟悉 Diffusion、Flow Matching 等生成建模方法，能够分析训练目标、噪声调度与采样过程对模型质量和稳定性的影响。 理解 DiT、VAE 与条件编码器在 AIGC 模型中的作用，熟悉 LoRA 等参数高效微调方法，以及监督微调、偏好优化与强化学习的原理和适用条件。 熟练使用 Python、PyTorch 和 Linux，熟悉 1～2 种训练框架或工具库，如 Diffusers、DiffSynth-Studio、DeepSpeed 等，能够独立实现算法、修改训练流程并定位数值或性能问题。 具备独立研究与实验分析能力，能够建立合理的基线与消融对照，综合生成质量、泛化表现和训练成本评估方案，识别数据与评测偏差，判断结论的适用范围。 具备良好的英文论文阅读、写作与技术表达能力，对 AIGC 与 AI Infra 研究有持续兴趣，能够形成独立判断并与算法、平台团队有效协作。 加分项 以下任一项均可作为加分。 有图像或视频生成、编辑、个性化定制等方向的研究经验，提出并实现过模型结构、微调方法或采样与蒸馏算法的改进，并在生成质量、泛化能力或计算效率上取得可复现的收益。 有训练框架、分布式计算或 GPU 性能优化的核心研发经验，能够结合算法与系统分析瓶颈，并取得可复现的效率或稳定性改进。 以主要作者身份在 CVPR、ICCV、ECCV、NeurIPS、ICML、ICLR、ACM MM、MLSys、OSDI、SOSP 等相关会议发表过论文，或有高质量开源贡献、相关竞赛优异成绩。",
+      "publishedAt": "2026-12-11",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911020003",
+      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911020003",
+      "lastCheckedAt": "2026-12-15T08:58:58.050125+00:00"
+    },
+    {
+      "id": "be1a9f11f0d5cc53c6c9",
+      "company": "阿里巴巴",
+      "title": "商品合规算法实习生",
+      "city": "杭州",
+      "locations": "阿里巴巴 · 杭州",
+      "direction": "多模态",
+      "requirements": "计算机、人工智能、数学、信息安全等相关专业本科及以上学历 扎实的机器学习与深度学习功底，熟练使用 PyTorch / TensorFlow，工程实现与数据分析能力可靠。 在以下至少一个方向有相关落地经验：多模态理解（图文视频）、细粒度视觉感知与目标检测、NLP 文本表征与检索、异常检测或风控反欺诈。 熟悉大模型技术栈：Prompt 工程、SFT / RLHF / DPO、蒸馏、RAG 与 Agent 架构，有垂直领域模型训练与上线经验者优先。 具备大规模数据处理能力，熟悉 ODPS / Spark 等离线计算与向量检索，关注推理成本与时效。 风险与合规意识强，理解监管要求，对涉政、敏感信息有基本判断力；能适应突发风险事件的快速响应节奏。 逻辑严谨，能把模糊的业务标准拆解为可评测、可归因的算法问题；沟通与跨团队协作能力良好。 加分项 有内容安全、商品合规、知产或审核算法相关经验。 有知识图谱 / 本体建模、GraphRAG、知识自动生产经验。 有蓝军对抗、评测基准建设、因果推断或 A/B 实验经验。 顶会论文、技术专利、开源贡献或竞赛获奖。",
       "publishedAt": "2026-12-10",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717563155041257733",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7717563155041257733/detail",
-      "lastCheckedAt": "2026-12-14T02:42:28.913327+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199910980001",
+      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199910980001",
+      "lastCheckedAt": "2026-12-15T08:58:58.041147+00:00"
     },
     {
       "id": "a68fceb771ae24dce041",
@@ -436,22 +436,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717644130130839861",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717644130130839861/detail",
-      "lastCheckedAt": "2026-12-14T02:42:31.741972+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:58.069728+00:00"
     },
     {
-      "id": "be1a9f11f0d5cc53c6c9",
-      "company": "阿里巴巴",
-      "title": "商品合规算法实习生",
-      "city": "杭州",
-      "locations": "阿里巴巴 · 杭州",
-      "direction": "多模态",
-      "requirements": "计算机、人工智能、数学、信息安全等相关专业本科及以上学历，2 年以上算法相关经验。 扎实的机器学习与深度学习功底，熟练使用 PyTorch / TensorFlow，工程实现与数据分析能力可靠。 在以下至少一个方向有实际落地经验：多模态理解（图文视频）、细粒度视觉感知与目标检测、NLP 文本表征与检索、异常检测或风控反欺诈。 熟悉大模型技术栈：Prompt 工程、SFT / RLHF / DPO、蒸馏、RAG 与 Agent 架构，有垂直领域模型训练与上线经验者优先。 具备大规模数据处理能力，熟悉 ODPS / Spark 等离线计算与向量检索，关注推理成本与时效。 风险与合规意识强，理解监管要求，对涉政、敏感信息有基本判断力；能适应突发风险事件的快速响应节奏。 逻辑严谨，能把模糊的业务标准拆解为可评测、可归因的算法问题；沟通与跨团队协作能力良好。 加分项 有内容安全、商品合规、知产或审核算法相关经验。 有知识图谱 / 本体建模、GraphRAG、知识自动生产经验。 有蓝军对抗、评测基准建设、因果推断或 A/B 实验经验。 有多语种、跨地域合规或出海业务经验。 顶会论文、技术专利、开源贡献或竞赛获奖。",
+      "id": "cfef4869b0bf40d8c420",
+      "company": "字节跳动",
+      "title": "数据科学实习生 - 抖音电商",
+      "city": "北京",
+      "locations": "字节跳动 · 北京",
+      "direction": "大模型",
+      "requirements": "本科及以上学历在读，统计、数学、计算机、AI等相关专业优先； 熟练SQL+Python，具备数据分析与建模基础； 理解常见统计方法、机器学习基础和实验评估； 对AI/大模型有强兴趣，有实际探索项目经验。",
       "publishedAt": "2026-12-10",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199910980001",
-      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199910980001",
-      "lastCheckedAt": "2026-12-14T02:42:31.883090+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717563155041257733",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7717563155041257733/detail",
+      "lastCheckedAt": "2026-12-15T08:58:59.221830+00:00"
     },
     {
       "id": "bf5c99d4fc9cb21f2acc",
@@ -466,7 +466,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717246421699250437",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717246421699250437/detail",
-      "lastCheckedAt": "2026-12-14T02:42:29.499680+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:58.363238+00:00"
     },
     {
       "id": "d8dbddda96b384c741c5",
@@ -481,7 +481,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717266122991438085",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717266122991438085/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.071082+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:59.596485+00:00"
     },
     {
       "id": "297d3450bbc7f2b1673f",
@@ -496,37 +496,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7716813231244200197",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7716813231244200197/detail",
-      "lastCheckedAt": "2026-12-14T02:42:32.301107+00:00"
-    },
-    {
-      "id": "ca48d18bd2f0ac171a59",
-      "company": "阿里巴巴",
-      "title": "大模型推理系统研发实习生（RSI 方向）",
-      "city": "杭州",
-      "locations": "阿里巴巴 · 杭州",
-      "direction": "Agent",
-      "requirements": "计算机或相关专业在读学生，具备扎实的编程和调试能力，熟练使用 Python，能够阅读和修改 C++、CUDA 或 Go 中至少一种语言的代码。 对推理系统或 Coding Agent 至少一个方向有实践经验。例如，使用或修改过 RTP-LLM、vLLM、SGLang 等推理引擎，做过 GPU 算子优化，或为 Coding Agent 开发过工具、技能、自动化评测流程。 具备基本的实验设计能力，能把一个问题转化为可验证的假设，选择合适的基线与指标，并根据数据解释结果。 有推理引擎开源贡献、GPU Profiling、性能 Benchmark、Agent 轨迹分析或评测集建设经验者优先。 实习时长要求6个月及以上。",
-      "publishedAt": "2026-12-08",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199910900003",
-      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199910900003",
-      "lastCheckedAt": "2026-12-14T02:42:32.430418+00:00"
-    },
-    {
-      "id": "949b47e0e73265072c48",
-      "company": "字节跳动",
-      "title": "多模态数据算法实习生 - 模型数据工程",
-      "city": "北京",
-      "locations": "字节跳动 · 北京",
-      "direction": "多模态",
-      "requirements": "本科及以上学历在读； 熟悉大模型相关技术，或者NLP、CV等相关领域技术； 编程基本功扎实、熟悉常用数据结构和算法，有数据处理的经验； 熟悉常见的大模型结构，掌握相关的大模型基础知识； 有大模型预训练经验者优先；Prompt Egineering解决各类问题经验丰富者优先。",
-      "publishedAt": "2026-12-07",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7716469454121584949",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7716469454121584949/detail",
-      "lastCheckedAt": "2026-12-14T02:42:29.713419+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:58.459200+00:00"
     },
     {
       "id": "5faad6ec56c7dca4e921",
@@ -541,22 +511,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33665",
       "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33665",
-      "lastCheckedAt": "2026-12-14T02:42:30.088271+00:00"
-    },
-    {
-      "id": "7715b0881bea6960f3f3",
-      "company": "字节跳动",
-      "title": "AI短剧数据分析与内容创作实习生（女频方向） - TikTok",
-      "city": "北京",
-      "locations": "字节跳动 · 北京",
-      "direction": "Agent",
-      "requirements": "本科及以上学历在读，统计、数学、计算机、传媒等相关专业优先； 熟练使用工具进行分析，能独立完成从数据到结论的分析；有统计思维，能识别样本偏差、混淆因素等常见陷阱； 熟悉Codex、Claude Code等AI工具，了解Agent、Skill、提示词等工作流的搭建方法，自己搭建过自动化工作流的优先； 爱看短剧，熟悉女频题材，对人物关系、女性情绪和剧情钩子敏感，能判断一个故事为什么吸引人； 英语良好，熟悉国际化短剧、美剧或国际化网文，对欧美生活文化和互联网趋势敏感，有国际化背景的留学或生活经历的优先； 有上进心、自学能力强，愿意主动研究新内容和新工具；表达清晰，能把分析结论讲明白，让编剧和运营用得上；每周出勤5天，连续实习3个月以上优先。 加分项： 有过爆款的短视频创作者； 做过内容平台或短视频的数据分析。",
-      "publishedAt": "2026-12-04",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7715368513913145605",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7715368513913145605/detail",
-      "lastCheckedAt": "2026-12-14T02:42:29.981616+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:59.883001+00:00"
     },
     {
       "id": "3584a49b0fe5c1aa85b5",
@@ -571,7 +526,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7711614399706007861",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7711614399706007861/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.260716+00:00"
+      "lastCheckedAt": "2026-12-15T08:58:59.951224+00:00"
     },
     {
       "id": "116c9770c291477586ce",
@@ -586,7 +541,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709427746365753605",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7709427746365753605/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.587591+00:00"
+      "lastCheckedAt": "2026-12-15T08:59:00.240175+00:00"
     },
     {
       "id": "3b0015e340119df99d12",
@@ -601,7 +556,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33358",
       "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33358",
-      "lastCheckedAt": "2026-12-14T02:42:30.569092+00:00"
+      "lastCheckedAt": "2026-12-15T08:59:00.296437+00:00"
     },
     {
       "id": "4d0930cf0a89f8db4330",
@@ -616,7 +571,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7708646033999497477",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7708646033999497477/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.614885+00:00"
+      "lastCheckedAt": "2026-12-15T08:59:00.337695+00:00"
     },
     {
       "id": "8bdcc24ea41a7b472a8a",
@@ -631,22 +586,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7707220504536434949",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7707220504536434949/detail",
-      "lastCheckedAt": "2026-12-14T02:42:30.936035+00:00"
+      "lastCheckedAt": "2026-12-15T08:59:00.639113+00:00"
     },
     {
-      "id": "a2cf3962587d0dd28dea",
+      "id": "fea859cbbdff14cccbbb",
       "company": "字节跳动",
-      "title": "后端开发实习生 - 国际化广告业务",
+      "title": "AI内容创作实习生 - 剪映CapCut",
       "city": "北京",
-      "locations": "字节跳动 · 北京",
-      "direction": "Agent",
-      "requirements": "本科及以上学历在读，计算机、软件工程或相关专业； 具备扎实的计算机基础，掌握常用数据结构与算法，了解计算机网络、操作系统和数据库基础知识； 熟悉Go、Python、Java等至少一门后端开发语言，具备良好的编码习惯，能够完成后端功能开发与调试； 具备AI Agent和数据平台相关项目经验，课程项目、科研项目、个人项目或实习项目均可，能够清晰说明自己承担的工作、实现方案及遇到的问题； 了解Agent的基本工作方式，如大模型调用、工具调用、工作流编排或RAG，具备数据接入、数据处理、SQL查询或数据服务开发的实践经验； 具备良好的学习能力、问题分析能力和团队协作意识，对Agent应用及数据平台研发有兴趣，实习至少3个月，每周到岗3天及以上，能够保证稳定的实习时间。",
-      "publishedAt": "2026-11-09",
+      "locations": "字节跳动 · 深圳、北京",
+      "direction": "多模态",
+      "requirements": "本科及以上学历在读，计算机、软件工程、人工智能等相关专业优先； 有真实AI内容创作经验，能提供本人深度参与的作品、账号或案例； 在B站、抖音等公开平台发布过AI作品，并有播放、点赞或互动表现较好的代表作； 熟悉常用AI创作工具，能够独立完成从创意到成片的主要环节； 具备较好的内容判断、创意表达和动手能力，能持续复盘并总结方法；学习能力强，沟通协作顺畅，每周可出勤4天，可连续实习4个月。 加分项： 了解Agent，使用过优秀的创作Skill，或自己开发过Skill、搭建过Workflow； 熟悉图片、视频、音频等多模态创作链路； 能够结合内容数据判断问题，并形成可落地的产品优化建议。",
+      "publishedAt": "2026-11-10",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7706096470659877173",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7706096470659877173/detail",
-      "lastCheckedAt": "2026-12-14T02:42:31.065106+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7706477147184384261",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7706477147184384261/detail",
+      "lastCheckedAt": "2026-12-15T08:59:00.679508+00:00"
     }
   ]
 }
