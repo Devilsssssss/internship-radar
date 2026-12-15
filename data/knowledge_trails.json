@@ -13,20 +13,35 @@
           "milestones": [
             {
               "title": "InstructGPT",
-              "url": "https://arxiv.org/abs/2203.02155"
+              "url": "https://arxiv.org/abs/2203.02155",
+              "focus": "看三阶段流程图，分别标出示范、偏好对和在线样本的来源。"
             },
             {
               "title": "Proximal Policy Optimization",
-              "url": "https://arxiv.org/abs/1707.06347"
+              "url": "https://arxiv.org/abs/1707.06347",
+              "focus": "对照裁剪目标，分别代入正负优势，观察哪一侧停止获益。"
             }
           ],
-          "bottleneck": "面试追问：PPO 的 clipping、KL 惩罚和 value baseline 各自约束什么？奖励模型在哪些分布外回答上容易给错分，如何用人工抽检和对抗样本发现？",
+          "bottleneck": "PPO 的 clipping、KL 惩罚和 value baseline 各自约束什么？奖励模型在哪些分布外回答上容易给错分，如何用人工抽检和对抗样本发现？",
           "tags": [
             "SFT",
             "RLHF",
             "PPO"
           ],
-          "evolution": "示范学习到基于偏好的对齐"
+          "evolution": "示范学习到基于偏好的对齐",
+          "learning": {
+            "concepts": "假设两个摘要都通顺，只有其中一个保留了关键日期。示范微调让模型模仿好摘要，偏好比较让奖励模型学习这两者的排序。在线采样后，价值模型估计这一步的预期回报，策略根据超出预期的部分更新。若长文总是得高分，可用等长摘要检查奖励模型有没有学偏。",
+            "mechanics": [
+              "对齐 prompt、response、shifted labels 与 ignore_index，明确 loss 只覆盖哪些 token。",
+              "PPO 中分开理解 policy、reference、reward 与 value/critic 的作用，并追踪 KL 约束。"
+            ],
+            "practice": [
+              "手算一条多轮对话的有效监督 token mask，检查 padding、EOS 和截断。",
+              "画出 rollout、奖励打分、advantage、policy update 的数据流，并标出每个模型版本。"
+            ],
+            "question": "若一条样本有 12 个提示词 token、3 个回答 token 和 1 个 EOS，哪些位置参与 SFT？",
+            "answer": "假设只监督回答并保留 EOS，有效标签共 4 个。用提示词最后一位的输出预测回答首词，再依次预测后两个词和 EOS。把提示词从损失里屏蔽，仍然允许回答读到它。"
+          }
         },
         {
           "id": "dpo",
@@ -37,42 +52,72 @@
           "milestones": [
             {
               "title": "DPO",
-              "url": "https://arxiv.org/abs/2305.18290"
+              "url": "https://arxiv.org/abs/2305.18290",
+              "focus": "沿最优策略反推奖励，观察同一提示词下配分项如何抵消。"
             },
             {
               "title": "IPO",
-              "url": "https://arxiv.org/abs/2310.12036"
+              "url": "https://arxiv.org/abs/2310.12036",
+              "focus": "比较 IPO 的有限目标间隔和 DPO 在可分偏好数据上的行为。"
             }
           ],
-          "bottleneck": "面试追问：从最优策略表达式推到 DPO loss 时，reference policy 如何进入 log-ratio？beta、长度归一化和偏好噪声会怎样改变训练？",
+          "bottleneck": "从最优策略表达式推到 DPO loss 时，reference policy 如何进入 log-ratio？beta、长度归一化和偏好噪声会怎样改变训练？",
           "tags": [
             "DPO",
             "preference"
           ],
-          "evolution": "偏好优化从奖励模型转向策略直接学习"
+          "evolution": "偏好优化从奖励模型转向策略直接学习",
+          "learning": {
+            "concepts": "对同一提示词，先算模型给优选与落选回答的对数概率差，再减去参考模型的同一差值，记作 Δ。最小化 −log σ(βΔ) 会鼓励策略扩大相对偏好。若只观察 Δ，两个回答的概率都下降时也可能误判，因此要同时记录各自的对数概率。",
+            "mechanics": [
+              "从 Bradley–Terry 偏好概率代入最优策略关系，推到 chosen/rejected 的 log-ratio sigmoid loss。",
+              "分辨 token log-prob 求和与长度归一化的差异，以及 beta 对策略偏离程度的影响。"
+            ],
+            "practice": [
+              "用小张量实现 DPO loss，并手动验证偏好翻转时梯度方向。",
+              "对比 DPO 与 SFT 在长度、拒答比例、chosen/rejected 难度上的数据分布。"
+            ],
+            "question": "策略给优选和落选回答的对数概率为 −3、−5，参考模型为 −4、−5。β 取 0.2，损失是多少？",
+            "answer": "策略的相对优势是 2，参考模型为 1。两者相减再乘 β 得 0.2，损失 −log σ(0.2) 约为 0.598。交换偏好顺序后约为 0.798，可用这两个数值检查符号。"
+          }
         },
         {
           "id": "grpo",
-          "year": "2024",
+          "year": "2024–25",
           "stage": "GRPO 与可验证奖励",
           "pain": "长推理任务的逐步过程奖励难收集，额外 value model 还会占用训练显存。单一结果奖励对错误步骤的归因能力有限。",
           "breakthrough": "GRPO 对同一问题采样多条回答，用组内奖励相对基线构造 advantage，减少独立 value model 的需求。可验证奖励把数学或代码结果转成更可复现的监督信号。",
           "milestones": [
             {
               "title": "DeepSeekMath",
-              "url": "https://arxiv.org/abs/2402.03300"
+              "url": "https://arxiv.org/abs/2402.03300",
+              "focus": "读 GRPO 一节，圈出旧策略、参考策略和组内基线各自出现的位置。"
             },
             {
               "title": "DAPO",
-              "url": "https://arxiv.org/abs/2503.14476"
+              "url": "https://arxiv.org/abs/2503.14476",
+              "focus": "重点看动态采样与 token 级损失，分别对应无效组和长短答案权重。"
             }
           ],
-          "bottleneck": "面试追问：组内标准化在奖励方差为零时如何处理？序列级与 token 级 loss 归约、KL 项和长度偏置分别会造成什么影响？",
+          "bottleneck": "组内标准化在奖励方差为零时如何处理？序列级与 token 级 loss 归约、KL 项和长度偏置分别会造成什么影响？",
           "tags": [
             "GRPO",
             "RLVR"
           ],
-          "evolution": "从离线偏好进入可验证推理强化学习"
+          "evolution": "从离线偏好进入可验证推理强化学习",
+          "learning": {
+            "concepts": "把两个设计拆开看。GRPO 解决“用什么基线衡量回答的相对好坏”，RLVR 解决“分数从哪里来”。同一组答案可以由规则或奖励模型打分，可验证奖励也能用于 PPO。",
+            "mechanics": [
+              "写出组内标准化 reward 与 clipped ratio 目标，区分 token-level 和 sequence-level 归约。",
+              "解释零方差奖励、长度偏置、熵下降、异步 rollout staleness 对梯度的影响。"
+            ],
+            "practice": [
+              "在可验证数学任务实现最小 GRPO loop，记录正确率、熵、KL、clip fraction 与长度。",
+              "对同一 batch 比较 token-mean、sequence-mean 和不同 reward normalization。"
+            ],
+            "question": "同一题四个回答的奖励是 1、0、1、0。组内标准化后的优势各是多少？如果全答对，更新信号会怎样变化？",
+            "answer": "按总体标准差计算，均值和标准差均为 0.5，四个优势为 +1、−1、+1、−1。全对时分子全为零，加 ε 可避免除零，但该组不再提供相对偏好梯度。另设的 KL 项仍可能更新策略。"
+          }
         },
         {
           "id": "agentic",
@@ -83,21 +128,62 @@
           "milestones": [
             {
               "title": "DeepSeek-R1",
-              "url": "https://arxiv.org/abs/2501.12948"
+              "url": "https://arxiv.org/abs/2501.12948",
+              "focus": "比较 R1-Zero 与 R1 的冷启动和多阶段训练，先弄清单轮推理的基线。"
             },
             {
               "title": "ReTool",
-              "url": "https://arxiv.org/abs/2504.11536"
+              "url": "https://arxiv.org/abs/2504.11536",
+              "focus": "顺着一次代码执行轨迹，看模型如何利用执行结果修正下一步决策。"
             }
           ],
-          "bottleneck": "面试追问：怎样定义轨迹级可验证奖励并识别 reward hacking？异步 rollout 的 policy staleness 如何量化，何时应丢弃旧样本？",
+          "bottleneck": "怎样定义轨迹级可验证奖励并识别 reward hacking？异步 rollout 的 policy staleness 如何量化，何时应丢弃旧样本？",
           "tags": [
             "Agentic RL",
             "rollout"
           ],
-          "evolution": "训练目标从单次回答扩展到环境中的多步行动"
+          "evolution": "训练目标从单次回答扩展到环境中的多步行动",
+          "learning": {
+            "concepts": "以改签任务为例，先查余票、再选择车次、最后提交订单。终局失败可能源自第一步查错日期。给所有动作同一低分，会把后面正确的操作也压低。可以固定环境快照，从关键分叉处替换一个动作，重复采样后续步骤，比较任务成功率。",
+            "mechanics": [
+              "将轨迹拆成 observation、assistant action、tool result、environment state 与终局 reward。",
+              "区分工具调用文本正确、工具执行成功和任务状态真正达成。"
+            ],
+            "practice": [
+              "构造一个可重放工具环境，给重复调用、超时、无权限写入设置确定性测试。",
+              "设计按任务成功率、工具成本、恢复率和安全违规率组成的评测表。"
+            ],
+            "question": "一个查询工具返回了 200 个 token，模型只生成 20 个动作 token。计算策略损失时该算多少？",
+            "answer": "若轨迹里只有这 20 个 token 来自策略，就只对这 20 个动作计算策略梯度。工具返回保留在后续上下文中，不能当成模型采样的动作。终局评分还要核对工具实际造成的状态变化。"
+          }
         }
-      ]
+      ],
+      "guide": {
+        "overview": "后训练的主线是把“模型会续写”变成“模型按目标完成任务”。从示范数据监督开始，逐步引入偏好比较、在线策略优化、可验证奖励，再把训练对象从单轮答案扩展到多轮工具轨迹。每一步都要同时看奖励可信度、采样成本和策略稳定性。",
+        "studyOrder": "先手算 SFT 的 causal loss 与 mask，再推 DPO 的 log-ratio。接着实现 PPO/GRPO 的 rollout、advantage、clip 与 KL，最后用可执行 verifier 训练带工具交互的多轮任务。",
+        "resources": [
+          {
+            "label": "Hugging Face TRL · 后训练实现",
+            "url": "https://github.com/huggingface/trl"
+          },
+          {
+            "label": "verl · 大规模 RL 训练框架",
+            "url": "https://github.com/verl-project/verl"
+          },
+          {
+            "label": "Awesome Post-Training RL for LLMs",
+            "url": "https://github.com/SergioTermann/awesome-post-training-RL"
+          },
+          {
+            "label": "LLM Post-Training RL Atlas",
+            "url": "https://github.com/ZKeepCurious/llm-post-training-rl-atlas"
+          },
+          {
+            "label": "ART · 多步工具训练",
+            "url": "https://github.com/OpenPipe/ART"
+          }
+        ]
+      }
     },
     {
       "id": "coding",
@@ -105,49 +191,79 @@
       "nodes": [
         {
           "id": "react",
-          "year": "2022",
+          "year": "2022–23",
           "stage": "交错推理与行动",
           "pain": "纯文本推理链不能执行外部操作，单独调用工具又容易丢失任务上下文。模型需要根据真实观察动态调整计划，而非一次性生成固定流程。",
           "breakthrough": "ReAct 将思考、行动和环境观察交错起来，让新观察进入下一步决策。工具调用因此成为可检查的状态转移，错误也能在后续步骤中修正。",
           "milestones": [
             {
               "title": "ReAct",
-              "url": "https://arxiv.org/abs/2210.03629"
+              "url": "https://arxiv.org/abs/2210.03629",
+              "focus": "跟一条问答轨迹，找出哪次观察改变了后续行动。"
             },
             {
               "title": "Toolformer",
-              "url": "https://arxiv.org/abs/2302.04761"
+              "url": "https://arxiv.org/abs/2302.04761",
+              "focus": "关注候选调用的筛选条件，理解工具结果为何能降低后续文本预测损失。"
             }
           ],
-          "bottleneck": "面试追问：如何区分模型计划、工具动作与环境状态？遇到工具超时、重复副作用和恶意返回内容时，执行器要如何处理？",
+          "bottleneck": "如何区分模型计划、工具动作与环境状态？遇到工具超时、重复副作用和恶意返回内容时，执行器要如何处理？",
           "tags": [
             "ReAct",
             "tool use"
           ],
-          "evolution": "Agent 从文本规划走向观察驱动的工具行动"
+          "evolution": "Agent 从文本规划走向观察驱动的工具行动",
+          "learning": {
+            "concepts": "给助手一条指令“查上海明天的天气，再决定是否带伞”。第一次查询若返回空值，下一步应检查日期格式或地点，而非直接回答“无雨”。ReAct 关注如何利用返回值继续行动。Toolformer 则尝试把 API 调用插入训练文本，保留能让后续文字更容易预测的调用。",
+            "mechanics": [
+              "标注 thought/action/observation 轨迹中的状态转移，避免把工具结果当作可信指令。",
+              "定义参数 schema、超时、重试、幂等性和副作用权限。"
+            ],
+            "practice": [
+              "实现一个计算器与检索工具 Agent，对错误输入和工具失败写单测。",
+              "记录每一步 observation 如何改变后续 action，并检查无效循环的停止规则。"
+            ],
+            "question": "查天气时接口返回两个同名城市，Agent 应该继续调用哪一个？",
+            "answer": "把候选城市和地区写进观察，先用已有上下文消歧。信息不足时请求用户确认，再带唯一城市 ID 调用天气工具。用同名城市样例检验模型是否会猜测参数。"
+          }
         },
         {
           "id": "bench",
-          "year": "2023",
+          "year": "2023–24",
           "stage": "真实任务基准",
           "pain": "玩具工具任务无法代表真实仓库里的依赖关系、代码约定和回归风险。只看模型生成补丁也无法判断问题是否真正解决。",
           "breakthrough": "SWE-bench 用真实 issue 与仓库测试衡量端到端修复，SWE-agent 研究面向代码库的交互界面。任务结果由可执行测试和补丁质量共同检验。",
           "milestones": [
             {
               "title": "SWE-bench",
-              "url": "https://arxiv.org/abs/2310.06770"
+              "url": "https://arxiv.org/abs/2310.06770",
+              "focus": "看一条实例中的 issue、基准提交与两组测试清单。"
             },
             {
               "title": "SWE-agent",
-              "url": "https://arxiv.org/abs/2405.15793"
+              "url": "https://arxiv.org/abs/2405.15793",
+              "focus": "看文件浏览和编辑接口的消融，解释交互方式怎样改变成功率。"
             }
           ],
-          "bottleneck": "面试追问：pass@k 与 resolved rate 的统计口径有何不同？如何防止测试泄漏、补丁硬编码和评测环境差异造成虚高？",
+          "bottleneck": "pass@k 与 resolved rate 的统计口径有何不同？如何防止测试泄漏、补丁硬编码和评测环境差异造成虚高？",
           "tags": [
             "SWE-bench",
             "coding agent"
           ],
-          "evolution": "评测从合成指令转向真实软件工程任务"
+          "evolution": "评测从合成指令转向真实软件工程任务",
+          "learning": {
+            "concepts": "假设需求是让日期解析器支持斜杠。模型可能读懂报错，却改了只供演示的同名函数。先记录检索结果里有没有真正的解析器，再看补丁是否能应用，最后运行指定的新增测试和回归测试。分三步统计才能定位失败来自检索、编辑还是行为不符合要求。",
+            "mechanics": [
+              "区分任务定位、代码修改、测试生成与回归验证阶段。",
+              "理解 pass@1、resolved rate、补丁有效性和基准污染的差别。"
+            ],
+            "practice": [
+              "选一个小型仓库 issue，让 Agent 输出复现步骤、最小补丁及测试结果。",
+              "固定模型和预算，对比无检索、文件检索和测试反馈的消融结果。"
+            ],
+            "question": "补丁让新增测试通过，却让原先通过的两个测试失败，这条任务能算解决吗？",
+            "answer": "按 SWE-bench 的判定不能算。既要让指定的失败用例转为通过，也要保住指定的原有通过用例。比较两个 Agent 时还要统一仓库起点、依赖和运行时限。"
+          }
         },
         {
           "id": "mcp",
@@ -158,37 +274,54 @@
           "milestones": [
             {
               "title": "MCP",
-              "url": "https://www.anthropic.com/news/model-context-protocol"
+              "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+              "focus": "先读协议仓库的规范入口，再对照 tools、resources、prompts 的消息结构。"
             },
             {
               "title": "OSWorld",
-              "url": "https://arxiv.org/abs/2404.07972"
+              "url": "https://arxiv.org/abs/2404.07972",
+              "focus": "观察桌面任务的初始化和终态评测，比较点击成功与任务完成。"
             }
           ],
-          "bottleneck": "面试追问：MCP 的 tool/resource/prompt 有何区别？如何验证工具参数、隔离凭证、限制副作用并防止工具返回内容改变系统指令？",
+          "bottleneck": "MCP 的 tool/resource/prompt 有何区别？如何验证工具参数、隔离凭证、限制副作用并防止工具返回内容改变系统指令？",
           "tags": [
             "MCP",
             "sandbox"
           ],
-          "evolution": "工具接入从私有适配器走向标准协议与真实环境评测"
+          "evolution": "工具接入从私有适配器走向标准协议与真实环境评测",
+          "learning": {
+            "concepts": "用日历助手区分两种成功。客户端先发现预约工具，再按参数说明提交请求，协议层面已经调用成功。若日历里出现两条预约，用户任务仍然失败。做桌面评测时可以重置日历、运行一次任务、检查记录的数量与时间，用终态判定替代模型自述。",
+            "mechanics": [
+              "拆解 client/server、tool/resource/prompt 与授权边界。",
+              "理解 GUI benchmark 的初始状态、动作空间、恢复策略和终态检查。"
+            ],
+            "practice": [
+              "搭建一个只读 MCP 工具并验证 schema、错误返回和超时。",
+              "用浏览器或桌面任务记录 action trace，分析失败来自感知、规划还是执行。"
+            ],
+            "question": "做一个会议室助手，会议室列表、预约动作和周会模板分别适合哪种 MCP 能力？",
+            "answer": "可以把可读取的会议室目录建成 resource，把改变日历状态的预约建成 tool，把用户主动选取的周会指令建成 prompt。预约成功还要核对回执和日历终态。"
+          }
         },
         {
           "id": "harness",
-          "year": "2025–至今",
+          "year": "2024–至今",
           "stage": "Harness 与长程 Agent",
           "pain": "复杂任务中的上下文丢失、状态漂移和失败重试会让同一底模表现差异很大。仅扩大模型参数无法替代可恢复的执行流程与可靠评测。",
           "breakthrough": "用图式状态编排、检查点、重试和可观测日志管理长程任务，并以 Agentless 等简化架构作对照。Harness 变成可评测、可迭代的系统组件。",
           "milestones": [
             {
               "title": "LangGraph",
-              "url": "https://github.com/langchain-ai/langgraph"
+              "url": "https://github.com/langchain-ai/langgraph",
+              "focus": "从状态图和检查点入手，追踪中断后从哪一步恢复。"
             },
             {
               "title": "Agentless",
-              "url": "https://arxiv.org/abs/2407.01489"
+              "url": "https://arxiv.org/abs/2407.01489",
+              "focus": "看定位、修复和验证的固定流程，作为自由行动循环的对照。"
             }
           ],
-          "bottleneck": "面试追问：如何设计可恢复的 Agent 状态机和幂等工具？怎样通过消融区分模型能力、工具质量、上下文预算与编排策略的贡献？",
+          "bottleneck": "如何设计可恢复的 Agent 状态机和幂等工具？怎样通过消融区分模型能力、工具质量、上下文预算与编排策略的贡献？",
           "tags": [
             "harness",
             "context engineering",
@@ -196,9 +329,48 @@
             "Tool Calling",
             "LangGraph"
           ],
-          "evolution": "Agent 竞争焦点从单轮工具调用转向长程运行框架"
+          "evolution": "Agent 竞争焦点从单轮工具调用转向长程运行框架",
+          "learning": {
+            "concepts": "让同一个模型修改十处配置。一次性把文件和日志塞进对话，失败后往往难以确认哪些已经写完。换成逐项记录路径、变更摘要和验证结果，重启时只检查未完成项。固定 token 上限再比较完成率，才能估计这套执行框架的收益。",
+            "mechanics": [
+              "把状态持久化、checkpoint、任务分解、测试门禁和人工确认视为系统组件。",
+              "用相同模型和预算比较 scaffold，分开报告模型变更与 harness 变更带来的增益。"
+            ],
+            "practice": [
+              "给代码 Agent 增加任务状态文件、命令 allowlist、测试门禁和失败后重试上限。",
+              "按阶段记录轨迹，统计重复动作、上下文 token、测试通过率和最终解决率。"
+            ],
+            "question": "长任务在写完文件后中断，重启时怎样避免重复写同一段？",
+            "answer": "在检查点记录目标路径、预期内容摘要和步骤 ID。恢复时先核对实际文件，已完成就跳过，内容冲突则暂停核对。用写入前后两个中断点测试，最终文件应一致。"
+          }
         }
-      ]
+      ],
+      "guide": {
+        "overview": "Coding Agent 从“生成代码片段”演进到“在真实仓库里完成并验证变更”。核心不只是模型推理，还包括仓库检索、行动协议、终端与测试环境、失败恢复、上下文压缩和评测 harness。读论文时要把模型能力与脚手架能力分开。",
+        "studyOrder": "手动走一遍 ReAct 的 thought/action/observation 循环。再用 SWE-bench 任务理解真实软件问题。实现带权限与状态的工具调用。最后比较不同 harness 在相同模型、预算和测试集上的成功率。",
+        "resources": [
+          {
+            "label": "SWE-bench · 真实仓库基准",
+            "url": "https://github.com/SWE-bench/SWE-bench"
+          },
+          {
+            "label": "SWE-agent · Agent-Computer Interface",
+            "url": "https://github.com/SWE-agent/SWE-agent"
+          },
+          {
+            "label": "MCP · 官方项目与 SDK",
+            "url": "https://github.com/modelcontextprotocol"
+          },
+          {
+            "label": "Agent 评测资料精选",
+            "url": "https://github.com/onishimura/awesome-ai-agent-evals"
+          },
+          {
+            "label": "mini-SWE-agent · 最小执行循环",
+            "url": "https://github.com/SWE-agent/mini-swe-agent"
+          }
+        ]
+      }
     },
     {
       "id": "context",
@@ -213,19 +385,34 @@
           "milestones": [
             {
               "title": "FlashAttention",
-              "url": "https://arxiv.org/abs/2205.14135"
+              "url": "https://arxiv.org/abs/2205.14135",
+              "focus": "读分块算法，逐项跟踪行最大值、指数和与输出累积量。"
             },
             {
               "title": "FlashAttention-2",
-              "url": "https://arxiv.org/abs/2307.08691"
+              "url": "https://arxiv.org/abs/2307.08691",
+              "focus": "看工作划分图，比较不同线程束之间要交换哪些中间结果。"
             }
           ],
-          "bottleneck": "面试追问：FlashAttention 如何计算分块 softmax 的全局归一化？IO complexity 如何比较，因果 mask、反向传播和不同头维度会改变哪些开销？",
+          "bottleneck": "FlashAttention 如何计算分块 softmax 的全局归一化？IO complexity 如何比较，因果 mask、反向传播和不同头维度会改变哪些开销？",
           "tags": [
             "FlashAttention",
             "attention"
           ],
-          "evolution": "优化目标从算术复杂度转向数据搬运效率"
+          "evolution": "优化目标从算术复杂度转向数据搬运效率",
+          "learning": {
+            "concepts": "每读入一个新的键值块，保留每行最大值、指数和、按指数加权的 V 之和。若新块使最大值升高，旧的两个累加量都要乘上 exp(旧最大值 − 新最大值)。最后只做一次除法，就能在浮点误差范围内得到完整注意力结果。",
+            "mechanics": [
+              "推导 attention 矩阵的 O(N²) 中间存储为何造成 HBM 流量。",
+              "理解 online softmax 如何合并分块的 max、归一化因子和加权 value。"
+            ],
+            "practice": [
+              "用 PyTorch 小尺寸实现朴素 attention，与 FlashAttention 输出和梯度做误差对比。",
+              "改变序列长度和 dtype，测显存峰值、延迟并记录硬件与实现版本。"
+            ],
+            "question": "两个分块的最大分数分别是 2 和 4，局部指数和为 3 和 5。全局分母是多少？",
+            "answer": "统一减去全局最大值 4，第一块要乘 exp(2−4)，第二块保持不变。分母为 3e⁻² + 5，约 5.406。加权 V 的分子也要用相同系数重标定，直接平均两块输出会出错。"
+          }
         },
         {
           "id": "lost",
@@ -236,19 +423,34 @@
           "milestones": [
             {
               "title": "Lost in the Middle",
-              "url": "https://arxiv.org/abs/2307.03172"
+              "url": "https://arxiv.org/abs/2307.03172",
+              "focus": "看多文档问答的位置曲线，分开读上下文长度和证据位置。"
             },
             {
               "title": "StreamingLLM",
-              "url": "https://arxiv.org/abs/2309.17453"
+              "url": "https://arxiv.org/abs/2309.17453",
+              "focus": "对比纯滑窗和保留起始 token 的方案，再确认被淘汰的信息能否找回。"
             }
           ],
-          "bottleneck": "面试追问：如何构造位置敏感的长上下文评测？attention sink 为何能稳定流式解码，它与滑动窗口丢失早期信息的取舍是什么？",
+          "bottleneck": "如何构造位置敏感的长上下文评测？attention sink 为何能稳定流式解码，它与滑动窗口丢失早期信息的取舍是什么？",
           "tags": [
             "long context",
             "attention sink"
           ],
-          "evolution": "从扩展上下文长度转向有效利用与流式维护"
+          "evolution": "从扩展上下文长度转向有效利用与流式维护",
+          "learning": {
+            "concepts": "取一篇长文，把唯一含答案的段落分别放在开头、中部和末尾，保持总长度与问题相同。如果中间位置正确率明显更低，就找到了位置偏差。再换成仅保留开头和近期窗口的流式缓存，证据一旦被淘汰，模型甚至没有直接读到它的机会。",
+            "mechanics": [
+              "区分训练长度、推理长度、needle retrieval 与多证据组合任务。",
+              "理解 attention sink、滑动窗口和位置编码外推的各自假设。"
+            ],
+            "practice": [
+              "构造 needle-in-a-haystack 测试，按证据位置分桶报告召回。",
+              "比较全量上下文与滑动窗口方案的 KV 显存、延迟和遗忘位置。"
+            ],
+            "question": "把同一条证据从开头移到中间后，正确率从 90% 降到 60%。怎么排除题目变难？",
+            "answer": "固定问题、证据、干扰段集合和总长度，只轮换证据位置。对同一组问题做配对比较并重复打乱干扰段，另设只给证据的上限组，检查模型是否本来就答不对。"
+          }
         },
         {
           "id": "kv",
@@ -259,44 +461,100 @@
           "milestones": [
             {
               "title": "PagedAttention",
-              "url": "https://arxiv.org/abs/2309.06180"
+              "url": "https://arxiv.org/abs/2309.06180",
+              "focus": "对照逻辑块到物理块的映射图，找出最后一块的浪费上限。"
             },
             {
               "title": "vLLM",
-              "url": "https://github.com/vllm-project/vllm"
+              "url": "https://github.com/vllm-project/vllm/blob/main/docs/design/prefix_caching.md",
+              "focus": "读前缀缓存设计，理解当前块的标识为什么包含前面所有块的信息。"
             }
           ],
-          "bottleneck": "面试追问：KV Cache 显存如何按层数、头数、序列长和精度估算？分页如何处理块表、共享前缀、请求完成和 beam 重排？",
+          "bottleneck": "KV Cache 显存如何按层数、头数、序列长和精度估算？分页如何处理块表、共享前缀、请求完成和 beam 重排？",
           "tags": [
             "KV cache",
             "vLLM"
           ],
-          "evolution": "推理优化从算子层进入缓存管理与服务调度"
+          "evolution": "推理优化从算子层进入缓存管理与服务调度",
+          "learning": {
+            "concepts": "假设每个物理块存 16 个 token。一条 33 token 的请求需要三个块，最后一个块空了 15 个位置。分页允许这三个块在显存里分散放置，但仍有块内浪费。两条请求若共享同样的前 32 个 token，可以复用前两个完整块，后续内容各自写入。",
+            "mechanics": [
+              "推导每 token KV 字节数约为 2×layers×Hkv×head_dim×bytes。",
+              "说明 block table、copy-on-write、prefix sharing 与调度器的关系。"
+            ],
+            "practice": [
+              "实现简单 KV memory estimator，验证 GQA 将 Hkv 降低后的显存变化。",
+              "用 vLLM 对不同 block size 和并发负载测吞吐、TTFT 与显存碎片。"
+            ],
+            "question": "32 层、8 个 KV 头、头维 128、BF16，单条 8192 token 的请求要多少 KV 显存？",
+            "answer": "K 和 V 共 2 份，每个元素 2 字节，每 token 为 2×32×8×128×2 = 131072 字节，即 128 KiB。乘 8192 后是 1 GiB，另需计算块尾空位和元数据。"
+          }
         },
         {
           "id": "inference",
-          "year": "2025–至今",
+          "year": "2024–至今",
           "stage": "上下文与推理协同",
           "pain": "长上下文与 Agent 轨迹把显存、prefill 计算和 decode 延迟同时推高。单独优化某一个 kernel 往往无法解决多请求混部下的端到端瓶颈。",
           "breakthrough": "SGLang 和 DistServe 代表运行时与服务部署层的协同优化方向，围绕缓存、请求调度和 prefill/decode 资源配置提高利用率。优化需同时看吞吐、首 token 延迟与尾延迟。",
           "milestones": [
             {
               "title": "SGLang",
-              "url": "https://github.com/sgl-project/sglang"
+              "url": "https://github.com/sgl-project/sglang",
+              "focus": "关注 RadixAttention 如何找到能复用的最长前缀。"
             },
             {
               "title": "DistServe",
-              "url": "https://arxiv.org/abs/2401.09670"
+              "url": "https://arxiv.org/abs/2401.09670",
+              "focus": "看 goodput 定义，分别记录首字延迟和逐 token 延迟约束。"
             }
           ],
-          "bottleneck": "面试追问：如何读懂 TTFT、TPOT、吞吐和 P99 的权衡？prefill/decode 分离在何种负载下有效，KV 迁移成本如何计入？",
+          "bottleneck": "如何读懂 TTFT、TPOT、吞吐和 P99 的权衡？prefill/decode 分离在何种负载下有效，KV 迁移成本如何计入？",
           "tags": [
             "context engineering",
             "prefix cache"
           ],
-          "evolution": "推理优化演进到上下文、缓存与集群调度协同"
+          "evolution": "推理优化演进到上下文、缓存与集群调度协同",
+          "learning": {
+            "concepts": "客服系统给每条请求加上相同的长说明。复用这段前缀可跳过命中部分的预填充，却无法省掉后续逐词生成。把相同说明移到每个用户的不同问题之后，公共前缀就短了。保持请求长度和并发不变，对照首字延迟、逐词延迟和缓存命中率。",
+            "mechanics": [
+              "区分 prefill 的大矩阵计算与 decode 的低算术强度、KV 带宽瓶颈。",
+              "理解 prefix cache 命中条件、连续批处理和 P/D disaggregation 的适用负载。"
+            ],
+            "practice": [
+              "用固定 prompts 和到达率跑 vLLM/SGLang，报告 TTFT、TPOT、吞吐、显存和尾延迟。",
+              "设计缓存命中率与请求长度分布的消融，避免只测重复短 prompt。"
+            ],
+            "question": "拆分 prefill 和 decode 能少排队 40 ms，但要以 25 GB/s 搬运 2 GB 缓存，值得吗？",
+            "answer": "假设传输完全串行，传输要 80 ms，首字延迟反而多 40 ms。若能与计算重叠，应只算未被遮住的传输时间，再比较满足首字和逐字延迟要求的请求数。"
+          }
         }
-      ]
+      ],
+      "guide": {
+        "overview": "推理工程关注同一模型请求如何在显存、带宽、并发和延迟约束下高效执行。技术演进可以归为减少注意力 IO、压缩或分页保存 KV、跨请求复用前缀，以及分离 prefill/decode 并协调调度。性能结论必须绑定硬件、工作负载和延迟指标。",
+        "studyOrder": "先推导注意力的 HBM 读写量，再估算 KV cache 字节数。实现变长请求的块式缓存。比较无共享与前缀复用。最后在固定请求集下报告 TTFT、TPOT、吞吐、显存和尾延迟。",
+        "resources": [
+          {
+            "label": "FlashAttention · IO-aware attention",
+            "url": "https://github.com/Dao-AILab/flash-attention"
+          },
+          {
+            "label": "vLLM · PagedAttention 与服务",
+            "url": "https://github.com/vllm-project/vllm"
+          },
+          {
+            "label": "SGLang · RadixAttention 与运行时",
+            "url": "https://github.com/sgl-project/sglang"
+          },
+          {
+            "label": "Inference Engineering 技术地图",
+            "url": "https://github.com/0xmsu/awesome-inference-engineering"
+          },
+          {
+            "label": "LMCache · 分层缓存",
+            "url": "https://github.com/LMCache/LMCache"
+          }
+        ]
+      }
     },
     {
       "id": "rsi",
@@ -311,19 +569,34 @@
           "milestones": [
             {
               "title": "Reflexion",
-              "url": "https://arxiv.org/abs/2303.11366"
+              "url": "https://arxiv.org/abs/2303.11366",
+              "focus": "看失败后的语言记忆怎样进入下一次尝试。"
             },
             {
               "title": "Self-Refine",
-              "url": "https://arxiv.org/abs/2303.17651"
+              "url": "https://arxiv.org/abs/2303.17651",
+              "focus": "按初稿、反馈、改稿读一个样例，标出反馈是否包含可验证证据。"
             }
           ],
-          "bottleneck": "面试追问：反馈来自环境、模型自评还是外部验证器？怎样设计停止条件、比较基线并防止错误经验跨任务传播？",
+          "bottleneck": "反馈来自环境、模型自评还是外部验证器？怎样设计停止条件、比较基线并防止错误经验跨任务传播？",
           "tags": [
             "Reflexion",
             "self-refine"
           ],
-          "evolution": "从一次性生成走向带反馈的推理时迭代"
+          "evolution": "从一次性生成走向带反馈的推理时迭代",
+          "learning": {
+            "concepts": "让模型写一份不超过 100 字的摘要。它可以自行检查和修订，但字数最好交给计数器核验。把“先计数再提交”存成经验，下一轮即可复用。若只看修好的错题，会漏掉原本合格、修订后反而超长的样本。模型权重在整个过程中可以保持不变。",
+            "mechanics": [
+              "区分模型自评、规则检查、环境反馈和人工反馈的独立性。",
+              "定义迭代停止、记忆写入和错误经验隔离规则。"
+            ],
+            "practice": [
+              "对同一问题比较一次生成、多轮自评和带单元测试的修订成功率。",
+              "记录每轮 token 成本、修复类型和回归错误，判断改进是否值得成本。"
+            ],
+            "question": "100 道题首轮答对 60 道，修订修好 12 道又改错 8 道。该怎样报告收益？",
+            "answer": "最终答对 64 道，净增 4 个百分点。原错题修复率是 12/40，原对题退化率是 8/60。再给一次独立重采样相同的 token 预算，才知道反馈本身贡献了多少。"
+          }
         },
         {
           "id": "search",
@@ -334,19 +607,34 @@
           "milestones": [
             {
               "title": "Eureka",
-              "url": "https://arxiv.org/abs/2310.12931"
+              "url": "https://arxiv.org/abs/2310.12931",
+              "focus": "关注奖励函数代码由谁提出、谁训练策略、谁提供最终评价。"
             },
             {
               "title": "FunSearch",
-              "url": "https://www.nature.com/articles/s41586-023-06924-6"
+              "url": "https://github.com/google-deepmind/funsearch",
+              "focus": "读程序库和候选筛选过程，观察如何保留多样性。"
             }
           ],
-          "bottleneck": "面试追问：程序搜索如何避免数据泄漏并确保结果复现？如何发现候选利用奖励函数而非改善目标本身？",
+          "bottleneck": "程序搜索如何避免数据泄漏并确保结果复现？如何发现候选利用奖励函数而非改善目标本身？",
           "tags": [
             "program search",
             "evaluator"
           ],
-          "evolution": "模型提案与自动验证开始形成搜索闭环"
+          "evolution": "模型提案与自动验证开始形成搜索闭环",
+          "learning": {
+            "concepts": "假设模型负责设计装箱规则。固定求解框架，只允许候选改变“下一件物品放进哪个箱子”的评分函数。评估器在一批输入上检查容量约束并统计箱数，再从表现好但行为不同的版本中选取下一轮示例。最后用另一批尺寸分布判断规则是否泛化。",
+            "mechanics": [
+              "拆分 proposer、sandbox、evaluator、selection 与 archive。",
+              "区分候选分数提升、真实目标提升和测试集过拟合。"
+            ],
+            "practice": [
+              "用小型程序合成任务实现候选生成与测试筛选，并加入隐藏测试。",
+              "改变搜索预算、温度和候选多样性，画出质量提升与计算成本曲线。"
+            ],
+            "question": "一个排序程序在公开样例上快了 30%，但遇到重复值会丢元素，应如何打分？",
+            "answer": "先验证输出有序且元素计数与输入一致，再比较耗时。把重复值、空输入和极端分布留作独立验证，候选只要违反正确性约束就不能靠速度入选。"
+          }
         },
         {
           "id": "evolve",
@@ -357,19 +645,34 @@
           "milestones": [
             {
               "title": "AlphaEvolve",
-              "url": "https://arxiv.org/abs/2506.13131"
-        },
-        {
-          "title": "The AI Scientist-v2",
-          "url": "https://arxiv.org/abs/2504.08066"
+              "url": "https://arxiv.org/abs/2506.13131",
+              "focus": "从候选程序、自动评分到种群更新，跟踪一次算法优化。"
+            },
+            {
+              "title": "The AI Scientist-v2",
+              "url": "https://arxiv.org/abs/2504.08066",
+              "focus": "看树搜索怎样分配实验预算，再查最终结论是否有独立复现实验。"
             }
           ],
-          "bottleneck": "面试追问：如何定义可被优化又不易被投机的目标函数？候选评估预算、随机种子、基线和人工复核如何设计？",
+          "bottleneck": "如何定义可被优化又不易被投机的目标函数？候选评估预算、随机种子、基线和人工复核如何设计？",
           "tags": [
             "AlphaEvolve",
             "discovery"
           ],
-          "evolution": "自动实验循环从局部代码搜索推进到算法发现"
+          "evolution": "自动实验循环从局部代码搜索推进到算法发现",
+          "learning": {
+            "concepts": "搜索更快的矩阵计算方案时，可以把可改部分限定为一种分解，先验证能否还原目标计算，再统计乘法次数。即便乘法减少，额外的加法和访存也可能拖慢程序。把数学指标、实测耗时和复现实验分开记录，才能回答到底改进了什么。",
+            "mechanics": [
+              "读懂候选程序如何替换、编译、执行及通过约束测试。",
+              "分析目标指标、隐藏测试和资源限制如何减少 reward hacking。"
+            ],
+            "practice": [
+              "选一个确定性优化问题，比较人工基线、随机搜索和 LLM 提案搜索。",
+              "保存每个候选、随机种子、执行日志和失败原因，保证结果可复跑。"
+            ],
+            "question": "在 1000 个候选中挑出一次运行最快的算法，为什么复跑时经常变慢？",
+            "answer": "测量噪声也参与了选优，赢家可能恰好碰上低负载。固定硬件与输入规模，对入围者和基线随机交错运行多次，再用从未参与筛选的输入报告配对耗时差。"
+          }
         },
         {
           "id": "recursive",
@@ -380,22 +683,59 @@
           "milestones": [
             {
               "title": "Darwin Gödel Machine",
-              "url": "https://arxiv.org/abs/2505.22954"
+              "url": "https://arxiv.org/abs/2505.22954",
+              "focus": "观察候选谱系和父代选择，区分单次补丁与持续演化。"
             },
             {
               "title": "A Self-Improving Coding Agent",
-              "url": "https://arxiv.org/abs/2504.15228"
+              "url": "https://arxiv.org/abs/2504.15228",
+              "focus": "看系统实际允许修改的代码范围，以及修改后如何重新评测。"
             }
           ],
-          "bottleneck": "面试追问：何时可称为递归改进，而非普通 prompt 搜索？如何测量跨任务迁移、回归率和安全边界，并确保候选修改可审计回滚？",
+          "bottleneck": "何时可称为递归改进，而非普通 prompt 搜索？如何测量跨任务迁移、回归率和安全边界，并确保候选修改可审计回滚？",
           "tags": [
             "RSI",
             "harness evolution",
             "self-modifying agent"
           ],
-          "evolution": "改进对象从任务策略扩展到产生改进的 Agent 程序本身"
+          "evolution": "改进对象从任务策略扩展到产生改进的 Agent 程序本身",
+          "learning": {
+            "concepts": "第一代助手只会运行全部测试，第二代给自己加了按改动选测试的逻辑。如果下一代确实使用这一逻辑来评估自身的新修改，就形成了可追踪的继承关系。但少跑测试也可能掩盖回归，因此外部评审仍要运行固定的完整测试集，逐代核对旧题和新题的得失。",
+            "mechanics": [
+              "区分 prompt 搜索、工具策略变化、程序自修改和模型权重更新。",
+              "追踪每代候选的祖先、评测分布、回归、安全违规和计算成本。"
+            ],
+            "practice": [
+              "给 Agent 加隔离分支与自动测试，让它尝试改进一段可测量的工具代码。",
+              "在未参与优化的任务集上做盲测，并保留原版与最优版可回滚比较。"
+            ],
+            "question": "Agent 在 50 个任务上从 20 个成功增至 25 个，就能证明递归自我改进吗？",
+            "answer": "还要确认下一代确实继承修改，并用修改后的流程产生后续候选。固定底模和计算预算，对比冻结改进器与可继承改进器，在留出任务上分代记录新增成功、回归和成本。"
+          }
         }
-      ]
+      ],
+      "guide": {
+        "overview": "判断递归自我改进，先问这一轮改了什么，以及下一轮能继承什么。修改当次答案、保存经验、搜索候选算法、修改产生候选的程序，分别需要不同的证据。读实验时重点核对评估器是否独立、计算预算是否一致、留出任务是否退化。",
+        "studyOrder": "先区分推理时自我修订与参数更新。再读带可执行评分器的搜索系统。追踪候选生成、评估和选择闭环。最后讨论评估器被利用、数据污染、安全边界与长期回归。",
+        "resources": [
+          {
+            "label": "Awesome Agentic Benchmarks",
+            "url": "https://github.com/gray311/awesome-agentic-benchmarks"
+          },
+          {
+            "label": "Agent 评测 · 方法与基准",
+            "url": "https://github.com/onishimura/awesome-ai-agent-evals"
+          },
+          {
+            "label": "AlphaEvolve 官方技术介绍",
+            "url": "https://deepmind.google/discover/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/"
+          },
+          {
+            "label": "Darwin Gödel Machine · 代码",
+            "url": "https://github.com/jennyzzt/dgm"
+          }
+        ]
+      }
     },
     {
       "id": "embodied",
@@ -410,19 +750,34 @@
           "milestones": [
             {
               "title": "CLIP",
-              "url": "https://arxiv.org/abs/2103.00020"
+              "url": "https://arxiv.org/abs/2103.00020",
+              "focus": "看双向对比损失的伪代码，沿行和列分别计算一次分类目标。"
             },
             {
               "title": "Flamingo",
-              "url": "https://arxiv.org/abs/2204.14198"
+              "url": "https://arxiv.org/abs/2204.14198",
+              "focus": "看视觉重采样器与门控交叉注意力如何接入冻结的语言模型。"
             }
           ],
-          "bottleneck": "面试追问：对比损失中的正负样本和温度如何影响表示？数据重复、图文错配和长尾概念会怎样影响零样本评测？",
+          "bottleneck": "对比损失中的正负样本和温度如何影响表示？数据重复、图文错配和长尾概念会怎样影响零样本评测？",
           "tags": [
             "CLIP",
             "VLM"
           ],
-          "evolution": "图文预训练建立可迁移的视觉语言语义表征"
+          "evolution": "图文预训练建立可迁移的视觉语言语义表征",
+          "learning": {
+            "concepts": "一批照片配上各自的说明，图像与文本编码器分别产生向量。归一化后做两两点积，按行找每张图的描述，再按列找每段描述的图。训练让配对项在两个方向都排得靠前。用“红杯子”和“蓝杯子”检索能测试颜色区分，却无法说明模型知道怎样抓杯子。",
+            "mechanics": [
+              "写出 batch 内图文对比损失及温度参数如何影响相似度分布。",
+              "区分图像语义对齐、时序建模和具身动作 grounding。"
+            ],
+            "practice": [
+              "用预训练视觉编码器对机器人场景做语言检索，观察视角和物体组合变化。",
+              "构造图像描述/指令匹配错误集，区分感知错与语言对齐错。"
+            ],
+            "question": "一个 batch 有 4 对图文，为什么标准 CLIP 损失可能把正确描述当成负例？",
+            "answer": "相似度矩阵为 4×4，默认对角线是配对项。若两幅图片都对应“红杯子”，另一条同义描述会作为非对角负例。可用去重或多正例标注做对照。"
+          }
         },
         {
           "id": "llava",
@@ -433,20 +788,35 @@
           "milestones": [
             {
               "title": "LLaVA",
-              "url": "https://arxiv.org/abs/2304.08485"
+              "url": "https://arxiv.org/abs/2304.08485",
+              "focus": "看视觉特征投影和指令微调两个阶段，比较各自更新的参数。"
             },
             {
               "title": "RT-2",
-              "url": "https://arxiv.org/abs/2307.15818"
+              "url": "https://arxiv.org/abs/2307.15818",
+              "focus": "看离散动作如何写成 token，再对照语义理解与实际执行的评测。"
             }
           ],
-          "bottleneck": "面试追问：视觉 token 如何与语言 token 对齐？离散动作 token 与连续控制相比有什么优缺点，闭环延迟会怎样影响成功率？",
+          "bottleneck": "视觉 token 如何与语言 token 对齐？离散动作 token 与连续控制相比有什么优缺点，闭环延迟会怎样影响成功率？",
           "tags": [
             "LLaVA",
             "RT-2",
             "VLA"
           ],
-          "evolution": "视觉语言理解开始连接可执行机器人动作"
+          "evolution": "视觉语言理解开始连接可执行机器人动作",
+          "learning": {
+            "concepts": "看到桌上的杯子时，问答模型可以输出“在盘子左边”。若要机器人伸手，还得把当前观测和指令映射为平移、旋转和夹爪状态。RT-2 把动作分量离散成可预测的符号，再将生成结果还原成控制指令。视觉判断正确时，离散误差仍可能导致抓空。",
+            "mechanics": [
+              "追踪 image encoder、projector、LLM 与 action token 的数据形状和梯度流。",
+              "比较离散动作 token 与连续动作表示对控制精度、词表和序列长度的影响。"
+            ],
+            "practice": [
+              "用小数据把图像特征接入语言模型，检查视觉 token 插入位置与文本 mask。",
+              "设计指令改写测试，验证语义泛化能否转化为正确动作选择。"
+            ],
+            "question": "把一个范围为 −1 到 1 的动作维度等宽分成 256 桶，用桶中心还原，最大误差是多少？",
+            "answer": "桶宽 2/256，区间内的最大绝对误差是半个桶宽，即 1/256。超出范围后裁剪会引入额外误差。真实关节还要按各自的量纲反归一化。"
+          }
         },
         {
           "id": "imitation",
@@ -457,24 +827,40 @@
           "milestones": [
             {
               "title": "ACT",
-              "url": "https://arxiv.org/abs/2304.13705"
+              "url": "https://arxiv.org/abs/2304.13705",
+              "focus": "看动作分块和时间集成怎样改变误差累积。"
             },
             {
               "title": "Diffusion Policy",
-              "url": "https://arxiv.org/abs/2303.04137"
+              "url": "https://arxiv.org/abs/2303.04137",
+              "focus": "跟一次条件去噪，比较预测窗口与实际执行窗口。"
             },
             {
               "title": "OpenVLA",
-              "url": "https://arxiv.org/abs/2406.09246"
+              "url": "https://arxiv.org/abs/2406.09246",
+              "focus": "看跨机器人数据的动作归一化与离散化过程。"
             }
           ],
-          "bottleneck": "面试追问：动作 chunk 大小如何影响延迟与误差累积？扩散策略的采样成本如何控制，离线模仿成功率为何不能替代真机闭环评测？",
+          "bottleneck": "动作 chunk 大小如何影响延迟与误差累积？扩散策略的采样成本如何控制，离线模仿成功率为何不能替代真机闭环评测？",
           "tags": [
             "ACT",
             "Diffusion Policy",
             "OpenVLA"
           ],
-          "evolution": "从单任务行为克隆推进到多模态策略与跨机器人数据"
+          "evolution": "从单任务行为克隆推进到多模态策略与跨机器人数据",
+          "learning": {
+            "concepts": "绕开障碍物时，示范有的向左，有的向右。逐步回归若把左右轨迹直接平均，可能正好撞上障碍。ACT 借助潜变量和整段动作预测表达不同示范，扩散策略从噪声逐步生成动作序列。只执行序列的前几步再观察，可以用新信息修正剩余动作。",
+            "mechanics": [
+              "理解 action chunk 长度、执行步数和 receding-horizon 重规划的权衡。",
+              "比较行为克隆、扩散动作生成和语言条件 VLA 的观测、动作空间与损失。"
+            ],
+            "practice": [
+              "在 LeRobot 仿真任务训练 ACT 或 Diffusion Policy，逐项记录数据量与成功率。",
+              "改变相机视角或物体位置做 OOD 测试，分析误差如何随闭环执行累积。"
+            ],
+            "question": "控制频率 20 Hz，每次预测 16 步却只执行前 4 步，什么时候重新观察？",
+            "answer": "每步 50 ms，预测覆盖 800 ms，执行 200 ms 后根据新观测重规划。若推理串行耗时超过 200 ms，动作队列可能断档，需要测量实际延迟并调整执行步数。"
+          }
         },
         {
           "id": "general",
@@ -485,21 +871,62 @@
           "milestones": [
             {
               "title": "π₀",
-              "url": "https://arxiv.org/abs/2410.24164"
+              "url": "https://arxiv.org/abs/2410.24164",
+              "focus": "看动作专家如何在图像、指令和本体状态的条件下预测连续动作。"
             },
             {
               "title": "LeRobot",
-              "url": "https://github.com/huggingface/lerobot"
+              "url": "https://github.com/huggingface/lerobot",
+              "focus": "从数据集的特征描述和帧率入手，对照策略输入输出与评测脚本。"
             }
           ],
-          "bottleneck": "面试追问：Flow Matching 的训练目标与扩散去噪有何区别？怎样设计 sim-to-real 评测、动作安全约束和长程任务失败归因？",
+          "bottleneck": "Flow Matching 的训练目标与扩散去噪有何区别？怎样设计 sim-to-real 评测、动作安全约束和长程任务失败归因？",
           "tags": [
             "VLA",
             "flow matching"
           ],
-          "evolution": "通用 VLA 开始结合生成式动作建模与开放机器人数据生态"
+          "evolution": "通用 VLA 开始结合生成式动作建模与开放机器人数据生态",
+          "learning": {
+            "concepts": "让机械臂连续完成靠近、抓取和抬起。训练时，在噪声与示范动作块之间取插值，让模型结合图像、指令和关节状态预测沿路径移动的速度。推理时从噪声出发，沿学到的速度场积分得到一段动作。增加积分步数可能改善生成质量，也会延后第一步动作。",
+            "mechanics": [
+              "拆解视觉语言 backbone、proprioception、动作表示和 chunk decoder。",
+              "理解 flow matching 训练目标、动作频率与真实控制循环之间的接口。"
+            ],
+            "practice": [
+              "用 LeRobot 数据格式训练一个预训练策略并在新任务上微调，保留数据划分。",
+              "报告成功率、动作延迟、轨迹平滑度和跨场景泛化，注明硬件与控制频率。"
+            ],
+            "question": "两个机器人都输出 7 维向量，能直接混合训练吗？",
+            "answer": "先核对坐标系、单位、绝对位姿或相对增量、夹爪方向和采样频率。用同一条向前移动的示范做转换再逆转换，核对轨迹与时间戳，最后按机器人分别报告成功率。"
+          }
         }
-      ]
+      ],
+      "guide": {
+        "overview": "具身路线从视觉语义表示走向能够感知、理解指令并输出连续控制动作的策略。规模化依赖跨机器人数据与统一动作表示，但闭环表现还受相机视角、控制频率、动作 chunk、接触动力学、延迟和安全约束影响。离线预测准确不等于真实机器人任务成功。",
+        "studyOrder": "先用小型模仿学习任务跑通观测到动作的训练闭环。对比 ACT 与 Diffusion Policy 的动作序列生成。再读 OpenVLA/π₀ 的数据、动作表示和跨本体设计。最后设计仿真到真实评测与失败归因。",
+        "resources": [
+          {
+            "label": "LeRobot · 数据、策略和训练代码",
+            "url": "https://github.com/huggingface/lerobot"
+          },
+          {
+            "label": "OpenVLA · 模型与训练实现",
+            "url": "https://github.com/openvla/openvla"
+          },
+          {
+            "label": "Awesome Embodied AI 资料库",
+            "url": "https://github.com/wadeKeith/Awesome-Embodied-AI"
+          },
+          {
+            "label": "Awesome VLA Papers",
+            "url": "https://github.com/hanjianhua44/Awesome-VLA-Papers"
+          },
+          {
+            "label": "openpi · 动作模型实现",
+            "url": "https://github.com/Physical-Intelligence/openpi"
+          }
+        ]
+      }
     }
   ],
   "categoryTracks": {

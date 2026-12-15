@@ -9,7 +9,7 @@
   const trackSelect = archiveForm.elements.trackId;
   const nodeSelect = archiveForm.elements.nodeId;
   const archiveError = document.querySelector("#trail-archive-error");
-  const tracksUrl = "data/knowledge_trails.json?v=2";
+  const tracksUrl = "data/knowledge_trails.json?v=3";
   const trailState = { tracks: [], categoryTracks: {}, selectedTrack: "rl", items: [], pendingArticle: null };
   const keyFor = (trackId, nodeId) => `${trackId}:${nodeId}`;
 
@@ -78,29 +78,52 @@
       if (!combined.has(entry.article.id)) combined.set(entry.article.id, { article: entry.article, archived: true });
     });
     const entries = [...combined.values()];
-    if (!entries.length) return '<p class="trail-empty">匹配到的简报会显示在这里。也可以从每日简报手动归档。</p>';
+    if (!entries.length) return "";
     return `<div class="trail-related"><h4>关联动态 <span>${liveMatches.length ? `最新 ${liveMatches.length} 条` : "个人归档"}</span></h4>
       <ul>${entries.map(({ article, archived: isArchived }) => `<li><a href="${escapeHtml(httpSource(article.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)} <span aria-hidden="true">↗</span></a><span class="trail-related-meta">${escapeHtml(article.source)} · ${isArchived ? "已归档" : formatDate(article.publishedAt)}</span>${isArchived ? `<button type="button" class="text-button trail-remove-archive" data-remove-archive="${escapeHtml(nodeKey)}" data-article-id="${escapeHtml(article.id)}" aria-label="从此阶段移除 ${escapeHtml(article.title)}">移除</button>` : ""}</li>`).join("")}</ul></div>`;
   }
 
   function renderNode(track, node) {
     const nodeKey = keyFor(track.id, node.id);
-    const openNodes = new Set([...timelineRoot.querySelectorAll("details[open]")].map((element) => element.dataset.nodeKey));
-    const open = openNodes.has(nodeKey) || trailState.openNode === nodeKey ? " open" : "";
+    const previous = timelineRoot.querySelector(`[data-node-key="${CSS.escape(nodeKey)}"]`);
+    const open = previous?.open || trailState.openNode === nodeKey ? " open" : "";
     const note = state.personal.trailNotes[nodeKey] || "";
     const relatedIds = new Set(articlesForNode(track, node).map((article) => article.id));
     (state.personal.trailArchives[nodeKey] || []).forEach((entry) => relatedIds.add(entry.article.id));
     const relatedCount = relatedIds.size;
-    const summary = `${node.year} · ${node.stage} · ${node.evolution || node.breakthrough}`;
+    const learning = node.learning || {};
     return `<article class="trail-node"><span class="trail-node-marker" aria-hidden="true"></span>
-      <details data-node-key="${escapeHtml(nodeKey)}"${open}><summary><span class="trail-summary-copy"><strong>${escapeHtml(summary)}</strong></span><span class="trail-node-counts"><span>${node.milestones.length} 篇里程碑</span><span>${relatedCount} 条关联动态</span></span><span class="trail-chevron" aria-hidden="true">⌄</span></summary>
+      <details data-node-key="${escapeHtml(nodeKey)}"${open}>
+        <summary>
+          <span class="trail-summary-copy"><strong><span class="trail-year">${escapeHtml(node.year)}</span> ${escapeHtml(node.stage)}</strong>${escapeHtml(node.evolution || node.breakthrough)}</span>
+          <span class="trail-node-counts"><span>${node.milestones.length} 篇里程碑</span><span>${relatedCount} 条关联动态</span></span>
+          <span class="trail-chevron" aria-hidden="true">⌄</span>
+        </summary>
         <div class="trail-node-body">
           <div class="trail-facts"><section><h3>解决的核心痛点</h3><p>${escapeHtml(node.pain)}</p></section>
             <section><h3>关键破局思路</h3><p>${escapeHtml(node.breakthrough)}</p></section>
             <section><h3>遗留瓶颈 / 面试关联点</h3><p>${escapeHtml(node.bottleneck)}</p></section></div>
-          <section class="trail-reading"><h3>必读里程碑</h3><ul>${node.milestones.map((item) => `<li><a href="${escapeHtml(httpSource(item.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a></li>`).join("")}</ul></section>
+          <section class="trail-learning">
+            <h3>用例子理解原理</h3><p>${escapeHtml(learning.concepts)}</p>
+            <div class="trail-learning-columns">
+              <div><h4>关键知识点</h4><ul>${learning.mechanics.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div>
+              <div><h4>动手验证</h4><ul>${learning.practice.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div>
+            </div>
+          </section>
+          <section class="trail-reading"><h3>里程碑导读</h3>
+            <ul>${node.milestones.map((item) => `<li>
+              <a href="${escapeHtml(httpSource(item.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a>
+              <span>${escapeHtml(item.focus)}</span>
+            </li>`).join("")}</ul>
+          </section>
+          <section class="trail-quiz"><h3>随堂自测</h3><p>${escapeHtml(learning.question)}</p>
+            <details${previous?.querySelector(".trail-quiz details")?.open ? " open" : ""}>
+              <summary><span>查看参考答案</span><span>收起参考答案</span></summary>
+              <p>${escapeHtml(learning.answer)}</p>
+            </details>
+          </section>
           ${renderRelated(track, node, nodeKey)}
-          <details class="trail-note"><summary>${note ? "查看 / 编辑本阶段笔记" : "+ 添加本阶段笔记"}</summary><label><span class="sr-only">${escapeHtml(node.stage)}个人笔记</span><textarea data-trail-note="${escapeHtml(nodeKey)}" maxlength="6000" rows="3" placeholder="记录理解、疑问或想继续追踪的方向">${escapeHtml(note)}</textarea></label></details>
+          <details class="trail-note"${previous?.querySelector(".trail-note")?.open ? " open" : ""}><summary>${note ? "查看 / 编辑本阶段笔记" : "添加本阶段笔记"}</summary><label><span class="sr-only">${escapeHtml(node.stage)}个人笔记</span><textarea data-trail-note="${escapeHtml(nodeKey)}" maxlength="6000" rows="3" placeholder="记录理解、疑问或想继续追踪的方向">${escapeHtml(note)}</textarea></label></details>
         </div>
       </details></article>`;
   }
@@ -109,7 +132,12 @@
     if (!trailState.tracks.length) return;
     trackRoot.innerHTML = trailState.tracks.map((track) => `<button type="button" class="trail-pill${track.id === trailState.selectedTrack ? " active" : ""}" data-track-id="${escapeHtml(track.id)}" aria-pressed="${track.id === trailState.selectedTrack}">${escapeHtml(track.title)}</button>`).join("");
     const track = selectedTrack();
-    timelineRoot.innerHTML = `<header class="trail-track-heading"><h2>${escapeHtml(track.title)}</h2><p>${track.nodes.length} 个关键阶段 · 展开节点查看要点、资料和个人笔记</p></header>
+    const guide = track.guide;
+    timelineRoot.innerHTML = `<header class="trail-track-heading"><h2>${escapeHtml(track.title)}</h2><p>${track.nodes.length} 个阶段 · ${track.nodes.flatMap(node => node.milestones).length} 篇导读 · ${track.nodes.length} 道自测</p></header>
+      <section class="trail-track-guide"><p>${escapeHtml(guide.overview)}</p>
+        <div><strong>建议学习顺序</strong><span>${escapeHtml(guide.studyOrder)}</span></div>
+        <nav aria-label="综述与实现"><strong>综述与实现</strong>${guide.resources.map((resource) => `<a href="${escapeHtml(httpSource(resource.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(resource.label)} ↗</a>`).join("")}</nav>
+      </section>
       <div class="trail-track-timeline">${track.nodes.map((node) => renderNode(track, node)).join("")}</div>`;
     trailState.openNode = "";
   }
@@ -119,12 +147,14 @@
     if (!button) return;
     trailState.selectedTrack = button.dataset.trackId;
     renderTrails();
+    trackRoot.querySelector(".active").focus({ preventScroll: true });
   });
 
   timelineRoot.addEventListener("input", (event) => {
     const field = event.target.closest("[data-trail-note]");
     if (!field) return;
     const trailNotes = { ...state.personal.trailNotes, [field.dataset.trailNote]: field.value };
+    field.closest("details").querySelector("summary").textContent = field.value ? "查看 / 编辑本阶段笔记" : "添加本阶段笔记";
     savePersonalData({ ...state.personal, trailNotes });
   });
 
@@ -198,15 +228,32 @@
   });
   document.addEventListener("backup-imported", renderTrails);
 
+  function openTrailLink() {
+    const [view, trackId, nodeId] = location.hash.split("/");
+    if (view !== "#trails") return false;
+    selectMainTab("frontier");
+    setView("trails", false);
+    const track = trailState.tracks.find(item => item.id === trackId) || trailState.tracks[0];
+    if (!track) return false;
+    trailState.selectedTrack = track.id;
+    const node = track.nodes.find(item => item.id === nodeId);
+    if (node) trailState.openNode = keyFor(track.id, node.id);
+    renderTrails();
+    trackRoot.querySelector(".active").scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (node) timelineRoot.querySelector(`[data-node-key="${CSS.escape(keyFor(track.id, node.id))}"]`)?.scrollIntoView();
+    return true;
+  }
+
+  window.addEventListener("hashchange", openTrailLink);
   fetch(tracksUrl, { cache: "no-cache" })
-    .then((response) => {
+    .then(response => {
       if (!response.ok) throw new Error("Learning trails unavailable");
       return response.json();
     })
-    .then((snapshot) => {
+    .then(snapshot => {
       trailState.tracks = Array.isArray(snapshot.tracks) ? snapshot.tracks : [];
       trailState.categoryTracks = snapshot.categoryTracks || {};
-      renderTrails();
+      if (!openTrailLink()) renderTrails();
     })
     .catch(() => {
       timelineRoot.innerHTML = '<p class="frontier-empty">方向脉络暂时无法载入，请刷新页面重试。</p>';
