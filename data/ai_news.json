@@ -1,9 +1,7 @@
 {
-  "generatedAt": "2026-12-15T16:03:19+00:00",
+  "generatedAt": "2026-12-15T16:06:04+00:00",
   "windowDays": 14,
-  "sourceErrors": [
-    "Google DeepMind · ParseError"
-  ],
+  "sourceErrors": [],
   "items": [
     {
       "id": "blog:https://huggingface.co/blog/ibm-research/rad-tfm",
