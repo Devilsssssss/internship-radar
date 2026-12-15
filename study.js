@@ -50,7 +50,7 @@ const studyFields = {
 };
 const study = {
   view: "review", category: "", seeds: [], filteredQuestions: [], seedStatus: "loading",
-  questionId: null, selfTest: false, editor: null, pathId: "", dueOnly: false,
+  questionId: null, selfTest: false, editor: null, pathId: "", dueOnly: false, todayQueue: [],
   sourceChecks: {}, resources: {}, mockSession: null, mockTimer: null
 };
 const get = (id) => document.getElementById(id);
@@ -263,7 +263,7 @@ function renderQuestions() {
     const path = learningPaths.find(({ id }) => id === study.pathId);
     const dueAt = state.personal.questionPrefs[card.id]?.dueAt;
     const isDue = Boolean(dueAt && new Date(dueAt).getTime() <= Date.now());
-    return (!study.dueOnly || isDue) && (!path || path.ids.includes(card.id)) && matchesLevel && (!study.category || study.category === card.category) &&
+    return (!study.dueOnly || isDue) && (!study.todayQueue.length || study.todayQueue.includes(card.id)) && (!path || path.ids.includes(card.id)) && matchesLevel && (!study.category || study.category === card.category) &&
       searchMatches(query, [card.title, card.category, card.answer, card.explanation, card.example, card.followups, note]);
   });
   study.filteredQuestions = filtered;
@@ -310,6 +310,11 @@ function renderDueReviews(list) {
   });
   get("review-due-count").textContent = "今日复习 " + due.length + " 题";
   get("review-next-due").textContent = study.dueOnly ? "正在查看到期题目" : due.length ? "复习后按掌握情况自动安排下次出现" : "没有到期题目，按路线继续学习";
+  const unseen = list.filter(({ id }) => !state.personal.questionPrefs[id]?.mastery || state.personal.questionPrefs[id]?.mastery === "未看").length;
+  get("today-study-summary").textContent = due.length
+    ? `有 ${due.length} 道到期复习，另有 ${unseen} 道未学习题目。`
+    : unseen ? `${unseen} 道题还没学过，先学 5 题并记录掌握度。` : "题库已完成首轮学习，可以抽题复习或按专题查漏补缺。";
+  get("start-today-study").textContent = due.length ? `先复习 ${Math.min(5, due.length)} 题` : unseen ? `开始 ${Math.min(5, unseen)} 题` : "复习 5 题";
   const button = get("start-due-review");
   button.textContent = study.dueOnly ? "退出今日复习" : "开始今日复习";
   button.disabled = due.length === 0 && !study.dueOnly;
@@ -336,6 +341,7 @@ get("learning-paths").addEventListener("click", (event) => {
   study.pathId = button.dataset.learningPath;
   study.category = "";
   study.dueOnly = false;
+  study.todayQueue = [];
   get("question-search").value = "";
   get("question-mastery").value = "";
   renderQuestions();
@@ -344,6 +350,7 @@ get("learning-paths").addEventListener("click", (event) => {
 
 get("start-due-review").addEventListener("click", () => {
   study.dueOnly = !study.dueOnly;
+  study.todayQueue = [];
   study.pathId = "";
   study.category = "";
   get("question-search").value = "";
@@ -351,6 +358,28 @@ get("start-due-review").addEventListener("click", () => {
   renderQuestions();
   const first = study.filteredQuestions[0];
   if (first) openQuestion(first.id, true);
+});
+
+get("start-today-study").addEventListener("click", () => {
+  const all = [...study.seeds, ...state.personal.customQuestions];
+  const now = Date.now();
+  const due = all.filter(({ id }) => {
+    const dueAt = state.personal.questionPrefs[id]?.dueAt;
+    return dueAt && new Date(dueAt).getTime() <= now;
+  });
+  const unseen = all.filter(({ id }) => !state.personal.questionPrefs[id]?.mastery || state.personal.questionPrefs[id]?.mastery === "未看");
+  const pool = [...due, ...unseen.filter(({ id }) => !due.some((card) => card.id === id))];
+  if (!pool.length) pool.push(...all.slice().sort(() => Math.random() - 0.5));
+  const queue = pool.slice(0, 5);
+  study.todayQueue = queue.map(({ id }) => id);
+  study.dueOnly = false;
+  study.pathId = "";
+  study.category = "";
+  study.selfTest = true;
+  get("question-search").value = "";
+  get("question-mastery").value = "";
+  renderQuestions();
+  if (queue[0]) openQuestion(queue[0].id, true);
 });
 
 get("start-mock-interview").addEventListener("click", () => {

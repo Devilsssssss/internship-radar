@@ -43,9 +43,11 @@ function renderNews() {
       && (!newsUnread.checked || !prefs.read)
       && (!query || [item.title, item.tldr, item.summary, item.source, item.category, ...item.tags].join(" ").toLowerCase().includes(query));
   });
-  const updated = newsState.generatedAt ? ` · 更新于 ${new Intl.DateTimeFormat("zh-CN", {
+  const generated = newsState.generatedAt ? new Date(newsState.generatedAt) : null;
+  const stale = generated && Date.now() - generated.getTime() > 36 * 60 * 60 * 1000;
+  const updated = generated ? ` · 更新于 ${new Intl.DateTimeFormat("zh-CN", {
     timeZone: "Asia/Shanghai", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit"
-  }).format(new Date(newsState.generatedAt))}` : "";
+  }).format(generated)}${stale ? " · 数据较旧" : ""}` : "";
   newsStatus.textContent = !newsState.loaded ? "正在载入简报…" : !updated
     ? "简报暂时无法载入，请稍后刷新。"
     : `${filtered.length} 条${updated}${newsState.sourceErrors.length ? " · 部分来源暂不可用" : ""}`;
@@ -137,7 +139,7 @@ newsList.addEventListener("toggle", (event) => {
   summary.textContent = event.target.open ? "收起原文摘要" : "展开原文摘要";
 }, true);
 
-fetch("data/ai_news.json?v=brief-4", { cache: "no-cache" })
+fetch("data/ai_news.json?v=brief-5", { cache: "no-cache" })
   .then((response) => {
     if (!response.ok) throw new Error("AI brief unavailable");
     return response.json();

@@ -167,6 +167,22 @@ def relevance(title, summary):
 
 
 BRIEF_RULES = [
+    (r"does prof fix what it claims", "复现 PROF-GRPO 并检查过程一致性过滤是否真的改善 RLVR 训练，重点比较过滤前后的推理正确率与轨迹质量。", "RLVR 诊断"),
+    (r"defect: query.calibrated mixed.precision kv cache", "按查询校准 KV 缓存的混合精度压缩，在控制长上下文显存占用的同时，尽量保住生成质量。", "KV-Cache 压缩"),
+    (r"evaluating recursive self.improvement for agent token efficiency", "评估递归改进能否减少 Agent 完成同一任务的总 token 成本，并区分工作流改进与单纯缩短回答。", "Agent 成本评测"),
+    (r"coda: efficient long.context llm serving", "将长上下文 KV 缓存卸载到主存以降低 GPU 显存压力，同时保持缓存数据无损。", "KV-Cache 卸载"),
+    (r"resource.constrained sampling for long.tailed multi.domain rlvr", "在长尾多领域 RLVR 训练中分配有限采样预算，提升稀缺领域获得有效训练样本的机会。", "RLVR 采样"),
+    (r"rsi.audit: measuring frontier agents", "用基准评估前沿 Agent 是否能发现并审计 RL 环境奖励漏洞，检验 RSI 依赖的自动评测是否可信。", "奖励环境审计"),
+    (r"driversi: recursive self.improvement of world action models", "让自动驾驶世界动作模型根据预测与执行反馈迭代更新，评估递归改进对闭环驾驶轨迹的作用。", "世界动作模型"),
+    (r"cp.vla: coding prior.guided visual token pruning", "用代码先验筛除 VLA 输入中的冗余视觉 token，降低机器人操作推理开销。", "VLA Token 剪枝"),
+    (r"progress.aware visual token pruning", "根据操作进度动态保留视觉 token，减少 VLA 每一步重复处理整幅图像的成本。", "VLA Token 剪枝"),
+    (r"plan before you deploy: simulating kv.cache management", "通过部署前仿真比较调度、并行策略和 KV 缓存配置，减少线上试错并估计服务吞吐。", "推理服务仿真"),
+    (r"rsi.drift: do recursively self.improving agents", "测试环境变化后递归自改进 Agent 是否仍朝正确方向优化，并追踪能力提升与目标漂移。", "RSI 稳定性"),
+    (r"clover: verifying recursive self.improvement", "为开放式问答设计可验证反馈，检验 Agent 的递归改进是否带来可复现的答案质量提升。", "RSI 验证"),
+    (r"rsi.icd: recursive self.improvement of multi.agent workflows", "研究多 Agent 临床编码工作流如何依据任务反馈迭代改进，并评估流程变化对编码质量的影响。", "多 Agent 工作流"),
+    (r"building robust and domain.adapted tabular foundation models", "研究表格基础模型如何适配不同领域数据，并在分布变化和噪声条件下保持预测鲁棒性。", "表格基础模型"),
+    (r"welcome qwen 4.*on.device", "Qwen 4 发布端侧运行方案，关注设备内推理时的模型能力、延迟与资源占用。", "端侧推理"),
+    (r"langgraph.*1\.3\.3|1\.3\.3.*langgraph", "LangGraph 1.3.3 弃用 v3 事件流接口，升级前需检查现有流式调用的迁移影响。", "Agent 状态与事件流"),
     (r"recursive self-improvement.*meta-analysis", "汇总不同模型的递归自训练实验，比较多轮改进的收益和差异。", "实验对照"),
     (r"harnessworld", "用世界模型预测 Agent 执行框架的修改效果，减少逐个运行候选方案的成本。", "世界模型"),
     (r"search agents.*harness evolution", "研究搜索 Agent 如何迭代执行框架，分析搜索结果难验证时的归因问题。", "Agent Harness"),

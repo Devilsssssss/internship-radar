@@ -262,6 +262,12 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .question-progress-track span { display: block; height: 100%; border-radius: inherit; background: #55765f; transition: width 180ms ease-out; }
 .study-tools { margin-top: 14px; padding: 15px; border: 1px solid var(--rule); border-radius: 8px; background: #f0f1e8; }
 .study-tool-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 11px; }
+.study-tool-heading { align-items: center; justify-content: space-between; }
+.study-tool-heading > div { min-width: 0; }
+.study-tool-heading > button { flex: 0 0 auto; }
+.learning-paths-disclosure { margin-top: 11px; border-top: 1px solid #d7ddd2; }
+.learning-paths-disclosure > summary { width: fit-content; padding: 10px 2px 2px; color: var(--deep); cursor: pointer; font-size: 12px; font-weight: 650; }
+.learning-paths-disclosure .learning-paths { padding-top: 8px; }
 .study-tool-heading h2 { margin: 0; color: var(--deep); font-size: 17px; }
 .study-tool-heading p { margin: 0; color: var(--muted); font-size: 12px; }
 .learning-paths { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
