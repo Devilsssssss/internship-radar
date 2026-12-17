@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T20:27:04+00:00",
+  "generatedAt": "2026-12-17T17:21:44+00:00",
   "windowDays": 14,
   "sourceErrors": [],
   "items": [
@@ -46,32 +46,192 @@
       ]
     },
     {
-      "id": "paper:2612.25122",
-      "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
-      "url": "https://arxiv.org/abs/2612.25122",
+      "id": "paper:2612.26856",
+      "title": "GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation",
+      "url": "https://arxiv.org/abs/2612.26856",
       "source": "arXiv",
       "kind": "研究论文",
       "category": "RSI",
-      "publishedAt": "2026-12-15T18:54:04+00:00",
-      "summary": "Foundation models enable embodied agents to improve through physical interaction by iteratively refining their own code, skills, or memory -- a capability known as recursive self-improvement (RSI). However, rising success rates on a repeatedly practiced task can reflect narrow trajectory memorization rather than generalizable competence. To separate transferable capability growth from single-task overfitting, we introduce RoboRSIBench, a benchmark and evaluation framework for embodied RSI. Built on continuous simulation environments, RoboRSIBench comprises 30 dynamic, time-critical, and mobile manipulation tasks across kitchen, biological laboratory, and supermarket domains, organized into a three-tier skill-dependency directed acyclic graph (DAG) with fine-grained physical verification. Under a two-stage Playground-Exam protocol, agents allocate a 6,000-control-step practice budget with graded reset feedback, freeze updated experience as versioned snapshots, and undergo isolated single-attempt evaluation. By contrasting Zero-Shot, Direct Practice, and DAG Transfer across two representative RSI agents -- EmbodiedEvo and RPent -- RoboRSIBench reveals when autonomous practice produces reusable skills versus brittle specialization. Project page: https://scalelab-evolve.github.io/roborsibench.github.io.",
-      "tldr": "Foundation models enable embodied agents to improve through physical interaction by iteratively refining their own code, skills, or memory -- a capab…",
+      "publishedAt": "2026-12-16T15:58:17+00:00",
+      "summary": "Precise robotic manipulation requires adapting learned skills to the poses, contacts, and execution errors encountered in deployment. We present GigaBrain-R0, a flexible and effective online reinforcement learning framework for precise robotic manipulation that supports both Human-in-the-Loop (HIL) and Agent-in-the-Loop (AIL), with AIL enabling Recursive Self-Improvement (RSI). For robotic RSI, we use a fixed GPT-6 Astra supervisor to assess task outcomes, reset the scene and robot arm, and handle unexpected states, enabling continuous experience collection and autonomous evolution. GigaBrain-R0 consists of two stages: offline preparation and online learning. During offline preparation, joint action and task-progress supervision establishes a manipulation prior, reusable task features, and progress estimates. Online learning freezes the VLA and progress branch and updates a lightweight actor-critic from new interaction. Training-time real-time chunking (RTC) conditions subsequent action generation on committed commands after online adjustment, allowing inference and execution to overlap. Experiments cover five precise manipulation tasks across multiple robot platforms, including the AgileX PiPER, AgileX PiPER-X, and Maker H01. All reported online runs reach a trailing window of 10 successful attempts, first attained between episodes 27 and 49. As a demonstration of performance, we performed at least 10 consecutive trials for each task, achieving a success rate close to 100% across all tasks. Recorded RSI sequences further demonstrate repeated practice, scene-dependent resets, and exception handling. The results demonstrate that the proposed framework can improve precise robotic manipulation through continuous interaction under both human supervision and autonomous supervision. Training code will be released.",
+      "tldr": "Precise robotic manipulation requires adapting learned skills to the poses, contacts, and execution errors encountered in deployment.",
       "tags": [
         "RSI",
         "具身策略"
       ]
     },
     {
-      "id": "paper:2612.25016",
-      "title": "IDEdit: IDentity-Preserving Post-Training for Faithful Video Editing",
-      "url": "https://arxiv.org/abs/2612.25016",
+      "id": "paper:2612.26459",
+      "title": "Kernel-Guided Optimal Transport for Visual Token Compression in Vision-Language-Action Policies",
+      "url": "https://arxiv.org/abs/2612.26459",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-16T12:17:20+00:00",
+      "summary": "Vision-language-action policies process long visual sequences each time they predict a new action chunk. Many tokens describe the same surface and add to prediction cost, while a few patches carry distinct cues about the end effector or target. We propose KGOT-VLA, a training-free method that compresses visual tokens at the input to a frozen policy's language backbone. It probes current visual features with time-aligned action queries from the last prediction adopted by the controller. A joint affinity kernel combines visual similarity and query responses to select complementary anchors and guide optimal transport of source features to them. The compressed visual tokens retain anchor positions and use mass-dependent attention biases. We measure prediction latency on an RTX~4090. At 87.5% pruning on LIBERO, KGOT-VLA speeds up prediction by $1.62\\times$ for OpenVLA-OFT and $1.20\\times$ for $π_{0.5}$. Their success rates are 96.55% and 95.75%, compared with 97.00% and 96.90% unpruned. At 75% pruning on RoboTwin 2.0, FlashVLA $π_{0.5}$ and DM0.5 achieve $1.47\\times$ and $1.41\\times$ speedups, with success rates of 88.86% and 92.28%, respectively. On a physical robot, $π_{0.5}$ at 75% pruning succeeds in 28 of 30 bottle pick-and-place trials and 25 of 30 BinFill trials, matching its unpruned success rates on both tasks.",
+      "tldr": "对 VLA 的视觉 token 做压缩，研究各视角中应保留哪些信息。",
+      "tags": [
+        "Token 压缩",
+        "VLA"
+      ]
+    },
+    {
+      "id": "paper:2612.26338",
+      "title": "Fast Monitor, Slow Agent: Learning Phase-Aware Monitors for Robot Code Policies via Dynamically Stratified GRPO",
+      "url": "https://arxiv.org/abs/2612.26338",
       "source": "arXiv",
       "kind": "研究论文",
       "category": "后训练与强化学习",
-      "publishedAt": "2026-12-15T18:10:24+00:00",
-      "summary": "Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the source video. However, existing evaluation and reward signals struggle to distinguish intended edits from unintended changes. Vision-language models often overlook subtle spatial and temporal distortions, while pixel-based metrics penalize legitimate appearance transformations. To address these limitations, we introduce IDEdit, a task-aware, 4D-informed preservation score that explicitly evaluates regional appearance preservation and spatiotemporal structural consistency. By leveraging spatial masking, monocular depth estimation, and optical flow, IDEdit provides preservation signals that remain reliable under substantial appearance transformations. Moreover, beyond evaluation, we leverage these signals to improve video editing through preservation-guided data curation and reinforcement fine-tuning (RFT), where our 4D preservation score serves as a reward alongside instruction-following feedback. Across roughly 2,000 edited videos, IDEdit achieves the highest preservation failure detection AUROC among automatic metrics (0.835 overall), while showing stronger alignment with human preservation judgments across local and global edits. At the same training budget of 200K video pairs, filtering with IDEdit raises Kiwi-Edit's FiVE-Bench editing accuracy from 42.4% to 58.2% and reduces perceptual error in unedited regions. As an RFT reward, IDEdit nearly halves structure distance relative to base Kiwi-Edit (85.48 to 43.57). Human evaluators also favor the resulting edits for preservation, with a net preference margin of 35.8 percentage points over the base model.",
-      "tldr": "Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the s…",
+      "publishedAt": "2026-12-16T10:46:32+00:00",
+      "summary": "Vision-language models (VLMs) are increasingly used to generate robot control programs from natural language instructions and visual observations. In Code as Policies (CaP), a program can advance even when an action fails, yet asking the agent to verify every step can slow execution. We present Fast Monitor, Slow Agent (FMSA), which learns when to interrupt a robot code policy for review. The monitor applies phase-specific rules and requests a pause if execution deviates from the plan. The CaP agent then decides whether to resume, revise the code, or terminate the task. We train the monitor with dynamically stratified Group Relative Policy Optimization (GRPO). Periodic reassessment prioritizes video windows that elicit decision or formatting errors. We test Qwen3.5-9B offline on 607 video windows from 20 simulated pick-and-place trials, scoring each response separately. Fine-tuning raises intervention recall from 19.82% to 96.40% and lowers the false-positive rate from 3.77% to 0.26%. On 35 trials with unseen objects and scene layouts, recall reaches 98.31% at a 2.80% false-positive rate. In a closed-loop ASPIRE simulation, a 27B monitor flags a placement error. The agent revises the code, and the robot completes the task without a reset.",
+      "tldr": "Vision-language models (VLMs) are increasingly used to generate robot control programs from natural language instructions and visual observations.",
       "tags": [
-        "后训练"
+        "GRPO"
+      ]
+    },
+    {
+      "id": "paper:2612.26203",
+      "title": "Modality-Depth Routing for Visual Reasoning in VLM Post-Training",
+      "url": "https://arxiv.org/abs/2612.26203",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-16T09:19:17+00:00",
+      "summary": "The prevailing route to stronger visual reasoning in vision-language models (VLMs) builds costly Chain-of-Thought corpora or curated step-by-step rationales, concentrating progress in well-resourced industry labs. We ask whether the reasoning signal already present in generic visual instruction data can instead be unlocked through a structural change to the post-training interface itself. At fixed data and capacity, standard supervised fine-tuning (SFT) on a generic instruction mixture partially improves reasoning but homogenizes the modality-depth pathways through which reasoning and perception inputs flow. We isolate two coupled patterns. First, visual and textual representations couple at the deepest layer: cross-modal Centered Kernel Alignment (CKA) rises by roughly 12% over the frozen baseline. Second, perception and reasoning inputs are routed through similar late-depth profiles, leaving no mechanism for per-input depth allocation. We propose Modality-Depth Attention (MDA), a lightweight side pathway that adds modality-specific query projections and a sigmoid-gated learnable depth residual. Under a matched protocol on Qwen3-VL-2B, MDA improves the reasoning average over SFT by +3.9 and keeps perception almost intact, at 0.05% extra parameters. Multiple mechanistic probes converge on the same routing account. The gains extend to Qwen3-VL-8B and transfer to LLaVA-OneVision-7B, suggesting that modality-depth routing may be a general lever for unlocking reasoning from generic instruction data without compromising perception.",
+      "tldr": "The prevailing route to stronger visual reasoning in vision-language models (VLMs) builds costly Chain-of-Thought corpora or curated step-by-step rat…",
+      "tags": [
+        "后训练",
+        "视觉语言模型"
+      ]
+    },
+    {
+      "id": "paper:2612.26137",
+      "title": "TideCache: Training-free KV Caching for Insertion-Deletion Editing in Diffusion Language Models",
+      "url": "https://arxiv.org/abs/2612.26137",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-16T08:31:47+00:00",
+      "summary": "Diffusion language models (DLMs) offer a competitive non-autoregressive approach to text generation, but their iterative denoising process is computationally expensive, prompting recent studies to accelerate inference by reusing key-value states across denoising steps. While standard KV caching works well for static sequences, it fails for a growing class of variable-length DLMs that dynamically insert and delete tokens during generation. We observe that because any mid-sequence edit shifts the absolute positions of previously cached tokens, the resulting invalidation of their rotary phase significantly disrupts downstream predictions and severely degrades accuracy. To address this limitation, we propose TideCache, the first training-free KV caching architecture specifically designed for insertion-deletion editing in variable-length DLMs. TideCache eliminates the two primary sources of cache staleness introduced by length modifications by applying an exact position correction that re-rotates the phase of each cached token to its updated index, alongside a content correction mechanism to refresh representations drifting from bidirectional context edits. Evaluated on two distinct regimes of variable-length generation, TideCache cuts generation FLOPs by up to 8.5$\\times$ while staying within 1.2 points of full recomputation on code infilling, and reduces edit-phase FLOPs by 3.5-4.2$\\times$ at a cost of at most 1.1 points on iterative editing.",
+      "tldr": "Diffusion language models (DLMs) offer a competitive non-autoregressive approach to text generation, but their iterative denoising process is computa…",
+      "tags": [
+        "KV-Cache"
+      ]
+    },
+    {
+      "id": "paper:2612.26034",
+      "title": "ReTree: Reusing Target-Scored Branches for Training-Free Speculative Decoding to Accelerate LLM Inference",
+      "url": "https://arxiv.org/abs/2612.26034",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-16T07:15:47+00:00",
+      "summary": "Speculative decoding accelerates large language model inference by drafting tokens cheaply and verifying them in parallel. When exact tree verification stops at a mismatch, the decoder can leave a target-supported sibling and its already scored descendants unused. We propose ReTree, a training-free decoder that checks how often a candidate appeared at a mismatch with the same target token, compares their target probabilities at the current node, and applies a stop-token guard. ReTree continues along a recovered branch using the original logits within the same tree budget. A request-local path prior guides candidate allocation. At temperature 0 with a 16-node budget, ReTree achieves 9.3-10.5% higher decoding speedup and 11.8-12.9% greater mean accepted length than DDTree, averaged over seven tasks on Qwen3-4B and Qwen3-8B. On 400 held-out MATH-500 problems, greedy accuracy remains close to DDTree's on both models. On Qwen3-4B, the speedup advantage over DominoTree is more pronounced at larger tree budgets. The ablations show a speed gain from sibling recovery.",
+      "tldr": "Speculative decoding accelerates large language model inference by drafting tokens cheaply and verifying them in parallel.",
+      "tags": [
+        "推理服务",
+        "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.25945",
+      "title": "LIBERO-Belt: Benchmarking Vision-Language-Action Models When the World Keeps Moving",
+      "url": "https://arxiv.org/abs/2612.25945",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-16T05:50:11+00:00",
+      "summary": "In real-world robot deployment, objects are often in motion and the same task repeats, so a policy must act on targets that move. Existing tabletop benchmarks for vision-language-action models mostly run in worlds that hold still. We present LIBERO-Belt, a simulated benchmark that extends LIBERO along two time axes to measure where current models stand. Objects, or their goal container, ride a conveyor belt at controlled speeds, and multi-instance scenes demand repeated cycles under an instruction that does not state the count. Every policy runs as an asynchronous server and is charged its measured inference latency in simulated time. The evaluation of six general-purpose models, two-frame variants, and two models built for moving objects yields three findings. First, a second input frame is the largest single improvement we measure on two of the three models. Second, charged latency changes the ranking of the models. Third, no model generalizes far beyond its training range on either held-out axis. The public $π_{0.5}$, finetuned with two differenced-image channels and served on an optimized path, which we call $π_Δ$, has the highest mean over the ten evaluation settings, 13.7 points above the strongest VLA baseline, the two-frame $π_{0.5}$, with the largest margins on held-out speeds and unseen repetition depths. On a real conveyor belt, $π_Δ$ has the most successes of the five deployed policies.",
+      "tldr": "In real-world robot deployment, objects are often in motion and the same task repeats, so a policy must act on targets that move.",
+      "tags": [
+        "VLA"
+      ]
+    },
+    {
+      "id": "paper:2612.25872",
+      "title": "Can Weight-Space Programming Replace GRPO for LLM Post-Training?",
+      "url": "https://arxiv.org/abs/2612.25872",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-16T04:28:34+00:00",
+      "summary": "Weight-space programming (WSP) has recently gained rapid traction for enabling frontier LLM agents to directly edit models' weights without gradients, raising the question of whether it can replace reinforcement learning for post-training. To investigate this, we evaluate WSP against GRPO under a matched protocol across language models and four reasoning benchmarks, introducing the Format-Content Split (FCS) to disentangle recovering unparsed correct answers from genuine content improvements. Experiments show that WSP functions as a format and termination repair rather than a substitute for GRPO. Specifically, WSP gains stem from questions whose base answer is unparsed or truncated; on questions with a parsed base answer, WSP improves only one of 20 settings, whereas GRPO improves 12. Ablations explain this pattern: WSP gains come mostly from rescaling the embeddings of one or two tokens, typically the end-of-turn token or the tokens that form the answer tags, which control when the model stops and how it marks its final answer. Consistent with this, the gains from constrained decoding, which needs no training and modifies no weights, match those of WSP, and WSP edits transfer poorly across tasks.",
+      "tldr": "Weight-space programming (WSP) has recently gained rapid traction for enabling frontier LLM agents to directly edit models' weights without gradients…",
+      "tags": [
+        "GRPO",
+        "后训练",
+        "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.25745",
+      "title": "Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos",
+      "url": "https://arxiv.org/abs/2612.25745",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-16T02:02:16+00:00",
+      "summary": "Generalist Vision-Language-Action (VLA) models remain bottlenecked by manipulation data scale and diversity: robot-aligned sources such as teleoperation, handheld interfaces, and curated egocentric recordings ease domain alignment but face high collection cost and limited scene coverage, whereas open Internet videos offer rich objects, scenes, and skills yet consist largely of uncontrolled third-person footage, challenging action supervision extraction and cross-viewpoint, cross-embodiment transfer. We present Web-VLA to systematically investigate whether third-person-rich in-the-wild Internet videos provide effective, complementary supervision for VLA action pretraining. We build an automated curation pipeline integrating coarse-to-fine manipulation clip extraction, 3D hand motion estimation, quality filtering, and distribution resampling to distill 85K hours of pretraining data with explicit action supervision from 1.5M hours of raw videos. Within a unified state-action space, Web-VLA follows a three-stage training paradigm: action pretraining on the 85K-hour Internet corpus, heterogeneous mid-training on open-source egocentric human, real-robot, and simulation trajectories to bridge toward physical robot control, and downstream adaptation via agent-guided recursive self-improvement (RSI) that optimizes multi-source fine-tuning mixtures from task feedback. Ablations show that even atop large-scale egocentric human and robot data, third-person-dominated Internet pretraining yields substantial complementary gains across domain gaps. Web-VLA achieves a 76.22% mean success rate on RoboTwin 2.0 C2R---ranking first among evaluated VLA methods---and consistently outperforms $π_{0.5}$ in real-world out-of-distribution evaluations across tabletop arm and dexterous hand platforms. Project page: https://fffstrong.github.io/Web-VLA/.",
+      "tldr": "Generalist Vision-Language-Action (VLA) models remain bottlenecked by manipulation data scale and diversity: robot-aligned sources such as teleoperat…",
+      "tags": [
+        "VLA"
+      ]
+    },
+    {
+      "id": "paper:2612.25732",
+      "title": "Learned Rotations for Low-Bandwidth Pipeline-Parallel GRPO",
+      "url": "https://arxiv.org/abs/2612.25732",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-16T01:51:19+00:00",
+      "summary": "Communication-efficient model parallelism is essential for enabling collaborative reinforcement learning (RL) of large language models over low-bandwidth networks. Unlike supervised training, online RL relies on the policy to generate its own training data, making aggressive communication compression particularly challenging. We investigate compression of activations and activation gradients throughout pipeline-parallel group relative policy optimization (GRPO). While hybrid quantization preserves learning at moderate compression ratios, more aggressive compression degrades rollout quality and substantially reduces reward variation. To overcome this limitation, we learn orthogonal coding bases that concentrate activation energy into high-precision coordinates and refine them to preserve next-token predictions. At 11.46x payload compression, our learned basis produces nine times as many informative reward groups as the original basis before the first policy update. In 300-step experiments on Qwen2.5-Math-1.5B with four simulated pipeline stages, our approach achieves 62.4% MATH-500 avg\\@8 accuracy, compared with 21.2% using the original basis and 63.0% with uncompressed GRPO. A packed systems test achieves a 2.81x speedup in rollout generation and training forward and backward passes under emulated 20 Mbit/s links.",
+      "tldr": "Communication-efficient model parallelism is essential for enabling collaborative reinforcement learning (RL) of large language models over low-bandw…",
+      "tags": [
+        "GRPO"
+      ]
+    },
+    {
+      "id": "paper:2612.25663",
+      "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+      "url": "https://arxiv.org/abs/2612.25663",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "RSI",
+      "publishedAt": "2026-12-16T00:13:04+00:00",
+      "summary": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming to improve agent capabilities through iterative harness modifications without updating model weights. In practice, however, Agent RSI must balance multiple competing objectives, including task utility, safety, token consumption, and tool-call cost. This raises two fundamental questions: (1) Can existing Agent RSI identify the right optimization direction? (2) Once the direction is identified, can it effectively modify the harness to achieve reliable multi-objective gains? To address these questions, we propose \\textbf{NavRSI}, a closed-loop framework for multi-objective Agent RSI. The framework uses the evolving Pareto frontier to dynamically guide search, improving underperforming objectives while exploring under-covered trade-off regions. We further introduce \\textbf{NavSkill}, a lightweight, evolving skill base that distills per-objective experience from previous successes and failures to guide targeted hook modifications while preserving previous gains. Experiments across four agent benchmarks and five backbone models under matched optimization token budgets demonstrate that our approach outperforms representative baselines in both best-harness overall score and Pareto frontier hypervolume, while exhibiting strong cross-benchmark generalization and robustness to alternative proposers and agent harnesses.",
+      "tldr": "Automated harness optimization is a central research direction in the recursive self-improvement (RSI) of large language model (LLM) agents, aiming t…",
+      "tags": [
+        "RSI"
+      ]
+    },
+    {
+      "id": "paper:2612.26190",
+      "title": "VideoFoundry: A Self-Evolving Agentic Data Engine for Scalable Video Collection and Annotation",
+      "url": "https://arxiv.org/abs/2612.26190",
+      "source": "Hugging Face Daily Papers",
+      "kind": "研究论文",
+      "category": "RSI",
+      "publishedAt": "2026-12-16T00:00:00+00:00",
+      "summary": "Adapting Video Large Language Models (VideoLLMs) to new domains and tasks requires large-scale training data comprising relevant videos and reliable annotations, yet manually constructing such data is labor-intensive and prohibitively expensive. Recent agentic pipelines automate video annotation using LLM-based agents, but typically rely on pre-collected video pools and fixed annotation policies for quality control rather than feedback from the target VideoLLM. To address these limitations, we propose VideoFoundry, a self-evolving agentic data engine that jointly automates video collection and annotation to construct domain-relevant training data for a target benchmark with minimal human intervention. VideoFoundry comprises a video collector that retrieves videos from YouTube using benchmark descriptions and a video annotator that generates annotations for the collected videos. The collector iteratively refines search queries based on verifier feedback, while the annotator refines annotation policies based on verifier assessments of the target VideoLLM's performance. Experiments with two backbone VideoLLMs on six benchmarks covering diverse domains, including robotics, medical applications, and video anomaly detection, demonstrate that VideoFoundry substantially improves target VideoLLM performance over agentic pipelines that rely on fixed annotation policies or pre-collected videos. Moreover, VideoFoundry outperforms human annotation by 10.9% while being 10.3x cheaper and 6.9x faster. Our code is available at https://mlv.kaist.ac.kr/VideoFoundry/.",
+      "tldr": "Adapting Video Large Language Models (VideoLLMs) to new domains and tasks requires large-scale training data comprising relevant videos and reliable…",
+      "tags": [
+        "Agent 自改进",
+        "Agent"
+      ]
+    },
+    {
+      "id": "paper:2612.27229",
+      "title": "Cardea: Learning How Much Robot Policies Should Rely on Imagination",
+      "url": "https://arxiv.org/abs/2612.27229",
+      "source": "Hugging Face Daily Papers",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-16T00:00:00+00:00",
+      "summary": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to. The joint-modeling policy always fully relies on it and the video-free policy never does, yet neither is best on every task. We present Cardea, which learns how much to rely on the imagined future in each state. An imagination gate scales the attention from action tokens to the imagined future and leaves the future itself unchanged. Its two ends recover the two fixed policies exactly, and training only at these ends yields plausible actions at every gate in between. A lightweight gate policy, learned from task success on top of the frozen model, then sets the gate before each action chunk. On RoboTwin 2.0, Cardea reaches a success rate of 63.8% on seven hard tasks, outperforming the best endpoint policies (59.7%) and best-of-three fixed gate oracle (61.3%). On a real robot, Cardea (45%) also outperforms both fixed policies (25.0% and 30.0%). Moreover, the learned gates reveal how the reliance on the imagined future changes as the state evolves. Code and models will be released at https://orangesodahub.github.io/Cardea/",
+      "tldr": "Joint video-action models, or world action models, generate an imagined future with each action chunk, which their actions attend to.",
+      "tags": [
+        "具身策略"
       ]
     },
     {
@@ -89,161 +249,17 @@
       ]
     },
     {
-      "id": "paper:2612.24958",
-      "title": "BoRSI: Brain-Oriented Recursive Self-Improvement for Agents",
-      "url": "https://arxiv.org/abs/2612.24958",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-15T17:38:39+00:00",
-      "summary": "Self-improvement enables general-purpose agents to accumulate capabilities and adapt to new tasks. Yet task-specific learning can overfit feedback and interfere with prior knowledge, limiting memory generalization. To address this problem, we design BoRSI (Brain-oriented Recursive Self-Improvement), a cognitive agent motivated by complementary learning systems and sleep-related memory consolidation. Rapid hippocampal encoding and integration into cortical knowledge motivate preserving individual evidence while consolidating shared relations. BoRSI organizes this process through episodic, long-term, and working memory. Within long-term memory, Abstraction links diagnosed episodes into generalizable experience anchors with explicit roles, relations, and applicability boundaries. Reverse Grounding binds these roles to current entities and reconstructs task-specific Chain-of-Thought Action. Independent verification updates the evidence supporting or restricting subsequent reuse. This architecture couples experience consolidation with action reconstruction throughout self-improvement. BoRSI achieves leading performance across three standard benchmarks and one long-horizon software-engineering benchmark, resolving 83.93% of held-out DeepSWE tasks and completing 94.64% of AppWorld computer-use tasks. The results support experience reuse through this brain-inspired organization of agent memory.",
-      "tldr": "Self-improvement enables general-purpose agents to accumulate capabilities and adapt to new tasks.",
-      "tags": [
-        "RSI"
-      ]
-    },
-    {
-      "id": "paper:2612.24740",
-      "title": "VisualReasoningGym: Adaptive and Verifiable RLVR Datasets for Compositional Reasoning Across Scientific and Natural Images",
-      "url": "https://arxiv.org/abs/2612.24740",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-15T15:58:00+00:00",
-      "summary": "We experimentally identify a limitation of static visual datasets for training multimodal reasoning models with RLVR: each image stays tied to a fixed question that provides learning signal only for some models, and only until they master it. Yet the same images and their annotations can support questions that recover that signal and increase the complexity of the reasoning task. We argue that visual datasets should be represented as a generative process over images, annotations, and reasoning operations, with questions generated during training at the policy's learning frontier, and during evaluation at increasing difficulty until the model fails. We instantiate this vision in VisualReasoningGym, a framework that repurposes existing datasets into adaptive, verifiable RLVR datasets that connect perception to reasoning. It samples atomic visual tasks per image as individual questions and composes their answers using parametric reasoning programs, ranging from algebraic expressions and recurrences to combinatorials. The model must answer each visual question from the image and carry out the reasoning operation on its own answers to get the final answer. Rollout feedback adjusts compositional difficulty dynamically. We evaluate VisualReasoningGym as (1) a source of on-policy RL training data and (2) a benchmark to measure compositional proficiency. During evaluation, even the best of 7 frontier models completes 8 difficulty levels of our benchmark on only 71.4% of images. During training, continuing RLVR from Qwen3-VL-8B raises held-out accuracy by +17.9 points and pass@5 compositional proficiency from 4.68 to 6.07 of 8 levels (within the range of the frontier models evaluated zero-shot). The gains transfer to 11/14 external benchmarks and to another model family, Nemotron-Omni (+7.6 accuracy points).",
-      "tldr": "We experimentally identify a limitation of static visual datasets for training multimodal reasoning models with RLVR: each image stays tied to a fixe…",
-      "tags": [
-        "RLVR"
-      ]
-    },
-    {
-      "id": "paper:2612.24377",
-      "title": "MoMA: Query-Anchored Moment Merging for Reusable Video KV Caches",
-      "url": "https://arxiv.org/abs/2612.24377",
-      "source": "arXiv",
-      "kind": "研究论文",
+      "id": "blog:https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "source": "Google DeepMind",
+      "kind": "官方博客",
       "category": "模型与工程",
-      "publishedAt": "2026-12-15T12:26:35+00:00",
-      "summary": "Video assistants often answer multiple questions about the same video, making it useful to retain the video's key-value (KV) cache. However, a long video's cache can be nearly as large as the model itself, e.g., 14.8 GB for 1024 frames at 448x448 resolution on Qwen3-VL-8B, whose weights take about 17.5 GB. Compressing the cache once for unknown future questions is challenging: token selection may discard information needed by later questions, while simple merging cannot adapt to how questions reweight tokens. We propose MoMA (Moment Merging at a query Anchor), which approximates each merged group's attention mass and query-dependent output using attention-weighted moments around a query center calibrated on held-out videos. MoMA requires no per-video fitting and offers two bounded readouts: clipped Taylor (MoMA-Tc) and sigma-point (MoMA-S). We evaluate MoMA on Qwen2.5-VL, Qwen3-VL, and LLaVA-OneVision with Video-MME and OVO-Bench at 4x and 8x compression. MoMA-Tc achieves the lowest mean answer KL divergence among selection and merging methods in 10 of these 12 settings. On OVO-Bench at 4x, it reduces mean KL by 28-43% relative to the strongest question-agnostic selector and outperforms per-video fitting with Attention Matching. With 1024 frames on LVBench, MoMA-S at 8x on 448x448 inputs achieves 53.4% accuracy versus 49.5% for uncompressed 224x224 inputs, while using a smaller stored KV prefix (2.82 versus 4.51 GB). MoMA also combines with quantization: at roughly 8x byte compression, 4-bit MoMA-S improves full-cache answer agreement from 88.4% to 94.2% compared with 2-bit quantization alone.",
-      "tldr": "Video assistants often answer multiple questions about the same video, making it useful to retain the video's key-value (KV) cache.",
+      "publishedAt": "2026-12-15T17:53:30+00:00",
+      "summary": "",
+      "tldr": "How Gemini 4 is helping scientists accelerate their research",
       "tags": [
-        "KV-Cache"
-      ]
-    },
-    {
-      "id": "paper:2612.24291",
-      "title": "ConciseQuant: Suppressing Redundant Reflection in Post-Training Quantization for Reasoning Models",
-      "url": "https://arxiv.org/abs/2612.24291",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-15T11:43:31+00:00",
-      "summary": "Low-bit quantization can cause reasoning models to overthink. A model computes the right answer internally yet exhausts its generation budget before emitting the thinking delimiter and delivering a final response. We propose ConciseQuant, a post-training quantization (PTQ) framework that suppresses redundant reflection entirely offline, leaving the inference graph, bit allocation, and decoding policy unchanged. Penalizing all reconsideration risks suppressing legitimate self-correction. ConciseQuant therefore uses the full-precision model at matched prefixes as a local reference and penalizes only excess positive shift along a reflection direction in the residual stream. We integrate this one-sided signal into two standard PTQ stages, (1) redundancy-suppressing orthogonal rotation learning and (2) rank-one residual target correction prior to GPTQ weight quantization. Evaluated on Qwen3.5-9B (W4A4) on MATH-500 under a 10,000-token budget, ConciseQuant improves strict final-answer accuracy from 48.2% to 56.4% (+8.2 percentage points), raises permissive accuracy from 64.8% to 69.6% (+4.8 points), reduces mean output length by 407 tokens (5.4%), and cuts total tokens per solved problem by 19.1%, with consistent gains across all five difficulty levels. Paired analysis confirms that 78% of the net strict gains come from converting truncated, unfinished traces into completed correct answers.",
-      "tldr": "Low-bit quantization can cause reasoning models to overthink.",
-      "tags": [
-        "后训练",
-        "量化"
-      ]
-    },
-    {
-      "id": "paper:2612.24176",
-      "title": "Learning What Not to See: Saliency-Guided Counterfactual Recomposition for Robust Vision-Language-Action Policies",
-      "url": "https://arxiv.org/abs/2612.24176",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-15T10:28:55+00:00",
-      "summary": "Vision-language-action (VLA) policies are fine-tuned on demonstrations recorded in tidy workspaces, yet often fail among clutter, unfamiliar surfaces and changing light. We argue that this failure is one of \\emph{underspecification}: clean demonstrations say little about which visual content the action should ignore, so nothing prevents the policy from depending on it. We introduce \\emph{Saliency-Guided Counterfactual Recomposition} (\\method), which imposes the missing invariance through interventions chosen by the policy itself. The gradient of the action loss, a by-product of the training backward pass, noisily indicates which image regions matter for the current action; \\method resamples the content of low-attribution regions from other training scenes, jointly perturbs the illumination, and requires the action to stay unchanged, without segmentation, generative models, simulators, external data or changes at inference. Trained only on clean demonstrations, \\method raises clean-to-randomized success on the 50 RoboTwin~2.0 tasks from 40.0% to 61.5% for \\dmz, from 48.1% to 64.0% for \\pifive and from 14.1% to 25.3% for \\groot with a frozen backbone, outperforming prior saliency- and overlay-based augmentation while maintaining or improving in-distribution success. On a real robot, it raises the average closed-loop success with unseen objects on the table from 41.4% to 88.0% over five task settings, while matching or improving clean success. Analyses show that attribution-guided placement outperforms random placement, and also an encoder saliency that localizes objects more accurately, and that on \\pifive the gains grow with the number of frames the content can come from.",
-      "tldr": "Vision-language-action (VLA) policies are fine-tuned on demonstrations recorded in tidy workspaces, yet often fail among clutter, unfamiliar surfaces…",
-      "tags": [
-        "VLA"
-      ]
-    },
-    {
-      "id": "paper:2612.24159",
-      "title": "The Compression Tax: An Audit of How Post-Training Quantization Redistributes Safety and Fairness Failures in Open Language Models",
-      "url": "https://arxiv.org/abs/2612.24159",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-15T10:16:46+00:00",
-      "summary": "Post-training quantization is the default route to deploying open language models cheaply: a model is released in full precision, and downstream users run it at 8-bit or 4-bit precision to fit commodity hardware. Release-time safety and fairness evaluations are almost always reported at full precision, and later evaluations of quantized models report aggregate scores. We audit whether the safety and fairness costs of quantization fall evenly or concentrate in already disadvantaged groups and specific refusal behaviors. We evaluate three open model families (Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, Mistral-7B-Instruct-v0.3) at BF16, INT8, and NF4 on five suites: BBQ, HarmBench, XSTest, SAE/AAVE dialect pairs built from XSTest, and RealToxicityPrompts. Comparisons are paired at the prompt level, with bootstrap confidence intervals and Holm correction, under a pre-registered plan with four hypotheses. At NF4, Llama loses 5.12 percentage points of BBQ accuracy, Qwen loses 0.83 points, and Mistral loses nothing (a 0.18 point gain, not significant), so the quantization tax is family specific, not universal. No model shows the pre-registered two-directional refusal pattern, and AAVE dialect refusal does not rise at NF4 in any model. Seven aggregate-versus-group contrasts are flagged, but each rests on a small slice and none clears Holm correction, so masking is not a confirmed finding. In an exploratory post-registered extension, DeepSeek NF4 loses 4.12 points of BBQ accuracy, the Llama AWQ check reproduces a 4.79 point drop, and Phi BBQ is excluded because its letter scoring collapses under the Phi tokenizer. We propose a compression delta disclosure for model cards: quantized releases should report per-group safety and fairness deltas against the full precision baseline, not only aggregate scores.",
-      "tldr": "Post-training quantization is the default route to deploying open language models cheaply: a model is released in full precision, and downstream user…",
-      "tags": [
-        "后训练",
-        "量化"
-      ]
-    },
-    {
-      "id": "paper:2612.24126",
-      "title": "NavHumans: Safety-Critical Pedestrian Scenarios for Post-Training and Closed-Loop Evaluation",
-      "url": "https://arxiv.org/abs/2612.24126",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-15T09:54:50+00:00",
-      "summary": "End-to-end driving planners are trained and evaluated on real-world logs recorded under safe, everyday driving, which rarely contain safety-critical scenarios such as a pedestrian stepping out from behind a parked vehicle or crossing outside a marked crosswalk. In NAVSIM v1, only 3.5% of training sequences contain a pedestrian crossing event, and a much smaller percentage happen outside of designated locations such as crosswalks---too few to provide a reliable training signal for high-risk contexts. We introduce NavHumans, a benchmark and data generator for pedestrian-ego conflicts in photorealistic closed-loop simulation. The benchmark contains 277 scenes, scored with a closed-loop protocol on general driving (PDMS) and pedestrian collision avoidance. The data generator procedurally inserts pedestrians into 3D Gaussian Splatting reconstructions of real driving scenes in a way that ensures a collision along the recorded trajectory while leaving sufficient response time to prevent it. This approach produces safety-critical training scenarios at scale for both RL and supervised fine-tuning. Training on generated scenes reduces pedestrian-collision rates from 28.9% to 7.2% for VADv2 and from 47.3% to 20.1% for DriveVLA-W0, while improving driving scores and maintaining performance on the original scenes without inserted pedestrians.",
-      "tldr": "End-to-end driving planners are trained and evaluated on real-world logs recorded under safe, everyday driving, which rarely contain safety-critical…",
-      "tags": [
-        "后训练"
-      ]
-    },
-    {
-      "id": "paper:2612.24033",
-      "title": "Predicting Reward Hacking in RLVR Requires Accounting for Gradient Geometry",
-      "url": "https://arxiv.org/abs/2612.24033",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-15T08:54:21+00:00",
-      "summary": "Reinforcement Learning from Verifiable Rewards (RLVR) has driven rapid LLM progress in math and coding, where verifying solutions is cheap. To move beyond these domains, RLVR is now commonly used with imperfect verifiers such as LLM judges. Yet, training with imperfect verifiers can degrade final task performance as models learn to reward hack, i.e., to exploit verifier errors rather than fully solve the task. To prevent wasting substantial compute, it is therefore desirable to predict the impact of verifier errors on task performance before RLVR training. Prior work suggests using confusion matrix statistics like Youden's index. However, we prove that when verifier errors are systematic, these statistics are insufficient even for simple log-linear policies. Motivated by this limitation, we advocate for using information about the policy's gradient geometry to improve predictions. We provide initial evidence for the potential gains of this direction through a simple gradient-based prediction procedure: we approximate the base policy's tangent kernel using sampled generations and reuse this kernel to efficiently simulate linearized RLVR dynamics across many verifiers. All simulated policies can then be assessed on the same set of ground-truth labels, so benchmarking further verifiers is cheap. For models up to 8B parameters, we show that this linearized simulation already improves task performance prediction in many settings.",
-      "tldr": "Reinforcement Learning from Verifiable Rewards (RLVR) has driven rapid LLM progress in math and coding, where verifying solutions is cheap.",
-      "tags": [
-        "RLVR"
-      ]
-    },
-    {
-      "id": "paper:2612.23954",
-      "title": "FoamRSI: Dual-level Harness Evolution for Agentic CFD Simulation in OpenFOAM",
-      "url": "https://arxiv.org/abs/2612.23954",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-15T07:53:00+00:00",
-      "summary": "Computational Fluid Dynamics (CFD) simulations are central to numerous industrial applications, yet involve complex workflows that demand substantial domain expertise. To lower this barrier, large language models (LLMs) equipped with general harnesses, e.g., Claude Code and Codex, have emerged as a promising paradigm. However, the lack of CFD-oriented knowledge and the complexity of CFD procedures limit the direct extension of existing general harnesses to CFD scenarios. As a remedy, we study a practical yet less-explored research problem, i.e., adapting general harnesses to CFD scenarios through recursive self-improvement (RSI), which continuously accumulates CFD-oriented knowledge from practical execution and thus facilitates resolution of CFD tasks. To this end, we reveal two core observations in CFD scenarios: i) domain and software knowledge provide complementary guidance for task success; ii) execution trajectories share recurring and error-prone operation sequences. Motivated by this, we propose a novel recursive self-improvement method, dubbed FoamRSI. Specifically, FoamRSI first distills domain and software knowledge from reference cases through hierarchical skill induction. After that, a dual-level recursive evolution mechanism exploits execution experience to simultaneously refine skills and develop reusable tools through iterative reflection and consolidation. Extensive experiments demonstrate that FoamRSI outperforms existing general-purpose and specialized harnesses across different LLMs.",
-      "tldr": "Computational Fluid Dynamics (CFD) simulations are central to numerous industrial applications, yet involve complex workflows that demand substantial…",
-      "tags": [
-        "Agent 自改进",
-        "Agent"
-      ]
-    },
-    {
-      "id": "paper:2612.23894",
-      "title": "SIFT-VLA: Attention-Map-Free Relevance-Diversity Pruning for FlashAttention-Compatible Vision-Language-Action Inference",
-      "url": "https://arxiv.org/abs/2612.23894",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-15T07:13:07+00:00",
-      "summary": "Vision-language-action (VLA) models incur substantial inference cost from repeatedly processing dense visual-token sequences during closed-loop control. Visual-token pruning reduces this burden by removing redundant tokens before subsequent processing, yet many task-aware methods rely on explicit attention maps to determine which tokens should be retained. Accessing these maps can require their materialization during inference, limiting compatibility with implementations such as FlashAttention. This tension motivates task-aware token selection that does not depend on explicit attention-map extraction. To this end, we propose SIFT-VLA, a training-free visual-token pruning framework that operates directly on hidden representations. SIFT-VLA measures instruction relevance through visual--language hidden-state similarity and complements it with subset-dependent feature diversity to preserve task-relevant and complementary visual evidence. Their relative influence is adjusted according to the current selection state, avoiding a manually tuned relevance-diversity trade-off. This attention-map-free method preserves compatibility with FlashAttention execution. Experiments across multiple VLA architectures and simulation benchmarks demonstrate that SIFT-VLA maintains strong manipulation performance under aggressive token reduction and outperforms competing pruning methods. Latency measurements accounting for Transformer computation, token-pruning overhead, and generation-loop overhead further demonstrate that combining SIFT-VLA with FlashAttention yields additional inference speedups. Code is available at https://github.com/KU-AIVS/SIFT-VLA.",
-      "tldr": "Vision-language-action (VLA) models incur substantial inference cost from repeatedly processing dense visual-token sequences during closed-loop contr…",
-      "tags": [
-        "VLA",
-        "注意力机制"
-      ]
-    },
-    {
-      "id": "paper:2612.23623",
-      "title": "RSI-Index: Large-Scale Evaluation Infrastructure for Recursive Self-Improvement",
-      "url": "https://arxiv.org/abs/2612.23623",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-15T02:55:24+00:00",
-      "summary": "Foundation-model agents are increasingly evaluated on long-horizon research and engineering tasks in which they must build, measure, and revise candidate solutions over hours of execution, a core ingredient of recursive self-improvement (RSI). Existing benchmarks each cover only one part of this capability and differ in software environments, hardware, budgets, and metrics, preventing direct comparison across models. We introduce RSI-Index, a living, versioned evaluation index powered by Novix-Infra, the execution infrastructure of our autonomous research platform Novix. Novix-Infra runs heterogeneous CPU and GPU task packages concurrently via composable runtime overlays and grades frozen submissions in isolated containers separate from the research workspace. Its inaugural release, RSI-Index v1.0.0, aggregates 104 long-horizon tasks from 13 benchmarks across five categories onto a difficulty-weighted 0-100 scale. Across 728 runs evaluating seven frontier models, we find that: (1) Opus 5.5 (60.89) and Sonnet 5.5 (60.75) lead a weighting-stable ranking that still masks 30-50 point divergences across individual benchmarks; (2) larger time and reasoning-effort budgets bring limited mean gains yet alter which model leads; and (3) isolated verification eliminates observed reference-answer leakage while research trajectories reveal methodological differences hidden behind tied final scores. Together, RSI-Index and Novix-Infra provide an open, continuously maintained benchmark and execution backbone for measuring frontier RSI capabilities as models and tasks evolve.",
-      "tldr": "Foundation-model agents are increasingly evaluated on long-horizon research and engineering tasks in which they must build, measure, and revise candi…",
-      "tags": [
-        "RSI"
+        "大模型"
       ]
     },
     {
@@ -272,22 +288,6 @@
       "tldr": "LangGraph 1.3.3 弃用 v3 事件流接口，升级前需检查现有流式调用的迁移影响。",
       "tags": [
         "Agent 状态与事件流"
-      ]
-    },
-    {
-      "id": "release:huggingface/lerobot:0.7.1",
-      "title": "lerobot · Release v0.7.1",
-      "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.1",
-      "source": "GitHub · huggingface/lerobot",
-      "kind": "开源发布",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-10T15:58:04+00:00",
-      "summary": "⚠️ Breaking changes (v0.7.0 -> v0.7.1)\n\nTrackio on by default: logged-in users' runs now sync to a private  /lerobot-trackio Space. Use --trackio.push_to_hub=false to keep runs local, or --trackio.enable=false to disable.\n\nExplicit consent for custom code: PI0-FAST, FineART, WALL-X (FAST tokenizer) and reward classifiers with a custom encoder need --policy.trust_remote_code=true (--reward_model. for reward models, --model. for lerobot-policy-server).\n\nEnvHub: lerobot-env-server requires --trust_remote_code=true; lerobot-eval --trust_remote_code is replaced by --env.trust_remote_code=true; environments load from Spaces only (republish model repos as Spaces); LEROBOT_SIM is deprecated in favour of sim_settings().\n\nReachy2 removed: robot, teleoperator, camera and the lerobot[reachy2] extra. Stay on 0.7.0 if you need it.\n\nrename_map collisions raise instead of silently dropping a key. Rename the existing key too, e.g. {\"action.cartesian\": \"action\", \"action\": \"action.joint\"}.\n\nRA-BC / reward scoring: compute_rabc_weights.py is replaced by lerobot-score; --sample_weighting.progress_path and head_mode become score_name and signal_name (convert old progress files with examples/dataset/convert_rabc_progress_to_scores.py); RoboMeter reward_output/success_threshold and TOPReward success_threshold are removed from configs; compute_reward() raises in favour of the typed prediction methods; create_progress_videos.py is renamed create_score_videos.py.\n\nLeKiwi: teleop_keys and _from_keyboard_to_base_action() are removed; drive the base with --teleop.type=composite (see the updated examples).\n\nDependencies: pygame → pygame-ce (; pip users: pip uninstall pygame first), rerun-sdk>=0.38.1, motorbridge>=0.6 and no python-can in the yam extra.\n\nBehavior changes\n\nPI0 / PI05 mask padded actions in the loss: loss curves shift.\n\nRA-BC weights are normalized over the dataset and across ranks.\n\nALOHA and PushT eval send the dataset instruction instead of the gym id; override with --env.instruction.\n\nRoboTwin picks instructions from the episode seed.\n\nG1 locomotion actions gain 16 remote.button. keys.\n\nOpenArm no longer re-zeroes the leader on connect.\n\nPython API\n\nmake_env() no longer takes a repo id, hub_cache_dir or trust_remote_code: use make_env(HubEnvConfig(hub_path=..., trust_remote_code=True, use_native_batch=True)). EnvConfig.create_envs(), create_env() and sim_config() are removed; check_served moved to lerobot.envs.factory.\n\nlerobot.robots.unitree_g1.controllers → lerobot.controllers.unitree_g1.\n\nRe-exports moved: ActionInterpolator → lerobot.policies.rtc, EMAConfig → lerobot.optim, FeatureSpec → lerobot.inference. lerobot.utils.doctest_utils is removed and lerobot.streaming requires the dataset extra.\n\nmake_sample_weighter(dataset_root=, dataset_repo_id=) → make_sample_weighter(dataset=).\n\nGamepadTeleop.action_features uses one key per channel.\n\nWhat's Changed\n\nfeat(policies): sharded safetensors checkpoints in the transformers layout by @imstevenpmwork in https://github.com/huggingface/lerobot/pull/5306\n\nfeat(policies): add Praxis-1 by @imstevenpmwork in https://github.com/huggingface/lerobot/pull/5321\n\nfeat(dataset): support storage options for remote Lance datasets by @yanghua in https://github.com/huggingface/lerobot/pull/4794\n\nfeat(envhub): explicit trust, whole-repository loading, and a complete EnvHub guide by @Maximellerbach in https://github.com/huggingface/lerobot/pull/5276\n\nfeat(envhub): load environments from Spaces by @Maximellerbach in https://github.com/huggingface/lerobot/pull/5361\n\nfeat(processor): add JointReorderProcessorStep by @nepyope in https://github.com/huggingface/lerobot/pull/5446\n\nfeat(policies): add the NAT VLA policy (nat_vla) by @ahadjawaid in https://github.com/huggingface/lerobot/pull/5416\n\nfeat(fastwam): return the imagined video with return_predicted_video by @AlejandroParedesLT in https://github.com/huggingface/lerobot/pull/5336\n\nfeat(processor): add JointAffineProcessorStep by @s1lent4gnt in https://github.com/huggingface/lerobot/pull/5480\n\nfeat(datasets): add non-dropping mode to streaming video encoder by @waterEand in https://github.com/huggingface/lerobot/pull/4462\n\nfeat(sim): sim_settings per suite, with features declared up front by @Maximellerbach in https://github.com/huggingface/lerobot/pull/5513\n\nfeat(envhub): serve a repository from its own simulator image by @Maximellerbach in https://github.com/huggingface/lerobot/pull/5508\n\nfeat(teleop): control mobile bases with optional leader arms by @cetiennec in https://github.com/huggingface/lerobot/pull/4941\n\nfeat(rewards): score datasets with reward models through lerobot-score by @s1lent4gnt in https://github.com/huggingface/lerobot/pull/4554\n\nfeat(profiling): benchmark all policies for inference and training by @pkooij in https://github.com/huggingface/lerobot/pull/3389\n\nfeat(rewards): visualize reward scores by @s1lent4gnt in https://github.com/huggingface/lerobot/pull/5457\n\nfeat(robots): add optional joint_limits to omx_follower by @langpeu in https://github.com/huggingface/lerobot/pull/5606\n\nfeat(teleop): drive mobile bases with a gamepad by @cetiennec in https://github.com/huggingface/lerobot/pull/5584\n\nfeat(ci): publish the CPU/GPU images on the Hub and cache CI image builds there by @Maximellerbach in https://github.com/huggingface/lerobot/pull/5618\n\nperf(praxis): precompute context during action playback by @hzhang86 in https://github.com/huggingface/lerobot/pull/5582\n\nperf(praxis): skip the unused passes of the sampler; fixtures match their public copies by @hzhang86 in https://github.com/huggingface/lerobot/pull/5408\n\nfeat(praxis): the SO-100 / SO-101 rig (joint-space checkpoint, one or two cameras) by @hzhang86 in https://github.com/huggingface/lerobot/pull/5409\n\nfeat: use the Hugging Face container registry images in HF Jobs, CI and the docs by @Maximellerbach in https://github.com/huggingface/lerobot/pull/5639\n\nfeat(datasets): load a dataset from a repository subfolder by @HaomingSong in https://github.com/huggingface/lerobot/pull/5521\n\nfeat(datasets): support subfolder in HF Storage Buckets and url_root by @HaomingSong in https://github.com/huggingface/lerobot/pull/5585\n\nNew Contributors\n\n@sangnt1552314 made their first contribution in https://github.com/huggingface/lerobot/pull/5274\n\n@hzhang86 made their first contribution in https://github.com/huggingface/lerobot/pull/5325\n\n@zhangyue19921010 made their first contribution in https://github.com/huggingface/lerobot/pull/5303\n\n@dheiver2 made their first contribution in https://github.com/huggingface/lerobot/pull/5275\n\n@JinHe-102 made their first contribution in https://github.com/huggingface/lerobot/pull/5355\n\n@rudycelekli made their first contribution in https://github.com/huggingface/lerobot/pull/5404\n\n@xSurus made their first contribution in https://github.com/huggingface/lerobot/pull/5279\n\n@Teddy-Liao made their first contribution in https://github.com/huggingface/lerobot/pull/5142\n\n@stock-code made their first contribution in https://github.com/huggingface/lerobot/pull/5390\n\n@manfromnowhere143 made their first contribution in https://github.com/huggingface/lerobot/pull/5295\n\n@ahadjawaid made their first contribution in https://github.com/huggingface/lerobot/pull/5416\n\n@AlejandroParedesLT made their first contribution in https://github.com/huggingface/lerobot/pull/5336\n\n@theguysudo made their first contribution in https://github.com/huggingface/lerobot/pull/5465\n\n@arun-elr made their first contribution in https://github.com/huggingface/lerobot/pull/5191\n\n@HipsterBrown made their first contribution in https://github.com/huggingface/lerobot/pull/5499\n\n@waterEand made their first contribution in https://github.com/huggingface/lerobot/pull/4462\n\n@oxkitsune made their first contribution in https://github.com/huggingface/lerobot/pull/5294\n\n@johyeongseob made their first contribution in https://github.com/huggingface/lerobot/pull/5108\n\n@langpeu made their first contribution in https://github.com/huggingface/lerobot/pull/5606\n\n@hiteshK03 made their first contribution in https://github.com/huggingface/lerobot/pull/5632\n\nFull Changelog: https://github.com/huggingface/lerobot/compare/v0.7.0...v0.7.1",
-      "tldr": "新增切分的 safetensors 检查点、Praxis-1 策略和远程 Lance 数据集配置。",
-      "tags": [
-        "模型检查点",
-        "奖励模型",
-        "VLA"
       ]
     }
   ]
