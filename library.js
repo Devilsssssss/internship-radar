@@ -11,6 +11,8 @@
   const favorites = document.querySelector("#library-favorites");
   const count = document.querySelector("#library-count");
   const fileInput = document.querySelector("#library-file");
+  const dropzone = document.querySelector("#library-dropzone");
+  const fileStatus = document.querySelector("#library-file-status");
   const reader = document.querySelector("#library-reader-view");
   const readerTitle = document.querySelector("#library-reader-title");
   const readerMeta = document.querySelector("#library-reader-meta");
@@ -273,6 +275,8 @@
     selectedFileName = item?.fileName || "";
     form.reset();
     fileInput.value = "";
+    dropzone.classList.remove("is-loading", "is-ready", "has-error");
+    fileStatus.textContent = "单个文件最大 25 MB · 仅提取文字 · 文件留在本机";
     error.textContent = "";
     document.querySelector("#library-dialog-title").textContent = item ? "编辑资料" : "收录资料";
     if (item) for (const key of ["title", "kind", "status", "direction", "company", "url", "content", "note"]) form.elements[key].value = item[key] || "";
@@ -313,12 +317,17 @@
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files?.[0];
     if (!file) return;
+    const previousFileName = selectedFileName;
     if (file.size > maxFileBytes) {
-      error.textContent = "文件超过 25 MB，请压缩文件或拆分后再导入。";
-      fileInput.value = "";
+      fileStatus.textContent = `${file.name} 超过 25 MB，请压缩或拆分后再导入。`;
+      dropzone.classList.remove("is-loading", "is-ready");
+      dropzone.classList.add("has-error");
       return;
     }
-    error.textContent = "正在本机解析文件…";
+    error.textContent = "";
+    fileStatus.textContent = `正在本机读取 ${file.name}…`;
+    dropzone.classList.remove("is-ready", "has-error");
+    dropzone.classList.add("is-loading");
     form.querySelector('[type="submit"]').disabled = true;
     try {
       const parsed = await extractFile(file);
@@ -330,13 +339,33 @@
       form.elements.kind.value = parsed.kind;
       if (!form.elements.title.value.trim()) form.elements.title.value = file.name.replace(/\.[^.]+$/, "");
       selectedFileName = file.name;
-      error.textContent = truncated ? "文件已导入，但资料库最多保存 40,000 字符。超出部分不会保存，建议拆分文件后再导入。" : `已提取 ${content.length.toLocaleString()} 个字符，保存后可在资料卡片中阅读。`;
+      fileStatus.textContent = truncated ? `${file.name} · 已提取 ${content.length.toLocaleString()} 字，当前单条最多保存 40,000 字符` : `${file.name} · 已提取 ${content.length.toLocaleString()} 字，可以保存并开始阅读`;
+      dropzone.classList.remove("is-loading", "has-error");
+      dropzone.classList.add("is-ready");
     } catch (cause) {
-      error.textContent = cause?.message || "文件解析失败，请尝试转换为 PDF、DOCX、PPTX 或 Markdown。";
-      selectedFileName = "";
+      fileStatus.textContent = cause?.message || "读取失败，请尝试转换为 PDF、DOCX、PPTX 或 Markdown。";
+      dropzone.classList.remove("is-loading", "is-ready");
+      dropzone.classList.add("has-error");
+      selectedFileName = previousFileName;
     } finally {
       form.querySelector('[type="submit"]').disabled = false;
     }
+  });
+  document.querySelector("#library-file-browse").addEventListener("click", () => fileInput.click());
+  for (const eventName of ["dragenter", "dragover"]) dropzone.addEventListener(eventName, event => {
+    event.preventDefault();
+    dropzone.classList.add("is-dragging");
+  });
+  for (const eventName of ["dragleave", "dragend"]) dropzone.addEventListener(eventName, () => dropzone.classList.remove("is-dragging"));
+  dropzone.addEventListener("drop", event => {
+    event.preventDefault();
+    dropzone.classList.remove("is-dragging");
+    const file = event.dataTransfer?.files?.[0];
+    if (!file) return;
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    fileInput.files = transfer.files;
+    fileInput.dispatchEvent(new Event("change", { bubbles: true }));
   });
   document.querySelector("#library-reader-back").addEventListener("click", exitReader);
   document.addEventListener("keydown", event => {

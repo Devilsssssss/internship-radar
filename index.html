@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=library-reader-2">
+  <link rel="stylesheet" href="styles.css?v=library-reader-3">
 </head>
 <body>
   <header class="topbar">
@@ -215,10 +215,15 @@
           <div class="library-form-row"><label>方向<select name="direction"><option>Agent</option><option>后训练 / RL</option><option>大模型</option><option>多模态</option><option>具身智能</option><option>工程与推理</option><option>求职与面试</option><option>其他</option></select></label><label>关联公司<input name="company" maxlength="100" placeholder="选填"></label></div>
           <label>标签<input name="tags" maxlength="300" placeholder="逗号分隔，例如 GRPO、论文精读"></label>
           <label>原文链接<input name="url" type="url" maxlength="1000" placeholder="https://…（可留空）"></label>
-          <label class="library-file-picker">导入本地文件
-            <input id="library-file" type="file" accept=".md,.markdown,.txt,.pdf,.docx,.pptx,text/markdown,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation">
-            <span class="library-file-help">支持 Markdown、PDF、Word（DOCX）、PPT（PPTX），单个文件最大 25 MB。文件只在本机解析，不上传。扫描版 PDF 暂不支持 OCR。</span>
-          </label>
+          <div id="library-dropzone" class="library-dropzone">
+            <input id="library-file" class="sr-only" type="file" aria-label="选择要导入的本地资料" accept=".md,.markdown,.txt,.pdf,.docx,.pptx,text/markdown,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+            <div class="library-drop-icon" aria-hidden="true">⇧</div>
+            <h3>把资料拖到这里</h3>
+            <p>或从电脑选择文件，导入后即可整理和阅读</p>
+            <button id="library-file-browse" class="action-button" type="button">选择本地文件</button>
+            <div class="library-file-formats" aria-label="支持的文件格式"><span>Markdown</span><span>PDF</span><span>DOCX</span><span>PPTX</span></div>
+            <p id="library-file-status" class="library-file-status" role="status">单个文件最大 25 MB · 仅提取文字 · 文件留在本机</p>
+          </div>
           <label>摘要或摘录<textarea name="content" maxlength="40000" rows="8" placeholder="导入文件后会提取文字到这里，也可以直接记录重点、公式或需要回看的片段"></textarea></label>
           <label>我的笔记<textarea name="note" maxlength="6000" rows="4" placeholder="读完后的理解、疑问或后续行动"></textarea></label>
           <p id="library-error" class="form-error" role="alert"></p>
@@ -297,6 +302,6 @@
   <script src="study.js?v=library-1" defer></script>
   <script src="news.js?v=library-2" defer></script>
   <script src="trails.js?v=3" defer></script>
-  <script src="library.js?v=5" defer></script>
+  <script src="library.js?v=6" defer></script>
 </body>
 </html>
