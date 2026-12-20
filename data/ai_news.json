@@ -1,7 +1,9 @@
 {
-  "generatedAt": "2026-12-20T13:25:23+00:00",
+  "generatedAt": "2026-12-20T14:00:00+00:00",
   "windowDays": 14,
-  "sourceErrors": [],
+  "sourceErrors": [
+    "Google DeepMind · ParseError"
+  ],
   "items": [
     {
       "id": "blog:https://openai.com/index/introducing-gpt-live-1-2",
@@ -231,20 +233,6 @@
       ]
     },
     {
-      "id": "blog:https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-      "source": "Google DeepMind",
-      "kind": "官方博客",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-16T20:03:38+00:00",
-      "summary": "",
-      "tldr": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-      "tags": [
-        "大模型"
-      ]
-    },
-    {
       "id": "release:langchain-ai/langgraph:1.3.4",
       "title": "langgraph · langgraph==1.3.4",
       "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.4",
@@ -259,16 +247,17 @@
       ]
     },
     {
-      "id": "blog:https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-      "source": "Google DeepMind",
+      "id": "blog:https://huggingface.co/blog/ibm-research/rad-tfm",
+      "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+      "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+      "source": "Hugging Face Blog",
       "kind": "官方博客",
       "category": "模型与工程",
-      "publishedAt": "2026-12-16T16:00:35+00:00",
+      "publishedAt": "2026-12-15T15:13:08+00:00",
       "summary": "",
-      "tldr": "Advancing frontier cyber defense with Gemini Titanium",
+      "tldr": "研究表格基础模型如何适配不同领域数据，并在分布变化和噪声条件下保持预测鲁棒性。",
       "tags": [
+        "表格基础模型",
         "大模型"
       ]
     },
@@ -284,6 +273,23 @@
       "tldr": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
       "tags": [
         "RSI"
+      ]
+    },
+    {
+      "id": "release:huggingface/trl:1.20.0",
+      "title": "trl · v1.20.0",
+      "url": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
+      "source": "GitHub · huggingface/trl",
+      "kind": "开源发布",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-09T12:41:21+00:00",
+      "summary": "Features\n\n🌳 Qwen4 and Qwen3.8-Flash-Next in AsyncGRPO\n\nAsyncGRPO now tree-packs indexed attention models: Qwen4 (qwen4_moe) and Qwen3.8-Flash-Next (qwen4_exp). Their n-gram shift, PLE short convolution and indexer token selection read each sample's own path. Under tree attention, a Triton kernel makes each indexed layer attend only to the keys its indexer selects, instead of running SDPA over a mask: one Qwen4-35B-A3B indexed layer at 64k tokens runs 6.4× faster (6.22 s → 0.98 s forward + backward on an H100).\n\nTree-pack Qwen3.8-Flash-Next in AsyncGRPO by @3outeille in https://github.com/huggingface/trl/pull/8604\n\nTree-pack Qwen4 in AsyncGRPO by @albertvillanova in https://github.com/huggingface/trl/pull/8782\n\nTree-pack indexed attention models through transformers' shared functions, from transformers 5.27.0, by @albertvillanova in https://github.com/huggingface/trl/pull/8797\n\nSpeed up the tree packing of Qwen3.8-Flash-Next and Qwen4 with a sparse attention kernel by @albertvillanova in https://github.com/huggingface/trl/pull/8837\n\n🚀 vLLM 0.35\n\nAdd support for vLLM 0.35.x, so the range is vllm>=0.23.0,<0.36.0. vLLM 0.35 reloads weights directly and refuses an update that leaves a weight out. The weight sync now sends every weight, frozen ones and persistent buffers included, and leaves out the ones the server keeps with --sleep-preserve-parameter-names. On Qwen4-35B-A3B, keeping the 41 GB n-gram table on the server takes a sync from 22.6 s to 1.75 s.\n\nAdd support for vLLM 0.35.x by @qgallouedec in https://github.com/huggingface/trl/pull/8878\n\nSend every weight to vLLM and drop the dead socket reset, for vLLM 0.35, by @qgallouedec in https://github.com/huggingface/trl/pull/8709\n\nSend persistent buffers in the AsyncGRPO and AsyncDistillation weight sync by @albertvillanova in https://github.com/huggingface/trl/pull/8787\n\nLeave the weights the vLLM server preserves out of weight syncs by @qgallouedec in https://github.com/huggingface/trl/pull/8793\n\nBound the logprobs of trl vllm-serve at 100 instead of the full vocabulary, which sized vLLM 0.34's KV cache reserve for full-vocabulary logprobs, by @qgallouedec in https://github.com/huggingface/trl/pull/8799\n\n⚡ Faster online training\n\nSort each optimizer step's rows by completion length and trim completion padding per micro-batch in GRPO, RLOO and Distillation: -56% training time per optimizer step, -30% per step generation included (Qwen3-0.6B, GSM8K, H100). By @qgallouedec in https://github.com/huggingface/trl/pull/8737\n\nRun the async tool calls of all completions together in GRPO: with 8 completions calling a 1 s tool, a step goes from 9.7 s to 2.7 s. Found by Unsloth. By @qgallouedec in https://github.com/huggingface/trl/pull/8768\n\nSkip the redundant forward pass for on-policy vLLM importance sampling in GRPO: 3.36 → 2.95 s/step on Qwen3-0.6B. By @GJ98 in https://github.com/huggingface/trl/pull/5413\n\nGather CPU-offloaded parameters on GPU in the async trainers' weight sync: with fsdp_offload_params: true, a Qwen3-8B sync goes from 60.9 s to 1.6 s. By @AmineDiro in https://github.com/huggingface/trl/pull/8678\n\nKeep the sampler's candidates as numpy arrays in AsyncGRPO rollout samples: the rollout worker's garbage collection had stalled its event loop 31% of the time, and samples now cross the queue 7 to 8× faster. By @AmineDiro in https://github.com/huggingface/trl/pull/8791\n\nDon't build a KV cache when scoring with a reward model by @qgallouedec in https://github.com/huggingface/trl/pull/8766\n\n🧠 Bounded host memory with SDPA on H100 and B200\n\nOn H100, H200, B200 and B300, PyTorch runs SDPA with cuDNN, which keeps a graph in host memory for every new sequence length and never frees it. pad_to_multiple_of=\"auto\" now pads to a multiple of 128 there with SDPA, as it already does on Neuron, in SFT, DPO, KTO, Reward, GRPO, RLOO and Distillation: host memory stays flat at 2.13 GB instead of growing to 3.54 GB, and the cuDNN NaN at seq_len % 128 == 64 is avoided.\n\nby @albertvillanova in https://github.com/huggingface/trl/pull/8554 (docs: https://github.com/huggingface/trl/pull/8440)\n\n🛑 Online trainers stop at the end of their turn\n\nv1.19 made fine-tuned models stop on their chat template's end-of-turn token. Generation in the online trainers now stops on it too, for conversational datasets, even when the checkpoint doesn't list it as a stop token.\n\nGRPO, RLOO, Distillation and AsyncGRPO by @albertvillanova in https://github.com/huggingface/trl/pull/8606\n\nOnline DPO, SDFT, SDPO and AsyncDistillation by @albertvillanova in https://github.com/huggingface/trl/pull/8607\n\n💬 More chat templates\n\nassistant_only_loss=True and tool calling work on more checkpoints:\n\nAssistant-only loss: OLMo 3 Instruct, DeepSeek-V4.1-Flash, Laguna, Qwen2 and Qwen1.5, Mistral 7B v0.1/v0.2 and Mixtral 8x7B, by @albertvillanova; Idefics2 by @nathon-lee in https://github.com/huggingface/trl/pull/6267\n\nTool calling: Laguna, by @albertvillanova\n\nMore template revisions recognized: older GLM-5.3 and GLM-5.3-Flash, the original Qwen3-Coder and the launch Llama 3.1 template, by @albertvillanova\n\nTrain the stop token after a tool call in the DiffusionGemma training template by @albertvillanova in https://github.com/huggingface/trl/pull/8568\n\nOther\n\nRedact secrets from logged completions: a completion carries what tools and environments return, so credentials such as HF_TOKEN could reach the console, Trackio, W&B, output_dir and the Hub. By @sergiopaniego in https://github.com/huggingface/trl/pull/8585\n\nSupport Inkling 2 tree packing in AsyncGRPO by @kashif in https://github.com/huggingface/trl/pull/8580, with the Flex tree attention backward on B300 by @younesbelkada in https://github.com/huggingface/trl/pull/8694\n\nSupport multi-head latent attention and sliding-window layers in compute_flops_per_token, and count the weight FLOPs from the model's parameters, so DeepSeek-V3, Mixtral, Mistral, Gemma 2/3, GPT-OSS and more are supported, by @qgallouedec\n\nLog the raw importance ratios and the fraction of truncated or masked tokens in the vLLM importance sampling correction by @muupan in https://github.com/huggingface/trl/pull/7778\n\nAdd a decision model example with an SFTTrainer subclass by @rycerzes in https://github.com/huggingface/trl/pull/7784\n\nAsyncGRPO now refuses nn.DataParallel, writes the model card when it saves a checkpoint and raises when the importance sampling bounds are inverted, like the other trainers, by @qgallouedec\n\nRaise at init in AsyncGRPOTrainer when a model has a head dim above 256 by @rycerzes in https://github.com/huggingface/trl/pull/8507\n\nSkip the RLOO ref adapter when beta=0, like GRPO, by @qgallouedec in https://github.com/huggingface/trl/pull/8818\n\nAdd a skill that checks a new model against TRL by @qgallouedec in https://github.com/huggingface/trl/pull/8476\n\nRemovals and changes in behavior\n\nNormalize the AsyncGRPO loss by the trained tokens of the whole optimizer step, as GRPO's default dapo loss does, instead of averaging per-micro-batch means. This changes the loss of existing runs. By @qgallouedec in https://github.com/huggingface/trl/pull/8729\n\nShuffle the KTO training data once so batches mix labels: data sorted by label, as unpair_preference_dataset writes it, trained in single-label batches. By @hpdkhoa in https://github.com/huggingface/trl/pull/7707\n\nRemove the experimental A2PO trainer by @qgallouedec in https://github.com/huggingface/trl/pull/8714\n\nRemove the experimental Harbor integration, now in OpenEnv, by @adithya-s-k in https://github.com/huggingface/trl/pull/6948\n\nFixes\n\nRestore the generation buffer position when GRPO and RLOO resume from a checkpoint saved inside a generation block, by @AmineDiro in https://github.com/huggingface/trl/pull/8665\n\nResume async training without retraining or skipping groups: skip the prompts already trained when resuming AsyncDistillation by @AmineDiro, and count groups as trained after their training step in AsyncGRPO and AsyncDistillation by @burtenshaw\n\nKeep a PEFT VLM adapter-only in AsyncGRPO and AsyncDistillation: a LoRA run silently became a full fine-tune of the text model, and crashed on quantized bases. Found by Unsloth. By @qgallouedec in https://github.com/huggingface/trl/pull/8765\n\nRun the distillation backbone under the mixed-precision autocast: with the default bf16=True, the student trained in fp32. By @qgallouedec in https://github.com/huggingface/trl/pull/8739\n\nCast QLoRA adapters to bf16 only when training in bf16, so QLoRA with fp16=True no longer crashes at the first optimizer step, by @qgallouedec in https://github.com/huggingface/trl/pull/8706\n\nRaise when Flash Attention would drop the bidirectional image mask of Gemma 3/4, PaliGemma and Molmo2, which silently trained image tokens with causal attention, by @albertvillanova\n\nUse the per-token ratio for the KL bias correction at any importance sampling level by @gowtham-sai-yadav in https://github.com/huggingface/trl/pull/8664\n\nCheck the vLLM server's logprobs mode in AsyncGRPO without score centering too by @albertvillanova in https://github.com/huggingface/trl/pull/8556\n\nSize the async rollout lookahead from trained samples only by @burtenshaw in https://github.com/huggingface/trl/pull/8677\n\nClose each OpenEnv harness session once when the rollout loop stops, which hung AsyncGRPO runs at the end, by @AmineDiro in https://github.com/huggingface/trl/pull/8777\n\nKeep the newlines the model writes before a Qwen3 tool call when parsing by @AmineDiro in https://github.com/huggingface/trl/pull/8244\n\nPass no tools to the chat template for an empty tool list in SFT, DPO, KTO and Reward by @qgallouedec in https://github.com/huggingface/trl/pull/8800\n\nKeep selective activation checkpointing working with activation offloading on torch 2.16 by @qgallouedec in https://github.com/huggingface/trl/pull/8710\n\nEnable input gradients for PEFT with reentrant gradient checkpointing on all transformers versions, and keep the user's gradient checkpointing kwargs after generation in Online DPO, SDPO, SDFT, IW-OPD and A2PO, by @albertvillanova\n\nStop passing logits_to_keep to the distillation backbone, which crashed phimoe on transformers < 5.0, by @qgallouedec in https://github.com/huggingface/trl/pull/8741\n\nAsyncDistillation: load Gemma 4 26B-A4B, 31B and Unified students with transformers 5.27, honor a per-sub-config attn_implementation and raise when the student does not support Flash Attention, by @albertvillanova\n\nPoint warnings at the user's line by @qgallouedec in https://github.com/huggingface/trl/pull/8814\n\nExamples\n\nHarbor Jobs launcher fixes before the integration moved to OpenEnv by @burtenshaw, and pin the AsyncGRPO Harbor example to OpenEnv 0.15.0 by @albertvillanova\n\nDocumentation\n\nDocument VLLM_V1_OUTPUT_PROC_CHUNK_SIZE=1 for the AsyncGRPO vLLM server by @AmineDiro in https://github.com/huggingface/trl/pull/8683\n\nNote that LoRA merged sync rounds part of the adapter away in AsyncGRPO by @sergiopaniego in https://github.com/huggingface/trl/pull/8632\n\nDocument how to load the Qwen4 processor and list every trainer that pads to a multiple, by @albertvillanova\n\nUpdate the vLLM dependency support policy, fix the GRPO and reward LoRA examples, sync the config help strings with their docstrings, and wording and format cleanups, by @qgallouedec\n\nTiny models, by @albertvillanova unless noted: new tiny GLM-5, Laguna, Qwen2, Gemma 4 26B-A4B, Gemma 4 Unified, Qwen4 MoE, Mistral 7B v0.3 and Qwen4-Exp by @qgallouedec; Flash Attention compatible SmolVLM, Qwen3.5, Qwen3.6 MoE, Qwen3.8, LLaVA and Mistral3, Granite 4.0 hybrid on the Hub conv kernel; VLM training tests on Mistral3 and Mistral Large 4\n\nTests that run what users run: VLM LoRA and PeftModel training tests in every trainer, KTO and Distillation over the same tiny models as DPO and GRPO, and mixed text-only and image batches in the multi-image tests, by @qgallouedec; chat template checks, GRPO with tools on GLM-5, tiny teachers in the multi-teacher tests and fused LM head tests on the accelerator, by @albertvillanova\n\nOther: fixes for transformers 5.25 and 5.27 by @qgallouedec and @albertvillanova; OpenEnv harness tests, AMD and CUDA job setup, CUDA stack limit reset, pytest and doc-builder pins, test fixes and copyright headers, by @albertvillanova; plus dependency bumps by @dependabot[bot]\n\nNew Contributors\n\n@GJ98 made their first contribution in https://github.com/huggingface/trl/pull/5413\n\n@nathon-lee made their first contribution in https://github.com/huggingface/trl/pull/6267\n\n@hpdkhoa made their first contribution in https://github.com/huggingface/trl/pull/7707\n\n@3outeille made their first contribution in https://github.com/huggingface/trl/pull/8604\n\nFull Changelog: https://github.com/huggingface/trl/compare/v1.19.0...v1.20.0",
+      "tldr": "加入 AsyncGRPO 树状打包，并更新采样引擎兼容性与 FLOPs 统计。",
+      "tags": [
+        "AsyncGRPO",
+        "Tool Calling",
+        "GRPO",
+        "奖励模型"
       ]
     }
   ]
