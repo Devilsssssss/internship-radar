@@ -195,7 +195,7 @@
 
     <section id="library" class="study-panel resource-library" role="tabpanel" aria-labelledby="tab-library" hidden>
       <header class="study-heading">
-        <div><h1>资料库</h1><p>收好值得回看的论文、视频、岗位和自己的学习笔记。</p></div>
+        <div><h1>资料库</h1><p>收好值得回看的论文、视频、岗位和自己的学习笔记。</p><p class="library-privacy">🔒 资料只保存在当前浏览器，不会公开到网站或自动上传。导出的 JSON 文件由你自行保管。</p></div>
         <button id="add-library-item" class="action-button primary" type="button">收录资料</button>
       </header>
       <div class="library-toolbar">
@@ -203,6 +203,7 @@
         <label class="select-wrap"><span class="sr-only">资料类型</span><select id="library-kind"><option value="">全部类型</option><option>论文</option><option>文章</option><option>视频</option><option>岗位 JD</option><option>代码仓库</option><option>个人笔记</option><option>其他</option></select></label>
         <label class="select-wrap"><span class="sr-only">阅读状态</span><select id="library-status"><option value="">全部状态</option><option>待读</option><option>在看</option><option>已整理</option></select></label>
         <label class="select-wrap"><span class="sr-only">学习方向</span><select id="library-direction"><option value="">全部方向</option><option>大模型</option><option>Agent</option><option>后训练 / RL</option><option>多模态</option><option>具身智能</option><option>工程与推理</option><option>求职与面试</option><option>其他</option></select></label>
+        <label class="filter-switch library-favorites"><input id="library-favorites" type="checkbox" role="switch"><span>仅看收藏</span></label>
       </div>
       <p id="library-count" class="study-count" role="status"></p>
       <div id="library-list" class="library-list"></div>
@@ -212,6 +213,7 @@
           <label>标题<input name="title" required maxlength="180" placeholder="论文名、视频名或自己的笔记标题"></label>
           <div class="library-form-row"><label>类型<select name="kind"><option>论文</option><option>文章</option><option>视频</option><option>岗位 JD</option><option>代码仓库</option><option>个人笔记</option><option>其他</option></select></label><label>状态<select name="status"><option>待读</option><option>在看</option><option>已整理</option></select></label></div>
           <div class="library-form-row"><label>方向<select name="direction"><option>Agent</option><option>后训练 / RL</option><option>大模型</option><option>多模态</option><option>具身智能</option><option>工程与推理</option><option>求职与面试</option><option>其他</option></select></label><label>关联公司<input name="company" maxlength="100" placeholder="选填"></label></div>
+          <label>标签<input name="tags" maxlength="300" placeholder="逗号分隔，例如 GRPO、论文精读"></label>
           <label>原文链接<input name="url" type="url" maxlength="1000" placeholder="https://…（可留空）"></label>
           <label>摘要或摘录<textarea name="content" maxlength="6000" rows="4" placeholder="记录重点、公式或需要回看的片段"></textarea></label>
           <label>我的笔记<textarea name="note" maxlength="6000" rows="4" placeholder="读完后的理解、疑问或后续行动"></textarea></label>
@@ -262,10 +264,10 @@
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
   <script src="app.js?v=library-1" defer></script>
-  <script src="jobs.js?v=1" defer></script>
+  <script src="jobs.js?v=library-2" defer></script>
   <script src="study.js?v=library-1" defer></script>
-  <script src="news.js?v=brief-5" defer></script>
+  <script src="news.js?v=library-2" defer></script>
   <script src="trails.js?v=3" defer></script>
-  <script src="library.js?v=1" defer></script>
+  <script src="library.js?v=2" defer></script>
 </body>
 </html>

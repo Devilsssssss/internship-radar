@@ -124,6 +124,7 @@ function interviewCard(record) {
         ${record.directions.map((direction) => `<span class="tag city">${direction}</span>`).join("")}
       </div>
       <div class="record-actions">
+        <button type="button" class="action-button" data-save-interview="${record.id}">存入资料库</button>
         <button type="button" class="action-button" data-edit-interview="${record.id}">编辑</button>
         <button type="button" class="action-button danger" data-delete-interview="${record.id}">删除</button>
       </div>
@@ -204,7 +205,15 @@ get("interview-list").addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
   const { editInterview, deleteInterview, returnCompany } = button.dataset;
-  if (returnCompany) {
+  if (button.dataset.saveInterview) {
+    const record = state.personal.interviews.find(({ id }) => id === button.dataset.saveInterview);
+    if (record) document.dispatchEvent(new CustomEvent("save-item-to-library", { detail: {
+      title: `${record.companyName} · ${record.round || "面经"}`, kind: "个人笔记",
+      direction: record.directions.includes("Agent") ? "Agent" : record.directions.includes("多模态") ? "多模态" : record.directions.includes("具身智能") ? "具身智能" : record.directions.includes("后训练") || record.directions.includes("RL") ? "后训练 / RL" : record.directions.includes("大模型工程") ? "工程与推理" : "求职与面试",
+      company: record.companyName, url: record.sourceUrl || "", content: [record.coding, record.theory, record.projects, record.questions].filter(Boolean).join("\n\n"),
+      note: [record.reflection, record.notes].filter(Boolean).join("\n\n")
+    }}));
+  } else if (returnCompany) {
     const company = state.companies.find(({ id }) => id === returnCompany);
     state.activeCategory = "all";
     companySearch.value = company.name;
@@ -500,6 +509,7 @@ function renderQuestionReader(resetAnswer = false) {
     ${learningGuide}
     <div class="lesson-review">
       <label>掌握度 <select data-question-level="${card.id}">${optionMarkup(masteryLevels, mastery)}</select></label>
+      <button type="button" class="action-button" data-save-question="${card.id}">存入资料库</button>
       ${card.id.startsWith("question-") ? `<button type="button" class="action-button" data-edit-question="${card.id}">编辑题卡</button>` : ""}
     </div>
     <label class="question-note">个人笔记 <textarea rows="3" data-question-note-input="${card.id}" placeholder="记录自己的解释、代码思路或易错点">${escapeHtml(note)}</textarea></label>
@@ -590,6 +600,15 @@ questionReader.addEventListener("change", (event) => {
 questionReader.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
+  if (button.dataset.saveQuestion) {
+    const card = [...study.seeds, ...state.personal.customQuestions].find(item => item.id === button.dataset.saveQuestion);
+    if (card) document.dispatchEvent(new CustomEvent("save-item-to-library", { detail: {
+      title: card.title, kind: "个人笔记", direction: card.category.includes("后训练") || card.category.includes("RL") ? "后训练 / RL" : card.category.includes("Agent") ? "Agent" : card.category.includes("多模态") || card.category.includes("具身") ? "多模态" : "大模型",
+      url: card.sources?.[0]?.url || "", content: [card.answer, card.explanation, card.example, card.followups, card.code].filter(Boolean).join("\n\n"),
+      note: state.personal.questionPrefs[card.id]?.note || "", tags: [card.category]
+    }}));
+    return;
+  }
   const grade = button.dataset.reviewGrade;
   if (grade) {
     if (saveReviewResult(study.questionId, grade)) renderQuestions();

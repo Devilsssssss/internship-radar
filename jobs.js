@@ -66,7 +66,8 @@
         <div class="job-evidence"><span>${escapeHtml(job.source || "手动收录")}</span><span>页面日期：${escapeHtml(displayDate(job.publishedAt))}</span><span>最近核验：${escapeHtml(displayDate(job.lastCheckedAt || job.checkedAt))}</span>${prefs.statusChangedAt ? `<span>我的状态更新：${escapeHtml(displayDate(prefs.statusChangedAt))}</span>` : ""}</div>
         <div class="job-card-followup"><label>我的进度<select data-job-field="status" data-job-id="${escapeHtml(job.id)}">${statuses.map((status) => `<option${status === (prefs.status || "待投递") ? " selected" : ""}>${status}</option>`).join("")}</select></label>
           <label class="job-note">备注<input data-job-field="note" data-job-id="${escapeHtml(job.id)}" maxlength="1000" value="${escapeHtml(prefs.note || "")}" placeholder="投递时间、内推人或跟进计划"></label>
-          ${sourceUrl ? `<a class="job-source-link" href="${escapeHtml(httpSource(sourceUrl))}" target="_blank" rel="noopener noreferrer">来源页面</a>` : ""}</div>
+          ${sourceUrl ? `<a class="job-source-link" href="${escapeHtml(httpSource(sourceUrl))}" target="_blank" rel="noopener noreferrer">来源页面</a>` : ""}
+          <button type="button" class="text-button" data-save-job="${escapeHtml(job.id)}">存入资料库</button></div>
       </div>
     </article>`;
   }
@@ -103,6 +104,18 @@
       const next = list.querySelector(`[data-job-id="${CSS.escape(jobId)}"] [data-job-field="status"]`);
       (next || list).focus({ preventScroll: true });
     }
+  });
+  list.addEventListener("click", event => {
+    const button = event.target.closest("[data-save-job]");
+    if (!button) return;
+    const job = allJobs().find(item => item.id === button.dataset.saveJob);
+    if (!job) return;
+    document.dispatchEvent(new CustomEvent("save-item-to-library", { detail: {
+      title: `${job.company} · ${job.title}`, kind: "岗位 JD",
+      direction: job.direction?.includes("具身") ? "具身智能" : job.direction?.includes("多模态") ? "多模态" : job.direction?.includes("Agent") ? "Agent" : job.direction?.includes("RL") ? "后训练 / RL" : "大模型",
+      company: job.company, url: job.applyUrl || job.sourceUrl || "",
+      content: job.requirements || "", note: [job.source ? `来源：${job.source}` : "", job.publishedAt ? `页面日期：${job.publishedAt}` : "发布时间未显示"].filter(Boolean).join("\n")
+    }}));
   });
   list.addEventListener("input", (event) => {
     const field = event.target.closest('[data-job-field="note"]');
