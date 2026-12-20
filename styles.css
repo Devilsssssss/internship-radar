@@ -649,12 +649,48 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .library-file-formats { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 .library-file-formats span { padding: 4px 8px; border: 1px solid #dce5d8; border-radius: 4px; background: #fffefa; color: #536c59; font-size: 10px; font-weight: 600; }
 .library-dropzone .library-file-status { min-height: 18px; max-width: 70ch; margin-top: 2px; overflow-wrap: anywhere; }
+.library-file-backup-note { max-width: 66ch; color: #7b857d !important; font-size: 11px !important; }
 .library-dropzone.is-ready .library-file-status { color: #326b45; }
 .library-dropzone.has-error .library-file-status { color: #a34b38; }
+#library-dialog { width: min(760px, calc(100vw - 28px)); max-height: 92vh; padding: 23px; overflow: auto; }
+#library-dialog form > label { display: grid; gap: 6px; margin: 12px 0; color: #526057; font-size: 12px; }
+#library-dialog form > label > input, #library-dialog form > label > textarea { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid #d7ded5; border-radius: 6px; background: #fffefa; color: var(--ink); font: inherit; font-size: 13px; }
+#library-dialog form > label > input { min-height: 39px; }
+#library-dialog form > label > textarea { line-height: 1.65; resize: vertical; }
+#library-dialog .library-form-row > label { display: grid; gap: 6px; color: #526057; font-size: 12px; }
+#library-dialog .library-form-row select, #library-dialog .library-form-row input { width: 100%; min-height: 39px; padding-inline: 9px; border: 1px solid #d7ded5; border-radius: 6px; background-color: #fffefa; color: var(--ink); font: inherit; font-size: 13px; }
+.library-reader-loading { margin: 30px auto; color: #68766b; text-align: center; }
+.library-text-page { margin: 0 0 35px; padding: 22px 24px; border: 1px solid #dce4db; border-radius: 7px; background: #fffefa; }
+.library-text-page h2 { margin-top: 0; color: #42624a; font-size: 15px; }
+.library-text-page pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; line-height: 1.8; }
 @media (max-width: 720px) {
   .resource-library.is-reading .library-reader { width: 100%; height: calc(100dvh - 112px); min-height: 440px; border-radius: 7px; }
   .resource-library.is-reading .library-reader-head { align-items: flex-start; padding: 12px; }
   .resource-library.is-reading .library-reader-title-wrap h2 { font-size: 17px; }
   .resource-library.is-reading .library-reader-head-actions { flex-wrap: wrap; }
   .resource-library.is-reading .library-reader-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  #library-dialog { padding: 16px; }
+  #library-dialog .library-form-row { grid-template-columns: minmax(0,1fr); }
+  .library-dropzone { padding: 20px 12px 15px; }
+}
+.library-document-controls { position: sticky; z-index: 1; top: -1px; display: flex; align-items: center; gap: 9px; min-height: 44px; margin: calc(-1 * clamp(24px, 4vw, 54px)) calc(-1 * clamp(24px, 7vw, 90px)) 25px; padding: 6px clamp(15px, 3vw, 28px); border-bottom: 1px solid #e1e6de; background: #fffefaed; backdrop-filter: blur(8px); }
+.library-document-controls[hidden] { display: none !important; }
+.library-document-controls .text-button { padding: 4px 7px; white-space: nowrap; }
+.library-document-controls .text-button:disabled { opacity: .4; cursor: default; }
+.library-document-page, .library-document-zoom { color: #64746a; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.library-document-control-spacer { flex: 1; }
+.resource-library.is-reading .library-reader-content.has-pdf { overflow-x: auto; padding: 0 0 20px; background: #edf0eb; }
+.library-pdf-sheet { display: flex; justify-content: center; min-width: min-content; padding: 22px; }
+.library-pdf-sheet canvas { display: block; max-width: none; height: auto; background: #fff; box-shadow: 0 2px 13px #15281f26; }
+.library-ppt-slide { min-height: min(65vh, 680px); padding: clamp(26px, 5vw, 64px); border: 1px solid #dbe1d9; border-radius: 8px; background: #fffefa; box-shadow: 0 4px 18px #172a1c0a; }
+.library-ppt-slide-number { margin-bottom: 18px; color: #708173; font-size: 11px; }
+.library-ppt-slide h1 { margin: 0 0 25px; color: #174c3d; font-size: clamp(23px, 3vw, 34px); }
+.library-ppt-slide pre { margin: 0; color: #27372d; font: inherit; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }
+.library-reader-content .library-document-controls + .library-reader-document-body { min-width: 0; }
+@media (max-width: 720px) {
+  .library-document-controls { gap: 4px; margin: -23px -20px 17px; padding-inline: 8px; overflow-x: auto; }
+  .library-document-controls .text-button { font-size: 11px; }
+  .library-document-control-spacer { display: none; }
+  .library-pdf-sheet { justify-content: flex-start; padding: 12px; }
+  .library-ppt-slide { min-height: 50vh; padding: 24px 18px; }
 }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=library-reader-3">
+  <link rel="stylesheet" href="styles.css?v=library-native-reader-2">
 </head>
 <body>
   <header class="topbar">
@@ -210,11 +210,6 @@
       <dialog id="library-dialog" class="study-dialog" aria-labelledby="library-dialog-title">
         <form id="library-form" method="dialog">
           <div class="dialog-heading"><h2 id="library-dialog-title">收录资料</h2><button class="dialog-close" type="button" aria-label="关闭资料编辑">×</button></div>
-          <label>标题<input name="title" required maxlength="180" placeholder="论文名、视频名或自己的笔记标题"></label>
-          <div class="library-form-row"><label>类型<select name="kind"><option>论文</option><option>文章</option><option>视频</option><option>岗位 JD</option><option>代码仓库</option><option>个人笔记</option><option>其他</option></select></label><label>状态<select name="status"><option>待读</option><option>在看</option><option>已整理</option></select></label></div>
-          <div class="library-form-row"><label>方向<select name="direction"><option>Agent</option><option>后训练 / RL</option><option>大模型</option><option>多模态</option><option>具身智能</option><option>工程与推理</option><option>求职与面试</option><option>其他</option></select></label><label>关联公司<input name="company" maxlength="100" placeholder="选填"></label></div>
-          <label>标签<input name="tags" maxlength="300" placeholder="逗号分隔，例如 GRPO、论文精读"></label>
-          <label>原文链接<input name="url" type="url" maxlength="1000" placeholder="https://…（可留空）"></label>
           <div id="library-dropzone" class="library-dropzone">
             <input id="library-file" class="sr-only" type="file" aria-label="选择要导入的本地资料" accept=".md,.markdown,.txt,.pdf,.docx,.pptx,text/markdown,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation">
             <div class="library-drop-icon" aria-hidden="true">⇧</div>
@@ -222,8 +217,14 @@
             <p>或从电脑选择文件，导入后即可整理和阅读</p>
             <button id="library-file-browse" class="action-button" type="button">选择本地文件</button>
             <div class="library-file-formats" aria-label="支持的文件格式"><span>Markdown</span><span>PDF</span><span>DOCX</span><span>PPTX</span></div>
-            <p id="library-file-status" class="library-file-status" role="status">单个文件最大 25 MB · 仅提取文字 · 文件留在本机</p>
+            <p id="library-file-status" class="library-file-status" role="status">单个文件最大 25 MB · 原件保存在本机 · 内容不会上传</p>
+            <p class="library-file-backup-note">JSON 备份包含整理后的文字和复习卡，原文件需在新设备重新导入。</p>
           </div>
+          <label>标题<input name="title" required maxlength="180" placeholder="论文名、视频名或自己的笔记标题"></label>
+          <div class="library-form-row"><label>类型<select name="kind"><option>论文</option><option>文章</option><option>视频</option><option>岗位 JD</option><option>代码仓库</option><option>个人笔记</option><option>其他</option></select></label><label>状态<select name="status"><option>待读</option><option>在看</option><option>已整理</option></select></label></div>
+          <div class="library-form-row"><label>方向<select name="direction"><option>Agent</option><option>后训练 / RL</option><option>大模型</option><option>多模态</option><option>具身智能</option><option>工程与推理</option><option>求职与面试</option><option>其他</option></select></label><label>关联公司<input name="company" maxlength="100" placeholder="选填"></label></div>
+          <label>标签<input name="tags" maxlength="300" placeholder="逗号分隔，例如 GRPO、论文精读"></label>
+          <label>原文链接<input name="url" type="url" maxlength="1000" placeholder="https://…（可留空）"></label>
           <label>摘要或摘录<textarea name="content" maxlength="40000" rows="8" placeholder="导入文件后会提取文字到这里，也可以直接记录重点、公式或需要回看的片段"></textarea></label>
           <label>我的笔记<textarea name="note" maxlength="6000" rows="4" placeholder="读完后的理解、疑问或后续行动"></textarea></label>
           <p id="library-error" class="form-error" role="alert"></p>
@@ -238,7 +239,19 @@
         <div class="library-reader-progress"><span id="library-reader-progress-fill"></span></div>
         <div class="library-reader-layout">
           <aside class="library-reader-sidebar"><div class="library-reader-sidebar-label">本文目录</div><nav id="library-reader-toc" aria-label="本文目录"></nav><a id="library-reader-source" class="library-reader-source" target="_blank" rel="noopener noreferrer" hidden>打开原文链接 ↗</a></aside>
-          <article id="library-reader-content" class="library-reader-content" tabindex="0" aria-label="资料正文"></article>
+          <article id="library-reader-content" class="library-reader-content" tabindex="0" aria-label="资料正文">
+            <div id="library-document-controls" class="library-document-controls" hidden>
+              <button id="library-document-prev" class="text-button" type="button">← 上一页</button>
+              <span id="library-document-page" class="library-document-page" aria-live="polite"></span>
+              <button id="library-document-next" class="text-button" type="button">下一页 →</button>
+              <span class="library-document-control-spacer"></span>
+              <button id="library-document-zoom-out" class="text-button" type="button" aria-label="缩小页面">−</button>
+              <span id="library-document-zoom" class="library-document-zoom">100%</span>
+              <button id="library-document-zoom-in" class="text-button" type="button" aria-label="放大页面">＋</button>
+              <button id="library-document-fit" class="text-button" type="button">适合宽度</button>
+            </div>
+            <div id="library-reader-document-body" class="library-reader-document-body"></div>
+          </article>
           <section id="library-review-pane" class="library-review-pane" hidden>
             <p class="library-review-kicker">主动回忆</p><div id="library-review-card" class="library-review-card"></div>
             <div class="library-review-controls"><button id="library-review-reveal" class="action-button primary" type="button">显示答案</button><button id="library-review-again" class="action-button" type="button" hidden>稍后再复习</button><button id="library-review-mastered" class="action-button" type="button" hidden>已掌握</button></div>
@@ -297,11 +310,11 @@
     <p id="board-feedback" class="board-feedback" role="status" hidden></p>
   </main>
   <footer><span>实习雷达</span><span>个人记录仅保存在此浏览器，可导出 JSON 备份。</span></footer>
-  <script src="app.js?v=library-reader-1" defer></script>
+  <script src="app.js?v=library-native-reader-2" defer></script>
   <script src="jobs.js?v=library-2" defer></script>
   <script src="study.js?v=library-1" defer></script>
   <script src="news.js?v=library-2" defer></script>
   <script src="trails.js?v=3" defer></script>
-  <script src="library.js?v=6" defer></script>
+  <script src="library.js?v=8" defer></script>
 </body>
 </html>

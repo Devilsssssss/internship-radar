@@ -17,6 +17,10 @@
   const readerTitle = document.querySelector("#library-reader-title");
   const readerMeta = document.querySelector("#library-reader-meta");
   const readerContent = document.querySelector("#library-reader-content");
+  const readerBody = document.querySelector("#library-reader-document-body");
+  const documentControls = document.querySelector("#library-document-controls");
+  const documentPageLabel = document.querySelector("#library-document-page");
+  const pdfCanvas = document.createElement("canvas");
   const readerSource = document.querySelector("#library-reader-source");
   const readerToc = document.querySelector("#library-reader-toc");
   const readerProgress = document.querySelector("#library-reader-progress-fill");
@@ -28,9 +32,17 @@
   const statuses = ["待读", "在看", "已整理"];
   let editingId = "";
   let selectedFileName = "";
+  let selectedFile = null;
   const maxFileBytes = 25 * 1024 * 1024;
   const maxTextLength = 40000;
   let parserPromises = {};
+  let fileDatabasePromise = null;
+  let activePdf = null;
+  let currentPdfPage = 1;
+  let pdfZoom = 1;
+  let pdfRenderTask = null;
+  let pptSlides = [];
+  let currentPptSlide = 0;
   let activeReaderItemId = "";
   let activeReviewIndex = 0;
   let reviewAnswerVisible = false;
@@ -49,6 +61,48 @@
     return parserPromises[key];
   }
 
+  function openFileDatabase() {
+    if (!window.indexedDB) return Promise.reject(new Error("此浏览器未开放本地文件存储。文字仍可保存，原文件无法保留。"));
+    if (!fileDatabasePromise) fileDatabasePromise = new Promise((resolve, reject) => {
+      const request = indexedDB.open("intern-radar-library-files", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("files");
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error("本地文件存储打开失败"));
+      request.onblocked = () => reject(new Error("本地文件存储正被另一个标签页占用，请关闭重复页面后重试。"));
+    });
+    return fileDatabasePromise;
+  }
+
+  async function storeOriginalFile(id, file) {
+    const db = await openFileDatabase();
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction("files", "readwrite");
+      transaction.objectStore("files").put({ blob: file, name: file.name, type: file.type }, id);
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error || new Error("原文件保存失败"));
+      transaction.onabort = () => reject(transaction.error || new Error("原文件保存已取消"));
+    });
+  }
+
+  async function loadOriginalFile(id) {
+    const db = await openFileDatabase();
+    return new Promise((resolve, reject) => {
+      const request = db.transaction("files", "readonly").objectStore("files").get(id);
+      request.onsuccess = () => resolve(request.result || null);
+      request.onerror = () => reject(request.error || new Error("本地原文件读取失败"));
+    });
+  }
+
+  async function removeOriginalFile(id) {
+    const db = await openFileDatabase();
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction("files", "readwrite");
+      transaction.objectStore("files").delete(id);
+      transaction.oncomplete = resolve;
+      transaction.onerror = () => reject(transaction.error || new Error("本地原文件删除失败"));
+    });
+  }
+
   async function extractFile(file) {
     const ext = file.name.split(".").pop().toLowerCase();
     if (["md", "markdown", "txt"].includes(ext)) return { text: await file.text(), kind: "个人笔记" };
@@ -57,12 +111,16 @@
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
       const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
       const pages = [];
+      let hasText = false;
       for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
         const page = await pdf.getPage(pageNumber);
         const content = await page.getTextContent();
-        pages.push(`—— 第 ${pageNumber} 页 ——\n${content.items.map(item => item.str || "").join(" ")}`);
+        const pageText = content.items.map(item => item.str || "").join(" ");
+        if (pageText.trim()) hasText = true;
+        pages.push(`—— 第 ${pageNumber} 页 ——\n${pageText}`);
       }
-      return { text: pages.join("\n\n"), kind: "个人笔记" };
+      await pdf.destroy();
+      return { text: pages.join("\n\n"), kind: "个人笔记", hasText };
     }
     if (ext === "docx") {
       const mammoth = await loadScript("docx", "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js", "mammoth");
@@ -100,7 +158,7 @@
   }
 
   function buildReaderToc() {
-    const headings = [...readerContent.querySelectorAll("h1,h2,h3,h4")];
+    const headings = [...readerBody.querySelectorAll("h1,h2,h3,h4")];
     headings.forEach((heading, index) => {
       heading.id = makeHeadingId(heading.textContent, index);
     });
@@ -109,31 +167,124 @@
     ).join("") : '<p class="library-toc-empty">这份资料没有可识别的标题</p>';
   }
 
-  async function renderReaderContent(item) {
-    const isMarkdown = /\.(md|markdown)$/i.test(item.fileName || "");
-    if (isMarkdown) {
+  function setSafeReaderHtml(html, purifier) {
+    readerBody.innerHTML = purifier.sanitize(html, { USE_PROFILES: { html: true }, ADD_ATTR: ["target", "rel"] });
+    readerBody.querySelectorAll("a[href]").forEach(link => {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+  }
+
+  function setPlainReaderText(text) {
+    const plain = document.createElement("pre");
+    plain.className = "library-reader-plain";
+    plain.textContent = text || "";
+    readerBody.replaceChildren(plain);
+  }
+
+  async function renderPdfPage() {
+    if (!activePdf) return;
+    pdfRenderTask?.cancel();
+    const page = await activePdf.getPage(currentPdfPage);
+    const availableWidth = Math.max(320, readerContent.clientWidth - 58);
+    const fitScale = Math.min(1.5, availableWidth / page.getViewport({ scale: 1 }).width);
+    const cssScale = fitScale * pdfZoom;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const cssViewport = page.getViewport({ scale: cssScale });
+    const viewport = page.getViewport({ scale: cssScale * ratio });
+    pdfCanvas.width = Math.ceil(viewport.width);
+    pdfCanvas.height = Math.ceil(viewport.height);
+    pdfCanvas.style.width = `${cssViewport.width}px`;
+    pdfCanvas.style.height = `${cssViewport.height}px`;
+    const container = document.createElement("div");
+    container.className = "library-pdf-sheet";
+    container.append(pdfCanvas);
+    readerBody.replaceChildren(container);
+    pdfRenderTask = page.render({ canvasContext: pdfCanvas.getContext("2d"), viewport });
+    try { await pdfRenderTask.promise; } catch (cause) { if (cause?.name !== "RenderingCancelledException") throw cause; }
+    documentPageLabel.textContent = `${currentPdfPage} / ${activePdf.numPages}`;
+    document.querySelector("#library-document-prev").disabled = currentPdfPage <= 1;
+    document.querySelector("#library-document-next").disabled = currentPdfPage >= activePdf.numPages;
+    document.querySelector("#library-document-zoom").textContent = `${Math.round(pdfZoom * 100)}%`;
+    readerContent.scrollTop = 0;
+    updateReaderProgress();
+  }
+
+  function renderPptSlide() {
+    const text = pptSlides[currentPptSlide] || "";
+    readerBody.innerHTML = `<section class="library-ppt-slide"><div class="library-ppt-slide-number">幻灯片 ${currentPptSlide + 1}</div><h1>${escapeHtml(text.split("\n").find(Boolean) || `第 ${currentPptSlide + 1} 页`)}</h1><pre>${escapeHtml(text.replace(/^.*\n/, ""))}</pre></section>`;
+    readerToc.innerHTML = pptSlides.map((slide, index) => `<a href="#" data-reader-slide="${index}"${index === currentPptSlide ? ' aria-current="page"' : ""}>${escapeHtml((slide.split("\n").find(Boolean) || `第 ${index + 1} 页`).slice(0, 80))}</a>`).join("");
+    documentPageLabel.textContent = `${currentPptSlide + 1} / ${pptSlides.length}`;
+    document.querySelector("#library-document-prev").disabled = currentPptSlide <= 0;
+    document.querySelector("#library-document-next").disabled = currentPptSlide >= pptSlides.length - 1;
+    document.querySelector("#library-document-zoom-out").hidden = true;
+    document.querySelector("#library-document-zoom-in").hidden = true;
+    document.querySelector("#library-document-fit").hidden = true;
+    document.querySelector("#library-document-zoom").hidden = true;
+    readerContent.scrollTop = 0;
+    updateReaderProgress();
+  }
+
+  async function renderReaderContent(item, original = null) {
+    if (activePdf) {
+      pdfRenderTask?.cancel();
+      await activePdf.destroy();
+    }
+    activePdf = null;
+    pdfRenderTask?.cancel();
+    pdfRenderTask = null;
+    pptSlides = [];
+    documentControls.hidden = true;
+    readerContent.classList.remove("has-pdf");
+    readerBody.replaceChildren();
+    const ext = (item.fileName || "").split(".").pop().toLowerCase();
+    if (ext === "pdf" && original?.blob) {
+      const pdfjsLib = await loadScript("pdf", "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js", "pdfjsLib");
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      activePdf = await pdfjsLib.getDocument({ data: new Uint8Array(await original.blob.arrayBuffer()) }).promise;
+      currentPdfPage = Math.min(activePdf.numPages, Math.max(1, Math.round((item.readingProgress || 0) * Math.max(0, activePdf.numPages - 1)) + 1));
+      pdfZoom = 1;
+      readerContent.classList.add("has-pdf");
+      documentControls.hidden = false;
+      readerToc.innerHTML = '<p class="library-toc-empty">使用上方翻页控件阅读 PDF 原页</p>';
+      document.querySelector("#library-document-zoom-out").hidden = false;
+      document.querySelector("#library-document-zoom-in").hidden = false;
+      document.querySelector("#library-document-fit").hidden = false;
+      document.querySelector("#library-document-zoom").hidden = false;
+      await renderPdfPage();
+      return;
+    }
+    if (ext === "docx" && original?.blob) {
+      const mammoth = await loadScript("docx", "https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js", "mammoth");
+      const purifier = await loadScript("purifier", "https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.4/purify.min.js", "DOMPurify");
+      const result = await mammoth.convertToHtml({ arrayBuffer: await original.blob.arrayBuffer() });
+      setSafeReaderHtml(result.value, purifier);
+    } else if (ext === "pdf") {
+      const pages = (item.content || "").split(/—— 第 \d+ 页 ——\s*/).filter(Boolean);
+      readerBody.innerHTML = pages.length ? pages.map((text, index) => `<section class="library-text-page"><h2>第 ${index + 1} 页</h2><pre>${escapeHtml(text)}</pre></section>`).join("") : `<p>${escapeHtml(item.content || "这份备份没有可显示的文字内容。")}</p>`;
+    } else if (ext === "pptx") {
+      pptSlides = (item.content || "").split(/—— 第 \d+ 页 ——\s*/).filter(Boolean);
+      if (!pptSlides.length) pptSlides = [item.content || ""];
+      currentPptSlide = Math.min(pptSlides.length - 1, Math.round((item.readingProgress || 0) * Math.max(0, pptSlides.length - 1)));
+      documentControls.hidden = false;
+      renderPptSlide();
+      buildReaderToc();
+      return;
+    } else if (/\.(md|markdown)$/i.test(item.fileName || "")) {
       const marked = await loadScript("marked", "https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js", "marked");
       const purifier = await loadScript("purifier", "https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.4/purify.min.js", "DOMPurify");
       const markdown = typeof marked.parse === "function" ? marked.parse(item.content, { gfm: true, breaks: false }) : marked(item.content);
-      readerContent.innerHTML = purifier.sanitize(markdown, { USE_PROFILES: { html: true }, ADD_ATTR: ["target", "rel"] });
-      readerContent.querySelectorAll("a[href]").forEach(link => {
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-      });
+      setSafeReaderHtml(markdown, purifier);
       if (/\$\$?|\\\[|\\\(/.test(item.content)) {
         try {
           addStylesheet("https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css");
           await loadScript("katex", "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js", "katex");
           await loadScript("katex-auto", "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js", "renderMathInElement");
-          window.renderMathInElement(readerContent, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false });
+          window.renderMathInElement(readerBody, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false });
         } catch { /* The Markdown remains readable if math assets are unavailable. */ }
       }
     } else {
-      readerContent.replaceChildren();
-      const plain = document.createElement("pre");
-      plain.className = "library-reader-plain";
-      plain.textContent = item.content || "";
-      readerContent.append(plain);
+      setPlainReaderText(item.content || "");
     }
     buildReaderToc();
     readerContent.scrollTop = Math.round((item.readingProgress || 0) * Math.max(0, readerContent.scrollHeight - readerContent.clientHeight));
@@ -146,7 +297,9 @@
 
   function updateReaderProgress() {
     const range = readerContent.scrollHeight - readerContent.clientHeight;
-    const progress = range > 0 ? Math.min(1, Math.max(0, readerContent.scrollTop / range)) : 0;
+    const progress = activePdf ? (activePdf.numPages > 1 ? (currentPdfPage - 1) / (activePdf.numPages - 1) : 0)
+      : pptSlides.length > 1 ? currentPptSlide / (pptSlides.length - 1)
+        : range > 0 ? Math.min(1, Math.max(0, readerContent.scrollTop / range)) : 0;
     readerProgress.style.width = `${Math.round(progress * 100)}%`;
     clearTimeout(progressSaveTimer);
     progressSaveTimer = setTimeout(() => {
@@ -209,7 +362,19 @@
     activeReviewIndex = 0;
     reviewAnswerVisible = false;
     readerTitle.textContent = item.title;
-    readerMeta.textContent = [item.fileName || item.kind, item.direction].filter(Boolean).join("  /  ");
+    root.classList.add("is-reading");
+    reader.hidden = false;
+    readerBody.innerHTML = '<p class="library-reader-loading">正在打开资料…</p>';
+    let original = null;
+    if (item.originalStored) {
+      try { original = await loadOriginalFile(item.id); } catch { original = null; }
+      if (!original?.blob) {
+        const fallbackItem = { ...item, originalStored: false };
+        savePersonalData({ ...state.personal, libraryItems: items().map(row => row.id === item.id ? fallbackItem : row) });
+        item = fallbackItem;
+      }
+    }
+    readerMeta.textContent = [item.fileName || item.kind, item.direction, original?.blob ? "原件保存在本机" : item.fileName ? "文字阅读" : ""].filter(Boolean).join("  /  ");
     readerSource.hidden = !item.url;
     if (item.url) readerSource.href = item.url;
     readerContent.hidden = false;
@@ -217,16 +382,14 @@
     document.querySelector(".library-reader-sidebar").hidden = false;
     document.querySelector("#library-reader-review-mode").textContent = `复习卡片 ${item.reviewCards?.length || 0}`;
     document.querySelector("#library-reader-add-card").disabled = false;
-    root.classList.add("is-reading");
-    reader.hidden = false;
     try {
-      await renderReaderContent(item);
+      await renderReaderContent(item, original);
     } catch {
-      readerContent.replaceChildren();
-      const plain = document.createElement("pre");
-      plain.className = "library-reader-plain";
-      plain.textContent = item.content || "";
-      readerContent.append(plain);
+      pdfRenderTask?.cancel();
+      if (activePdf) void activePdf.destroy();
+      activePdf = null;
+      documentControls.hidden = true;
+      setPlainReaderText(item.content || "");
       buildReaderToc();
     }
     if (startReview) showReviewMode(true);
@@ -235,11 +398,17 @@
   function exitReader() {
     clearTimeout(progressSaveTimer);
     const range = readerContent.scrollHeight - readerContent.clientHeight;
-    const progress = range > 0 ? Math.min(1, Math.max(0, readerContent.scrollTop / range)) : 0;
-    if (currentReaderItem() && Math.abs((currentReaderItem().readingProgress || 0) - progress) >= 0.01) {
+    const progress = activePdf ? (activePdf.numPages > 1 ? (currentPdfPage - 1) / (activePdf.numPages - 1) : 0)
+      : pptSlides.length > 1 ? currentPptSlide / (pptSlides.length - 1)
+        : range > 0 ? Math.min(1, Math.max(0, readerContent.scrollTop / range)) : 0;
+    if (!readerContent.hidden && currentReaderItem() && Math.abs((currentReaderItem().readingProgress || 0) - progress) >= 0.01) {
       savePersonalData({ ...state.personal, libraryItems: items().map(item => item.id === activeReaderItemId ? { ...item, readingProgress: progress } : item) });
     }
     reader.hidden = true;
+    pdfRenderTask?.cancel();
+    if (activePdf) void activePdf.destroy();
+    activePdf = null;
+    pptSlides = [];
     root.classList.remove("is-reading");
     render();
   }
@@ -263,7 +432,7 @@
       <div class="library-card-top"><div class="library-tags"><span>${escapeHtml(item.kind)}</span><span>${escapeHtml(item.direction)}</span>${item.company ? `<span>${escapeHtml(item.company)}</span>` : ""}${item.fileName ? `<span>进度 ${Math.round((item.readingProgress || 0) * 100)}%</span>` : ""}${item.reviewCards?.length ? `<span>复习卡 ${item.reviewCards.length}</span>` : ""}${(item.tags || []).map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
       <label class="select-wrap library-status"><span class="sr-only">资料状态</span><select data-library-status="${escapeHtml(item.id)}">${statuses.map(value => `<option${value === item.status ? " selected" : ""}>${value}</option>`).join("")}</select></label></div>
       <h2>${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a>` : escapeHtml(item.title)}</h2>
-      ${item.fileName ? `<p class="library-note"><strong>本地文件</strong> ${escapeHtml(item.fileName)}</p>` : ""}
+      ${item.fileName ? `<p class="library-note"><strong>${item.originalStored ? "本机原件" : "本地资料"}</strong> ${escapeHtml(item.fileName)}</p>` : ""}
       ${item.content ? `<p class="library-content-preview">${escapeHtml(item.content.length > 360 ? `${item.content.slice(0, 360)}…` : item.content)}</p>` : ""}
       ${item.note ? `<p class="library-note"><strong>我的笔记</strong> ${escapeHtml(item.note)}</p>` : ""}
       <div class="library-card-actions"><span>更新于 ${escapeHtml(formatDate(item.updatedAt || item.createdAt) || "—")}</span>${item.content ? `<button class="text-button" type="button" data-library-read="${escapeHtml(item.id)}">阅读</button>` : ""}${item.reviewCards?.length ? `<button class="text-button" type="button" data-library-review="${escapeHtml(item.id)}">复习 ${item.reviewCards.length}</button>` : ""}<button class="text-button" type="button" data-library-favorite="${escapeHtml(item.id)}" aria-pressed="${Boolean(item.favorite)}">${item.favorite ? "★ 已收藏" : "☆ 收藏"}</button><button class="text-button" type="button" data-library-edit="${escapeHtml(item.id)}">编辑</button><button class="text-button library-delete" type="button" data-library-delete="${escapeHtml(item.id)}">删除</button></div>
@@ -273,10 +442,11 @@
   function openEditor(item = null) {
     editingId = item?.id || "";
     selectedFileName = item?.fileName || "";
+    selectedFile = null;
     form.reset();
     fileInput.value = "";
     dropzone.classList.remove("is-loading", "is-ready", "has-error");
-    fileStatus.textContent = "单个文件最大 25 MB · 仅提取文字 · 文件留在本机";
+    fileStatus.textContent = item?.originalStored ? `${item.fileName} · 原件已保存在本机，可再次选择替换` : "单个文件最大 25 MB · 原件保存在本机 · 内容不会上传";
     error.textContent = "";
     document.querySelector("#library-dialog-title").textContent = item ? "编辑资料" : "收录资料";
     if (item) for (const key of ["title", "kind", "status", "direction", "company", "url", "content", "note"]) form.elements[key].value = item[key] || "";
@@ -288,12 +458,16 @@
   document.querySelector("#add-library-item").addEventListener("click", () => openEditor());
   dialog.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
   document.querySelector("#cancel-library").addEventListener("click", () => dialog.close());
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
+    const submitButton = form.querySelector('[type="submit"]');
+    if (submitButton.disabled) return;
+    submitButton.disabled = true;
     const data = Object.fromEntries(new FormData(form));
     const url = data.url.trim();
     if (url && !httpSource(url)) {
       error.textContent = "链接需使用有效的 http 或 https 地址。";
+      submitButton.disabled = false;
       return;
     }
     const now = new Date().toISOString();
@@ -303,16 +477,33 @@
       title: data.title.trim(), kind: data.kind, status: data.status, direction: data.direction,
       company: data.company.trim(), url, content: data.content.trim(), note: data.note.trim(),
       fileName: selectedFileName,
+      originalStored: Boolean(previous?.originalStored),
       readingProgress: previous?.readingProgress || 0,
       reviewCards: previous?.reviewCards || [],
       tags: [...new Set(data.tags.split(/[，、,]/).map(tag => tag.trim()).filter(Boolean))].slice(0, 20),
       favorite: Boolean(previous?.favorite),
       createdAt: previous?.createdAt || now, updatedAt: now
     };
+    let originalSaveError = null;
+    if (selectedFile) {
+      try {
+        await storeOriginalFile(item.id, selectedFile);
+        item.originalStored = true;
+      } catch (cause) {
+        originalSaveError = cause;
+        item.originalStored = false;
+        fileStatus.textContent = `文字已解析，但原件保存失败：${cause.message}`;
+        dropzone.classList.remove("is-ready", "is-loading");
+        dropzone.classList.add("has-error");
+      }
+    }
     const libraryItems = previous ? items().map(row => row.id === editingId ? item : row) : [...items(), item];
-    if (!savePersonalData({ ...state.personal, libraryItems })) return;
+    if (!savePersonalData({ ...state.personal, libraryItems })) { submitButton.disabled = false; return; }
+    selectedFile = null;
     dialog.close();
     render();
+    if (originalSaveError) showFeedback(`资料文字已保存，原文件没有保留。${originalSaveError.message}`, true);
+    submitButton.disabled = false;
   });
   fileInput.addEventListener("change", async () => {
     const file = fileInput.files?.[0];
@@ -339,7 +530,10 @@
       form.elements.kind.value = parsed.kind;
       if (!form.elements.title.value.trim()) form.elements.title.value = file.name.replace(/\.[^.]+$/, "");
       selectedFileName = file.name;
-      fileStatus.textContent = truncated ? `${file.name} · 已提取 ${content.length.toLocaleString()} 字，当前单条最多保存 40,000 字符` : `${file.name} · 已提取 ${content.length.toLocaleString()} 字，可以保存并开始阅读`;
+      selectedFile = file;
+      fileStatus.textContent = file.name.toLowerCase().endsWith(".pdf") && !parsed.hasText
+        ? `${file.name} · 没有可检索文字，原件会保留供分页阅读（扫描件需 OCR 才能搜索）`
+        : truncated ? `${file.name} · 已提取 ${content.length.toLocaleString()} 字，当前单条最多保存 40,000 字符` : `${file.name} · 已提取 ${content.length.toLocaleString()} 字，保存后原件会留在本机`;
       dropzone.classList.remove("is-loading", "has-error");
       dropzone.classList.add("is-ready");
     } catch (cause) {
@@ -369,14 +563,58 @@
   });
   document.querySelector("#library-reader-back").addEventListener("click", exitReader);
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !reader.hidden && !reviewEditor.open) exitReader();
+    if (reader.hidden || reviewEditor.open) return;
+    if (event.key === "Escape") exitReader();
+    if (event.altKey && event.key === "ArrowLeft" && (activePdf || pptSlides.length)) void moveDocumentPage(-1);
+    if (event.altKey && event.key === "ArrowRight" && (activePdf || pptSlides.length)) void moveDocumentPage(1);
   });
   readerContent.addEventListener("scroll", updateReaderProgress, { passive: true });
   readerToc.addEventListener("click", event => {
+    const slide = event.target.closest("[data-reader-slide]");
+    if (slide) {
+      event.preventDefault();
+      currentPptSlide = Number(slide.dataset.readerSlide);
+      renderPptSlide();
+      return;
+    }
     const link = event.target.closest("[data-reader-heading]");
     if (!link) return;
     event.preventDefault();
-    readerContent.querySelectorAll("h1,h2,h3,h4")[Number(link.dataset.readerHeading)]?.scrollIntoView({ behavior: "smooth", block: "start" });
+    readerBody.querySelectorAll("h1,h2,h3,h4")[Number(link.dataset.readerHeading)]?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  async function moveDocumentPage(delta) {
+    try {
+      if (activePdf) {
+        currentPdfPage = Math.max(1, Math.min(activePdf.numPages, currentPdfPage + delta));
+        await renderPdfPage();
+      } else if (pptSlides.length) {
+        currentPptSlide = Math.max(0, Math.min(pptSlides.length - 1, currentPptSlide + delta));
+        renderPptSlide();
+      }
+    } catch (cause) {
+      showFeedback(`页面显示失败：${cause.message}`, true);
+    }
+  }
+  document.querySelector("#library-document-prev").addEventListener("click", () => void moveDocumentPage(-1));
+  document.querySelector("#library-document-next").addEventListener("click", () => void moveDocumentPage(1));
+  document.querySelector("#library-document-zoom-out").addEventListener("click", () => {
+    if (!activePdf) return;
+    pdfZoom = Math.max(0.5, Math.round((pdfZoom - 0.15) * 100) / 100);
+    void renderPdfPage();
+  });
+  document.querySelector("#library-document-zoom-in").addEventListener("click", () => {
+    if (!activePdf) return;
+    pdfZoom = Math.min(2.5, Math.round((pdfZoom + 0.15) * 100) / 100);
+    void renderPdfPage();
+  });
+  document.querySelector("#library-document-fit").addEventListener("click", () => {
+    pdfZoom = 1;
+    void renderPdfPage();
+  });
+  window.addEventListener("resize", () => {
+    if (!activePdf || reader.hidden) return;
+    clearTimeout(progressSaveTimer);
+    progressSaveTimer = setTimeout(() => void renderPdfPage(), 150);
   });
   document.querySelector("#library-reader-add-card").addEventListener("click", () => {
     const selected = window.getSelection();
@@ -451,7 +689,11 @@
     const remove = event.target.closest("[data-library-delete]");
     if (!remove) return;
     const libraryItems = items().filter(item => item.id !== remove.dataset.libraryDelete);
-    if (savePersonalData({ ...state.personal, libraryItems })) render();
+    const removed = items().find(item => item.id === remove.dataset.libraryDelete);
+    if (savePersonalData({ ...state.personal, libraryItems })) {
+      if (removed?.originalStored) void removeOriginalFile(removed.id).catch(cause => showFeedback(cause.message, true));
+      render();
+    }
   });
   document.addEventListener("backup-imported", render);
   document.addEventListener("save-brief-to-library", event => {
