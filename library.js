@@ -16,12 +16,23 @@
   const readerMeta = document.querySelector("#library-reader-meta");
   const readerContent = document.querySelector("#library-reader-content");
   const readerSource = document.querySelector("#library-reader-source");
+  const readerToc = document.querySelector("#library-reader-toc");
+  const readerProgress = document.querySelector("#library-reader-progress-fill");
+  const reviewPane = document.querySelector("#library-review-pane");
+  const reviewCardElement = document.querySelector("#library-review-card");
+  const reviewEditor = document.querySelector("#library-review-editor");
+  const reviewForm = document.querySelector("#library-review-form");
+  const reviewError = document.querySelector("#library-review-error");
   const statuses = ["待读", "在看", "已整理"];
   let editingId = "";
   let selectedFileName = "";
   const maxFileBytes = 25 * 1024 * 1024;
   const maxTextLength = 40000;
   let parserPromises = {};
+  let activeReaderItemId = "";
+  let activeReviewIndex = 0;
+  let reviewAnswerVisible = false;
+  let progressSaveTimer = 0;
 
   function loadScript(key, url, globalName) {
     if (window[globalName]) return Promise.resolve(window[globalName]);
@@ -73,6 +84,151 @@
     throw new Error("暂不支持这种格式。请使用 MD、PDF、DOCX 或 PPTX 文件。");
   }
 
+  function addStylesheet(url) {
+    if ([...document.styleSheets].some(sheet => sheet.href === url)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = url;
+    document.head.append(link);
+  }
+
+  function makeHeadingId(text, index) {
+    const slug = text.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 55);
+    return `library-heading-${index}-${slug || "section"}`;
+  }
+
+  function buildReaderToc() {
+    const headings = [...readerContent.querySelectorAll("h1,h2,h3,h4")];
+    headings.forEach((heading, index) => {
+      heading.id = makeHeadingId(heading.textContent, index);
+    });
+    readerToc.innerHTML = headings.length ? headings.map((heading, index) =>
+      `<a class="library-toc-level-${heading.tagName.slice(1)}" href="#${heading.id}" data-reader-heading="${index}">${escapeHtml(heading.textContent)}</a>`
+    ).join("") : '<p class="library-toc-empty">这份资料没有可识别的标题</p>';
+  }
+
+  async function renderReaderContent(item) {
+    const isMarkdown = /\.(md|markdown)$/i.test(item.fileName || "");
+    if (isMarkdown) {
+      const marked = await loadScript("marked", "https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js", "marked");
+      const purifier = await loadScript("purifier", "https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.2.4/purify.min.js", "DOMPurify");
+      const markdown = typeof marked.parse === "function" ? marked.parse(item.content, { gfm: true, breaks: false }) : marked(item.content);
+      readerContent.innerHTML = purifier.sanitize(markdown, { USE_PROFILES: { html: true }, ADD_ATTR: ["target", "rel"] });
+      readerContent.querySelectorAll("a[href]").forEach(link => {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      });
+      if (/\$\$?|\\\[|\\\(/.test(item.content)) {
+        try {
+          addStylesheet("https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css");
+          await loadScript("katex", "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js", "katex");
+          await loadScript("katex-auto", "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js", "renderMathInElement");
+          window.renderMathInElement(readerContent, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }, { left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }], throwOnError: false });
+        } catch { /* The Markdown remains readable if math assets are unavailable. */ }
+      }
+    } else {
+      readerContent.replaceChildren();
+      const plain = document.createElement("pre");
+      plain.className = "library-reader-plain";
+      plain.textContent = item.content || "";
+      readerContent.append(plain);
+    }
+    buildReaderToc();
+    readerContent.scrollTop = Math.round((item.readingProgress || 0) * Math.max(0, readerContent.scrollHeight - readerContent.clientHeight));
+    updateReaderProgress();
+  }
+
+  function currentReaderItem() {
+    return items().find(item => item.id === activeReaderItemId);
+  }
+
+  function updateReaderProgress() {
+    const range = readerContent.scrollHeight - readerContent.clientHeight;
+    const progress = range > 0 ? Math.min(1, Math.max(0, readerContent.scrollTop / range)) : 0;
+    readerProgress.style.width = `${Math.round(progress * 100)}%`;
+    clearTimeout(progressSaveTimer);
+    progressSaveTimer = setTimeout(() => {
+      const current = currentReaderItem();
+      if (!current || Math.abs((current.readingProgress || 0) - progress) < 0.01) return;
+      savePersonalData({ ...state.personal, libraryItems: items().map(item => item.id === activeReaderItemId ? { ...item, readingProgress: progress } : item) });
+    }, 350);
+  }
+
+  function reviewCards() {
+    return currentReaderItem()?.reviewCards || [];
+  }
+
+  function renderReviewCard() {
+    const cards = reviewCards();
+    document.querySelector("#library-reader-review-count").textContent = String(cards.length);
+    if (!cards.length) {
+      reviewCardElement.innerHTML = '<div class="library-review-empty"><h3>还没有复习卡</h3><p>阅读时选中一段重点，点“做复习卡”，把它变成随时可回想的问题。</p><button class="action-button primary" type="button" data-review-first>创建第一张</button></div>';
+      document.querySelector("#library-review-position").textContent = "0 张卡片";
+      document.querySelector("#library-review-reveal").hidden = true;
+      document.querySelector("#library-review-again").hidden = true;
+      document.querySelector("#library-review-mastered").hidden = true;
+      return;
+    }
+    activeReviewIndex = Math.max(0, Math.min(activeReviewIndex, cards.length - 1));
+    const card = cards[activeReviewIndex];
+    reviewCardElement.innerHTML = `<div class="library-review-status">${card.status === "mastered" ? "已掌握" : "待复习"}</div><h2>${escapeHtml(card.question)}</h2>${reviewAnswerVisible ? `<div class="library-review-answer"><strong>答案要点</strong><p>${escapeHtml(card.answer)}</p></div>` : "<p class=\"library-review-prompt\">先在心里组织答案，再翻开对照。</p>"}<div class="library-review-card-actions"><button class="text-button" type="button" data-review-edit="${escapeHtml(card.id)}">编辑</button><button class="text-button library-delete" type="button" data-review-delete="${escapeHtml(card.id)}">删除</button></div>`;
+    document.querySelector("#library-review-position").textContent = `${activeReviewIndex + 1} / ${cards.length}`;
+    document.querySelector("#library-review-reveal").hidden = reviewAnswerVisible;
+    document.querySelector("#library-review-again").hidden = !reviewAnswerVisible;
+    document.querySelector("#library-review-mastered").hidden = !reviewAnswerVisible;
+  }
+
+  function showReviewMode(show = true) {
+    readerContent.hidden = show;
+    document.querySelector(".library-reader-sidebar").hidden = show;
+    reviewPane.hidden = !show;
+    document.querySelector("#library-reader-review-mode").textContent = show ? "回到正文" : `复习卡片 ${reviewCards().length}`;
+    if (show) renderReviewCard();
+  }
+
+  function openReviewEditor(card = null, selection = "") {
+    reviewForm.reset();
+    reviewError.textContent = "";
+    reviewForm.elements.question.value = card?.question || "";
+    reviewForm.elements.answer.value = card?.answer || selection;
+    reviewForm.dataset.editingId = card?.id || "";
+    document.querySelector("#library-review-editor-title").textContent = card ? "编辑复习卡" : "新增复习卡";
+    reviewEditor.showModal();
+    reviewForm.elements.question.focus();
+  }
+
+  function saveReviewCards(nextCards) {
+    const updated = items().map(item => item.id === activeReaderItemId ? { ...item, reviewCards: nextCards, updatedAt: new Date().toISOString() } : item);
+    return savePersonalData({ ...state.personal, libraryItems: updated });
+  }
+
+  async function openReader(item, startReview = false) {
+    activeReaderItemId = item.id;
+    activeReviewIndex = 0;
+    reviewAnswerVisible = false;
+    readerTitle.textContent = item.title;
+    readerMeta.textContent = [item.fileName || item.kind, item.direction].filter(Boolean).join("  /  ");
+    readerSource.hidden = !item.url;
+    if (item.url) readerSource.href = item.url;
+    readerContent.hidden = false;
+    reviewPane.hidden = true;
+    document.querySelector(".library-reader-sidebar").hidden = false;
+    document.querySelector("#library-reader-review-mode").textContent = `复习卡片 ${item.reviewCards?.length || 0}`;
+    document.querySelector("#library-reader-add-card").disabled = false;
+    reader.showModal();
+    try {
+      await renderReaderContent(item);
+    } catch {
+      readerContent.replaceChildren();
+      const plain = document.createElement("pre");
+      plain.className = "library-reader-plain";
+      plain.textContent = item.content || "";
+      readerContent.append(plain);
+      buildReaderToc();
+    }
+    if (startReview) showReviewMode(true);
+  }
+
   function items() {
     return Array.isArray(state.personal.libraryItems) ? state.personal.libraryItems : [];
   }
@@ -89,13 +245,13 @@
     ).sort((a, b) => (b.updatedAt || b.createdAt).localeCompare(a.updatedAt || a.createdAt));
     count.textContent = filtered.length === items().length ? `共 ${filtered.length} 条资料` : `显示 ${filtered.length} / ${items().length} 条`;
     list.innerHTML = filtered.length ? filtered.map(item => `<article class="library-card">
-      <div class="library-card-top"><div class="library-tags"><span>${escapeHtml(item.kind)}</span><span>${escapeHtml(item.direction)}</span>${item.company ? `<span>${escapeHtml(item.company)}</span>` : ""}${(item.tags || []).map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
+      <div class="library-card-top"><div class="library-tags"><span>${escapeHtml(item.kind)}</span><span>${escapeHtml(item.direction)}</span>${item.company ? `<span>${escapeHtml(item.company)}</span>` : ""}${item.fileName ? `<span>进度 ${Math.round((item.readingProgress || 0) * 100)}%</span>` : ""}${item.reviewCards?.length ? `<span>复习卡 ${item.reviewCards.length}</span>` : ""}${(item.tags || []).map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
       <label class="select-wrap library-status"><span class="sr-only">资料状态</span><select data-library-status="${escapeHtml(item.id)}">${statuses.map(value => `<option${value === item.status ? " selected" : ""}>${value}</option>`).join("")}</select></label></div>
       <h2>${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a>` : escapeHtml(item.title)}</h2>
       ${item.fileName ? `<p class="library-note"><strong>本地文件</strong> ${escapeHtml(item.fileName)}</p>` : ""}
       ${item.content ? `<p class="library-content-preview">${escapeHtml(item.content.length > 360 ? `${item.content.slice(0, 360)}…` : item.content)}</p>` : ""}
       ${item.note ? `<p class="library-note"><strong>我的笔记</strong> ${escapeHtml(item.note)}</p>` : ""}
-      <div class="library-card-actions"><span>更新于 ${escapeHtml(formatDate(item.updatedAt || item.createdAt) || "—")}</span>${item.content ? `<button class="text-button" type="button" data-library-read="${escapeHtml(item.id)}">阅读</button>` : ""}<button class="text-button" type="button" data-library-favorite="${escapeHtml(item.id)}" aria-pressed="${Boolean(item.favorite)}">${item.favorite ? "★ 已收藏" : "☆ 收藏"}</button><button class="text-button" type="button" data-library-edit="${escapeHtml(item.id)}">编辑</button><button class="text-button library-delete" type="button" data-library-delete="${escapeHtml(item.id)}">删除</button></div>
+      <div class="library-card-actions"><span>更新于 ${escapeHtml(formatDate(item.updatedAt || item.createdAt) || "—")}</span>${item.content ? `<button class="text-button" type="button" data-library-read="${escapeHtml(item.id)}">阅读</button>` : ""}${item.reviewCards?.length ? `<button class="text-button" type="button" data-library-review="${escapeHtml(item.id)}">复习 ${item.reviewCards.length}</button>` : ""}<button class="text-button" type="button" data-library-favorite="${escapeHtml(item.id)}" aria-pressed="${Boolean(item.favorite)}">${item.favorite ? "★ 已收藏" : "☆ 收藏"}</button><button class="text-button" type="button" data-library-edit="${escapeHtml(item.id)}">编辑</button><button class="text-button library-delete" type="button" data-library-delete="${escapeHtml(item.id)}">删除</button></div>
     </article>`).join("") : `<div class="library-empty"><h2>${items().length ? "没有符合筛选条件的资料" : "资料库还是空的"}</h2><p>${items().length ? "试试清除关键词或放宽筛选。" : "把论文、文章、视频、岗位 JD 或自己的学习笔记收进来，之后可以按方向和状态找回。"}</p>${items().length ? "" : '<button class="action-button primary" type="button" data-library-empty-add>收录第一条资料</button>'}</div>`;
   }
 
@@ -130,6 +286,8 @@
       title: data.title.trim(), kind: data.kind, status: data.status, direction: data.direction,
       company: data.company.trim(), url, content: data.content.trim(), note: data.note.trim(),
       fileName: selectedFileName,
+      readingProgress: previous?.readingProgress || 0,
+      reviewCards: previous?.reviewCards || [],
       tags: [...new Set(data.tags.split(/[，、,]/).map(tag => tag.trim()).filter(Boolean))].slice(0, 20),
       favorite: Boolean(previous?.favorite),
       createdAt: previous?.createdAt || now, updatedAt: now
@@ -168,6 +326,53 @@
     }
   });
   reader.querySelector(".dialog-close").addEventListener("click", () => reader.close());
+  readerContent.addEventListener("scroll", updateReaderProgress, { passive: true });
+  readerToc.addEventListener("click", event => {
+    const link = event.target.closest("[data-reader-heading]");
+    if (!link) return;
+    event.preventDefault();
+    readerContent.querySelectorAll("h1,h2,h3,h4")[Number(link.dataset.readerHeading)]?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.querySelector("#library-reader-add-card").addEventListener("click", () => {
+    const selected = window.getSelection();
+    const selection = selected?.anchorNode && readerContent.contains(selected.anchorNode) ? selected.toString().trim() : "";
+    openReviewEditor(null, selection);
+  });
+  document.querySelector("#library-reader-review-mode").addEventListener("click", () => showReviewMode(readerContent.hidden ? false : true));
+  document.querySelector("#library-review-reveal").addEventListener("click", () => { reviewAnswerVisible = true; renderReviewCard(); });
+  document.querySelector("#library-review-prev").addEventListener("click", () => { activeReviewIndex = (activeReviewIndex - 1 + reviewCards().length) % reviewCards().length; reviewAnswerVisible = false; renderReviewCard(); });
+  document.querySelector("#library-review-next").addEventListener("click", () => { activeReviewIndex = (activeReviewIndex + 1) % reviewCards().length; reviewAnswerVisible = false; renderReviewCard(); });
+  reviewCardElement.addEventListener("click", event => {
+    if (event.target.closest("[data-review-first]")) return openReviewEditor();
+    const edit = event.target.closest("[data-review-edit]");
+    if (edit) return openReviewEditor(reviewCards().find(card => card.id === edit.dataset.reviewEdit));
+    const remove = event.target.closest("[data-review-delete]");
+    if (remove && saveReviewCards(reviewCards().filter(card => card.id !== remove.dataset.reviewDelete))) renderReviewCard();
+  });
+  for (const [buttonId, nextStatus] of [["library-review-again", "review"], ["library-review-mastered", "mastered"]]) {
+    document.querySelector(`#${buttonId}`).addEventListener("click", () => {
+      const cards = reviewCards().map((card, index) => index === activeReviewIndex ? { ...card, status: nextStatus, reviewedAt: new Date().toISOString() } : card);
+      if (saveReviewCards(cards)) { activeReviewIndex = cards.length > 1 ? (activeReviewIndex + 1) % cards.length : 0; reviewAnswerVisible = false; renderReviewCard(); }
+    });
+  }
+  reviewEditor.querySelector(".dialog-close").addEventListener("click", () => reviewEditor.close());
+  document.querySelector("#library-review-cancel").addEventListener("click", () => reviewEditor.close());
+  reviewForm.addEventListener("submit", event => {
+    event.preventDefault();
+    const question = reviewForm.elements.question.value.trim();
+    const answer = reviewForm.elements.answer.value.trim();
+    if (!question || !answer) { reviewError.textContent = "问题和答案都需要填写。"; return; }
+    const editingId = reviewForm.dataset.editingId;
+    const cards = reviewCards();
+    const existing = cards.find(card => card.id === editingId);
+    const card = { id: existing?.id || `review-${crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)}`, question, answer, status: existing?.status || "review", createdAt: existing?.createdAt || new Date().toISOString() };
+    const nextCards = existing ? cards.map(row => row.id === editingId ? card : row) : [...cards, card];
+    if (saveReviewCards(nextCards)) {
+      reviewEditor.close();
+      renderReviewCard();
+      showReviewMode(true);
+    }
+  });
   search.addEventListener("input", render);
   for (const select of [kind, status, direction, favorites]) select.addEventListener("change", render);
   list.addEventListener("change", event => {
@@ -183,13 +388,13 @@
     const read = event.target.closest("[data-library-read]");
     if (read) {
       const item = items().find(row => row.id === read.dataset.libraryRead);
-      if (!item) return;
-      readerTitle.textContent = item.title;
-      readerMeta.textContent = [item.fileName, item.kind, item.direction].filter(Boolean).join(" · ");
-      readerContent.textContent = item.content || "";
-      readerSource.hidden = !item.url;
-      if (item.url) readerSource.href = item.url;
-      reader.showModal();
+      if (item) void openReader(item);
+      return;
+    }
+    const review = event.target.closest("[data-library-review]");
+    if (review) {
+      const item = items().find(row => row.id === review.dataset.libraryReview);
+      if (item) void openReader(item, true);
       return;
     }
     const favorite = event.target.closest("[data-library-favorite]");
