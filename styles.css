@@ -253,6 +253,14 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .library-empty p { margin: 8px auto 16px; max-width: 58ch; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .library-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .library-form-row label { min-width: 0; }
+.library-file-picker { padding: 12px; border: 1px dashed #bbc9b8; border-radius: 7px; background: #f7f8f2; }
+.library-file-picker input { display: block; width: 100%; margin-top: 8px; padding: 8px; border: 1px solid #d8ded8; border-radius: 5px; background: #fffefa; }
+.library-file-help { display: block; margin-top: 7px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.library-content-preview { margin: 8px 0; color: #526057; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.library-reader { width: min(900px, calc(100% - 24px)); max-width: none; }
+.library-reader-meta { color: var(--muted); font-size: 12px; }
+.library-reader-source { display: inline-block; margin: 0 0 12px; color: var(--deep); }
+.library-reader-content { max-height: min(68vh, 760px); overflow: auto; margin: 0; padding: 18px; border: 1px solid #e2e6df; border-radius: 7px; background: #fbfaf5; color: var(--ink); font: 13px/1.75 "DM Sans", "Noto Sans SC", sans-serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 .news-filters { margin-top: 10px; gap: 8px 14px; }
 .news-filters select { height: 36px; }
 .news-list { border-top: 1px solid var(--rule); }

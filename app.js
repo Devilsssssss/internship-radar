@@ -376,7 +376,7 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
 
 function downloadBackup() {
   const backup = {
-    version: 9,
+    version: 10,
     exportedAt: new Date().toISOString(),
     ...state.personal
   };
@@ -394,7 +394,7 @@ function isRecord(value) {
 }
 
 function validateBackup(backup) {
-  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6, 7, 8, 9].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
     throw new Error("请选择实习雷达导出的 JSON 备份");
   }
   const customIds = new Set();
@@ -448,7 +448,8 @@ function validateLibraryItems(items) {
         typeof item.title !== "string" || !item.title.trim() || item.title.length > 180 ||
         !kinds.includes(item.kind) || !statuses.includes(item.status) || !directions.includes(item.direction) ||
         !["company", "url", "content", "note", "createdAt", "updatedAt"].every(key => typeof item[key] === "string") ||
-        item.company.length > 100 || item.url.length > 1000 || item.content.length > 6000 || item.note.length > 6000 ||
+        item.company.length > 100 || item.url.length > 1000 || item.content.length > 40000 || item.note.length > 6000 ||
+        (item.fileName !== undefined && (typeof item.fileName !== "string" || item.fileName.length > 255)) ||
         (item.tags !== undefined && (!Array.isArray(item.tags) || item.tags.length > 20 || !item.tags.every(tag => typeof tag === "string" && tag.length <= 60))) ||
         (item.favorite !== undefined && typeof item.favorite !== "boolean") ||
         (item.url && !httpSource(item.url))) throw new Error("备份包含无效或重复的资料条目");
