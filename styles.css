@@ -680,6 +680,7 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
 .library-document-page, .library-document-zoom { color: #64746a; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .library-document-control-spacer { flex: 1; }
 .resource-library.is-reading .library-reader-content.has-pdf { overflow-x: auto; padding: 0 0 20px; background: #edf0eb; }
+.resource-library.is-reading .library-reader-content.has-pdf .library-document-controls { margin: 0 0 8px; }
 .library-pdf-sheet { display: flex; justify-content: center; min-width: min-content; padding: 22px; }
 .library-pdf-sheet canvas { display: block; max-width: none; height: auto; background: #fff; box-shadow: 0 2px 13px #15281f26; }
 .library-ppt-slide { min-height: min(65vh, 680px); padding: clamp(26px, 5vw, 64px); border: 1px solid #dbe1d9; border-radius: 8px; background: #fffefa; box-shadow: 0 4px 18px #172a1c0a; }

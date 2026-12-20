@@ -375,6 +375,7 @@
       }
     }
     readerMeta.textContent = [item.fileName || item.kind, item.direction, original?.blob ? "原件保存在本机" : item.fileName ? "文字阅读" : ""].filter(Boolean).join("  /  ");
+    document.querySelector("#library-reader-download").hidden = !original?.blob;
     readerSource.hidden = !item.url;
     if (item.url) readerSource.href = item.url;
     readerContent.hidden = false;
@@ -417,6 +418,27 @@
     return Array.isArray(state.personal.libraryItems) ? state.personal.libraryItems : [];
   }
 
+  function contentPreview(content, fileName) {
+    let text = content || "";
+    if (/\.(md|markdown)$/i.test(fileName || "")) {
+      text = text.replace(/^\s{0,3}#{1,6}\s+/gm, "")
+        .replace(/^\s*[-*_]{3,}\s*$/gm, "")
+        .replace(/^\s*[-+*]\s+/gm, "• ")
+        .replace(/^\s*>\s?/gm, "")
+        .replace(/```[^\n]*\n[\s\S]*?```/g, "[代码片段]")
+        .replace(/`([^`]+)`/g, "$1")
+        .replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1")
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/\*\*([^*]+)\*\*/g, "$1")
+        .replace(/__([^_]+)__/g, "$1")
+        .replace(/\*([^*]+)\*/g, "$1")
+        .replace(/~~([^~]+)~~/g, "$1")
+        .replace(/^\s*\|[-: |]+\|\s*$/gm, "")
+        .replace(/\n{3,}/g, "\n\n");
+    }
+    return text.trim();
+  }
+
   function render() {
     if (!root) return;
     const query = search.value.trim().toLocaleLowerCase();
@@ -428,15 +450,18 @@
       (!query || [item.title, item.company, item.direction, item.kind, ...(item.tags || []), item.content, item.note].join(" ").toLocaleLowerCase().includes(query))
     ).sort((a, b) => (b.updatedAt || b.createdAt).localeCompare(a.updatedAt || a.createdAt));
     count.textContent = filtered.length === items().length ? `共 ${filtered.length} 条资料` : `显示 ${filtered.length} / ${items().length} 条`;
-    list.innerHTML = filtered.length ? filtered.map(item => `<article class="library-card">
+    list.innerHTML = filtered.length ? filtered.map(item => {
+      const preview = contentPreview(item.content, item.fileName);
+      return `<article class="library-card">
       <div class="library-card-top"><div class="library-tags"><span>${escapeHtml(item.kind)}</span><span>${escapeHtml(item.direction)}</span>${item.company ? `<span>${escapeHtml(item.company)}</span>` : ""}${item.fileName ? `<span>进度 ${Math.round((item.readingProgress || 0) * 100)}%</span>` : ""}${item.reviewCards?.length ? `<span>复习卡 ${item.reviewCards.length}</span>` : ""}${(item.tags || []).map(tag => `<span>${escapeHtml(tag)}</span>`).join("")}</div>
       <label class="select-wrap library-status"><span class="sr-only">资料状态</span><select data-library-status="${escapeHtml(item.id)}">${statuses.map(value => `<option${value === item.status ? " selected" : ""}>${value}</option>`).join("")}</select></label></div>
       <h2>${item.url ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)} <span aria-hidden="true">↗</span></a>` : escapeHtml(item.title)}</h2>
       ${item.fileName ? `<p class="library-note"><strong>${item.originalStored ? "本机原件" : "本地资料"}</strong> ${escapeHtml(item.fileName)}</p>` : ""}
-      ${item.content ? `<p class="library-content-preview">${escapeHtml(item.content.length > 360 ? `${item.content.slice(0, 360)}…` : item.content)}</p>` : ""}
+      ${item.content ? `<p class="library-content-preview">${escapeHtml(preview.slice(0, 360))}${preview.length > 360 ? "…" : ""}</p>` : ""}
       ${item.note ? `<p class="library-note"><strong>我的笔记</strong> ${escapeHtml(item.note)}</p>` : ""}
       <div class="library-card-actions"><span>更新于 ${escapeHtml(formatDate(item.updatedAt || item.createdAt) || "—")}</span>${item.content ? `<button class="text-button" type="button" data-library-read="${escapeHtml(item.id)}">阅读</button>` : ""}${item.reviewCards?.length ? `<button class="text-button" type="button" data-library-review="${escapeHtml(item.id)}">复习 ${item.reviewCards.length}</button>` : ""}<button class="text-button" type="button" data-library-favorite="${escapeHtml(item.id)}" aria-pressed="${Boolean(item.favorite)}">${item.favorite ? "★ 已收藏" : "☆ 收藏"}</button><button class="text-button" type="button" data-library-edit="${escapeHtml(item.id)}">编辑</button><button class="text-button library-delete" type="button" data-library-delete="${escapeHtml(item.id)}">删除</button></div>
-    </article>`).join("") : `<div class="library-empty"><h2>${items().length ? "没有符合筛选条件的资料" : "资料库还是空的"}</h2><p>${items().length ? "试试清除关键词或放宽筛选。" : "把论文、文章、视频、岗位 JD 或自己的学习笔记收进来，之后可以按方向和状态找回。"}</p>${items().length ? "" : '<button class="action-button primary" type="button" data-library-empty-add>收录第一条资料</button>'}</div>`;
+    </article>`;
+    }).join("") : `<div class="library-empty"><h2>${items().length ? "没有符合筛选条件的资料" : "资料库还是空的"}</h2><p>${items().length ? "试试清除关键词或放宽筛选。" : "把论文、文章、视频、岗位 JD 或自己的学习笔记收进来，之后可以按方向和状态找回。"}</p>${items().length ? "" : '<button class="action-button primary" type="button" data-library-empty-add>收录第一条资料</button>'}</div>`;
   }
 
   function openEditor(item = null) {
@@ -523,15 +548,17 @@
     try {
       const parsed = await extractFile(file);
       const content = parsed.text.replace(/\u0000/g, "").trim();
-      if (!content) throw new Error("没有提取到可阅读文字。PDF 可能是扫描图片，暂不支持 OCR。旧版 .doc/.ppt 请另存为 .docx/.pptx。");
-      const truncated = content.length > maxTextLength;
+      const ext = file.name.split(".").pop().toLowerCase();
+      if (!content && !["pdf", "docx", "pptx"].includes(ext)) throw new Error("没有提取到可阅读文字。旧版 .doc/.ppt 请另存为 .docx/.pptx。");
+      const readableContent = content || `[${file.name} 没有可提取的文字内容。原文件会保存在本机，可在阅读器中查看 PDF 原页或 DOCX 原始排版。]`;
+      const truncated = readableContent.length > maxTextLength;
       const truncationNote = "\n\n[内容较长，已截取前 40,000 字符]";
-      form.elements.content.value = truncated ? `${content.slice(0, maxTextLength - truncationNote.length)}${truncationNote}` : content;
+      form.elements.content.value = truncated ? `${readableContent.slice(0, maxTextLength - truncationNote.length)}${truncationNote}` : readableContent;
       form.elements.kind.value = parsed.kind;
       if (!form.elements.title.value.trim()) form.elements.title.value = file.name.replace(/\.[^.]+$/, "");
       selectedFileName = file.name;
       selectedFile = file;
-      fileStatus.textContent = file.name.toLowerCase().endsWith(".pdf") && !parsed.hasText
+      fileStatus.textContent = [".pdf", ".docx"].some(ext => file.name.toLowerCase().endsWith(ext)) && !parsed.hasText && !content
         ? `${file.name} · 没有可检索文字，原件会保留供分页阅读（扫描件需 OCR 才能搜索）`
         : truncated ? `${file.name} · 已提取 ${content.length.toLocaleString()} 字，当前单条最多保存 40,000 字符` : `${file.name} · 已提取 ${content.length.toLocaleString()} 字，保存后原件会留在本机`;
       dropzone.classList.remove("is-loading", "has-error");
@@ -562,6 +589,20 @@
     fileInput.dispatchEvent(new Event("change", { bubbles: true }));
   });
   document.querySelector("#library-reader-back").addEventListener("click", exitReader);
+  document.querySelector("#library-reader-download").addEventListener("click", async () => {
+    const item = currentReaderItem();
+    if (!item?.originalStored) return;
+    try {
+      const record = await loadOriginalFile(item.id);
+      if (!record?.blob) throw new Error("没有找到本机原件");
+      const url = URL.createObjectURL(record.blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = record.name || item.fileName || "资料文件";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (cause) { showFeedback(`无法读取原文件。${cause.message}`, true); }
+  });
   document.addEventListener("keydown", event => {
     if (reader.hidden || reviewEditor.open) return;
     if (event.key === "Escape") exitReader();
