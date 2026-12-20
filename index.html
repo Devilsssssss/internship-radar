@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=library-reader-1">
+  <link rel="stylesheet" href="styles.css?v=library-reader-2">
 </head>
 <body>
   <header class="topbar">
@@ -225,22 +225,22 @@
           <div class="dialog-actions"><button id="cancel-library" class="action-button" type="button">取消</button><button class="action-button primary" type="submit">保存资料</button></div>
         </form>
       </dialog>
-      <dialog id="library-reader-dialog" class="study-dialog library-reader" aria-labelledby="library-reader-title">
+      <section id="library-reader-view" class="library-reader" aria-labelledby="library-reader-title" hidden>
         <div class="library-reader-head">
-          <div class="library-reader-title-wrap"><p id="library-reader-meta" class="library-reader-meta"></p><h2 id="library-reader-title">阅读资料</h2></div>
-          <div class="library-reader-head-actions"><button id="library-reader-add-card" class="action-button" type="button">＋ 做复习卡</button><button id="library-reader-review-mode" class="action-button" type="button">复习卡片 <span id="library-reader-review-count">0</span></button><button class="dialog-close" type="button" aria-label="关闭阅读器">×</button></div>
+          <div class="library-reader-title-wrap"><button id="library-reader-back" class="library-reader-back text-button" type="button">← 返回资料库</button><p id="library-reader-meta" class="library-reader-meta"></p><h2 id="library-reader-title">阅读资料</h2></div>
+          <div class="library-reader-head-actions"><button id="library-reader-add-card" class="action-button" type="button">＋ 做复习卡</button><button id="library-reader-review-mode" class="action-button" type="button">复习卡片 <span id="library-reader-review-count">0</span></button></div>
         </div>
         <div class="library-reader-progress"><span id="library-reader-progress-fill"></span></div>
         <div class="library-reader-layout">
           <aside class="library-reader-sidebar"><div class="library-reader-sidebar-label">本文目录</div><nav id="library-reader-toc" aria-label="本文目录"></nav><a id="library-reader-source" class="library-reader-source" target="_blank" rel="noopener noreferrer" hidden>打开原文链接 ↗</a></aside>
-          <article id="library-reader-content" class="library-reader-content"></article>
+          <article id="library-reader-content" class="library-reader-content" tabindex="0" aria-label="资料正文"></article>
           <section id="library-review-pane" class="library-review-pane" hidden>
             <p class="library-review-kicker">主动回忆</p><div id="library-review-card" class="library-review-card"></div>
             <div class="library-review-controls"><button id="library-review-reveal" class="action-button primary" type="button">显示答案</button><button id="library-review-again" class="action-button" type="button" hidden>稍后再复习</button><button id="library-review-mastered" class="action-button" type="button" hidden>已掌握</button></div>
             <div class="library-review-nav"><button id="library-review-prev" class="text-button" type="button">← 上一张</button><span id="library-review-position"></span><button id="library-review-next" class="text-button" type="button">下一张 →</button></div>
           </section>
         </div>
-      </dialog>
+      </section>
       <dialog id="library-review-editor" class="study-dialog library-review-editor" aria-labelledby="library-review-editor-title">
         <form id="library-review-form" method="dialog">
           <div class="dialog-heading"><h2 id="library-review-editor-title">新增复习卡</h2><button class="dialog-close" type="button" aria-label="关闭复习卡编辑">×</button></div>
@@ -297,6 +297,6 @@
   <script src="study.js?v=library-1" defer></script>
   <script src="news.js?v=library-2" defer></script>
   <script src="trails.js?v=3" defer></script>
-  <script src="library.js?v=4" defer></script>
+  <script src="library.js?v=5" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   const favorites = document.querySelector("#library-favorites");
   const count = document.querySelector("#library-count");
   const fileInput = document.querySelector("#library-file");
-  const reader = document.querySelector("#library-reader-dialog");
+  const reader = document.querySelector("#library-reader-view");
   const readerTitle = document.querySelector("#library-reader-title");
   const readerMeta = document.querySelector("#library-reader-meta");
   const readerContent = document.querySelector("#library-reader-content");
@@ -215,7 +215,8 @@
     document.querySelector(".library-reader-sidebar").hidden = false;
     document.querySelector("#library-reader-review-mode").textContent = `复习卡片 ${item.reviewCards?.length || 0}`;
     document.querySelector("#library-reader-add-card").disabled = false;
-    reader.showModal();
+    root.classList.add("is-reading");
+    reader.hidden = false;
     try {
       await renderReaderContent(item);
     } catch {
@@ -227,6 +228,18 @@
       buildReaderToc();
     }
     if (startReview) showReviewMode(true);
+  }
+
+  function exitReader() {
+    clearTimeout(progressSaveTimer);
+    const range = readerContent.scrollHeight - readerContent.clientHeight;
+    const progress = range > 0 ? Math.min(1, Math.max(0, readerContent.scrollTop / range)) : 0;
+    if (currentReaderItem() && Math.abs((currentReaderItem().readingProgress || 0) - progress) >= 0.01) {
+      savePersonalData({ ...state.personal, libraryItems: items().map(item => item.id === activeReaderItemId ? { ...item, readingProgress: progress } : item) });
+    }
+    reader.hidden = true;
+    root.classList.remove("is-reading");
+    render();
   }
 
   function items() {
@@ -325,7 +338,10 @@
       form.querySelector('[type="submit"]').disabled = false;
     }
   });
-  reader.querySelector(".dialog-close").addEventListener("click", () => reader.close());
+  document.querySelector("#library-reader-back").addEventListener("click", exitReader);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !reader.hidden && !reviewEditor.open) exitReader();
+  });
   readerContent.addEventListener("scroll", updateReaderProgress, { passive: true });
   readerToc.addEventListener("click", event => {
     const link = event.target.closest("[data-reader-heading]");

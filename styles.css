@@ -625,3 +625,16 @@ footer { padding-block: 16px; border-top: 1px solid var(--rule); color: var(--mu
   .job-card-followup { grid-template-columns: minmax(0,1fr); }
   .job-card-followup select, .job-card-followup input { min-height: 42px; }
 }
+
+.resource-library.is-reading > :not(#library-reader-view):not(dialog) { display: none !important; }
+.resource-library.is-reading { padding-top: 0; }
+.resource-library.is-reading .library-reader { width: 100%; height: calc(100vh - 128px); min-height: 520px; max-height: none; margin: 0; border: 1px solid #d4ddd1; border-radius: 10px; background: #fdfcf7; box-shadow: none; }
+.library-reader-back { display: inline-flex; margin-bottom: 7px; color: #456a50; font-size: 12px; }
+.library-reader-back:hover { color: var(--deep); text-decoration: underline; }
+.resource-library.is-reading .library-reader-layout { flex: 1; }
+@media (max-width: 720px) {
+  .resource-library.is-reading .library-reader { width: 100%; height: calc(100dvh - 112px); min-height: 440px; border-radius: 7px; }
+  .resource-library.is-reading .library-reader-head { align-items: flex-start; padding: 12px; }
+  .resource-library.is-reading .library-reader-title-wrap h2 { font-size: 17px; }
+  .resource-library.is-reading .library-reader-head-actions { flex-wrap: wrap; }
+}
