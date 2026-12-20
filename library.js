@@ -362,6 +362,9 @@
     activeReviewIndex = 0;
     reviewAnswerVisible = false;
     readerTitle.textContent = item.title;
+    const topbarHeight = document.querySelector(".topbar").getBoundingClientRect().height;
+    document.body.style.setProperty("--reader-topbar-height", `${topbarHeight}px`);
+    document.body.classList.add("library-reading-mode");
     root.classList.add("is-reading");
     reader.hidden = false;
     readerBody.innerHTML = '<p class="library-reader-loading">正在打开资料…</p>';
@@ -411,6 +414,8 @@
     activePdf = null;
     pptSlides = [];
     root.classList.remove("is-reading");
+    document.body.classList.remove("library-reading-mode");
+    document.body.style.removeProperty("--reader-topbar-height");
     render();
   }
 
@@ -589,6 +594,10 @@
     fileInput.dispatchEvent(new Event("change", { bubbles: true }));
   });
   document.querySelector("#library-reader-back").addEventListener("click", exitReader);
+  document.querySelector("#main-tabs").addEventListener("click", event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab?.getAttribute("aria-controls") !== "library" && !reader.hidden) exitReader();
+  });
   document.querySelector("#library-reader-download").addEventListener("click", async () => {
     const item = currentReaderItem();
     if (!item?.originalStored) return;
