@@ -20,7 +20,7 @@ const legacyData = {
 };
 const state = {
   personal: {
-    interviews: [], customQuestions: [], questionPrefs: {}, newsPrefs: {}, trailNotes: {}, trailArchives: {}, jobPrefs: {}, customJobs: [],
+    interviews: [], customQuestions: [], questionPrefs: {}, newsPrefs: {}, trailNotes: {}, trailArchives: {}, jobPrefs: {}, customJobs: [], libraryItems: [],
     ...readStorage(storageKey, legacyData)
   },
   companies: [],
@@ -376,7 +376,7 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
 
 function downloadBackup() {
   const backup = {
-    version: 7,
+    version: 8,
     exportedAt: new Date().toISOString(),
     ...state.personal
   };
@@ -394,7 +394,7 @@ function isRecord(value) {
 }
 
 function validateBackup(backup) {
-  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6, 7].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6, 7, 8].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
     throw new Error("请选择实习雷达导出的 JSON 备份");
   }
   const customIds = new Set();
@@ -433,7 +433,26 @@ function validateBackup(backup) {
   const newsPrefs = backup.version >= 5 ? validateNewsPrefs(backup.newsPrefs) : {};
   const trailData = backup.version >= 6 ? validateTrailData(backup.trailNotes, backup.trailArchives) : { trailNotes: {}, trailArchives: {} };
   const jobData = backup.version >= 7 ? validateJobData(backup.jobPrefs, backup.customJobs) : { jobPrefs: {}, customJobs: [] };
-  return { companyPrefs, customCompanies, study, newsPrefs, ...trailData, ...jobData };
+  const libraryItems = backup.version >= 8 ? validateLibraryItems(backup.libraryItems) : [];
+  return { companyPrefs, customCompanies, study, newsPrefs, ...trailData, ...jobData, libraryItems };
+}
+
+function validateLibraryItems(items) {
+  const kinds = ["论文", "文章", "视频", "岗位 JD", "代码仓库", "个人笔记", "其他"];
+  const statuses = ["待读", "在看", "已整理"];
+  const directions = ["大模型", "Agent", "后训练 / RL", "多模态", "具身智能", "工程与推理", "求职与面试", "其他"];
+  if (!Array.isArray(items) || items.length > 5000) throw new Error("备份包含无效的资料库记录");
+  const ids = new Set();
+  return items.map(item => {
+    if (!isRecord(item) || typeof item.id !== "string" || !/^library-[\w-]{1,80}$/.test(item.id) || ids.has(item.id) ||
+        typeof item.title !== "string" || !item.title.trim() || item.title.length > 180 ||
+        !kinds.includes(item.kind) || !statuses.includes(item.status) || !directions.includes(item.direction) ||
+        !["company", "url", "content", "note", "createdAt", "updatedAt"].every(key => typeof item[key] === "string") ||
+        item.company.length > 100 || item.url.length > 1000 || item.content.length > 6000 || item.note.length > 6000 ||
+        (item.url && !httpSource(item.url))) throw new Error("备份包含无效或重复的资料条目");
+    ids.add(item.id);
+    return { ...item, title: item.title.trim() };
+  });
 }
 
 function isNewsArticle(article) {
@@ -530,10 +549,12 @@ document.querySelector("#import-data").addEventListener("change", async (event) 
     const jobPrefs = { ...state.personal.jobPrefs, ...backup.jobPrefs };
     const customJobs = new Map(state.personal.customJobs.map((job) => [job.id, job]));
     backup.customJobs.forEach((job) => customJobs.set(job.id, job));
+    const libraryItems = new Map((state.personal.libraryItems || []).map(item => [item.id, item]));
+    backup.libraryItems.forEach(item => libraryItems.set(item.id, item));
     if (!savePersonalData({
       ...state.personal, ...mergeStudyBackup(backup.study),
       companyPrefs, customCompanies: [...customCompanies.values()], newsPrefs, trailNotes, trailArchives,
-      jobPrefs, customJobs: [...customJobs.values()]
+      jobPrefs, customJobs: [...customJobs.values()], libraryItems: [...libraryItems.values()]
     })) return;
     refreshBoard();
     document.dispatchEvent(new Event("backup-imported"));

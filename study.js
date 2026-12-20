@@ -69,6 +69,7 @@ function selectMainTab(panelId, focus = false) {
 for (const tab of mainTabs) tab.addEventListener("click", () => selectMainTab(tab.getAttribute("aria-controls")));
 if (location.hash === "#questions") selectMainTab("questions");
 if (location.hash === "#frontier") selectMainTab("frontier");
+if (location.hash === "#library") selectMainTab("library");
 get("main-tabs").addEventListener("keydown", (event) => {
   const index = mainTabs.indexOf(event.target);
   const offset = { ArrowLeft: -1, ArrowRight: 1 }[event.key];

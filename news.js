@@ -74,6 +74,7 @@ function renderNewsItem(item, expanded) {
         <details class="news-more-actions"><summary aria-label="更多资讯操作">更多</summary>
           <button type="button" class="text-button" data-news-action="study">转存为八股笔记</button>
           <button type="button" class="text-button" data-news-action="archive">归档到脉络</button>
+          <button type="button" class="text-button" data-news-action="library">存入资料库</button>
         </details>
       </div>
       ${item.summary ? `<details class="news-summary"${expanded ? " open" : ""}><summary>${expanded ? "收起原文摘要" : "展开原文摘要"}</summary><p>${escapeHtml(item.summary)}</p></details>` : '<span class="news-summary">来源未提供摘要</span>'}
@@ -121,6 +122,10 @@ newsList.addEventListener("click", (event) => {
   }
   if (action === "archive") {
     document.dispatchEvent(new CustomEvent("archive-brief-to-trail", { detail: { item } }));
+    return;
+  }
+  if (action === "library") {
+    document.dispatchEvent(new CustomEvent("save-brief-to-library", { detail: { item } }));
     return;
   }
   const prefs = { ...state.personal.newsPrefs[id] };
