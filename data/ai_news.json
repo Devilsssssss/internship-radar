@@ -1,8 +1,36 @@
 {
-  "generatedAt": "2026-12-21T05:29:48+00:00",
+  "generatedAt": "2026-12-21T20:28:37+00:00",
   "windowDays": 14,
   "sourceErrors": [],
   "items": [
+    {
+      "id": "blog:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "source": "Hugging Face Blog",
+      "kind": "官方博客",
+      "category": "Agent 与工具",
+      "publishedAt": "2026-12-21T17:08:49+00:00",
+      "summary": "",
+      "tldr": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "tags": [
+        "Agent"
+      ]
+    },
+    {
+      "id": "blog:https://openai.com/index/gpt-ada-physics",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "source": "OpenAI",
+      "kind": "官方博客",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-21T06:00:00+00:00",
+      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "tldr": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real…",
+      "tags": [
+        "大模型"
+      ]
+    },
     {
       "id": "paper:2612.30841",
       "title": "EmbedKV: Scalable KV Cache Compression via Embedded Transform Coding",
@@ -259,34 +287,6 @@
       "tldr": "LangGraph 1.3.3 弃用 v3 事件流接口，升级前需检查现有流式调用的迁移影响。",
       "tags": [
         "Agent 状态与事件流"
-      ]
-    },
-    {
-      "id": "blog:https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-      "title": "Advancing frontier cyber defense with Gemini Titanium",
-      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-      "source": "Google DeepMind",
-      "kind": "官方博客",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-16T16:00:35+00:00",
-      "summary": "",
-      "tldr": "Advancing frontier cyber defense with Gemini Titanium",
-      "tags": [
-        "大模型"
-      ]
-    },
-    {
-      "id": "blog:https://openai.com/index/preserving-human-understanding",
-      "title": "Preserving human understanding in the age of superintelligence",
-      "url": "https://openai.com/index/preserving-human-understanding",
-      "source": "OpenAI",
-      "kind": "官方博客",
-      "category": "RSI",
-      "publishedAt": "2026-12-14T12:00:00+00:00",
-      "summary": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
-      "tldr": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
-      "tags": [
-        "RSI"
       ]
     }
   ]
