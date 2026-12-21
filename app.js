@@ -376,7 +376,7 @@ document.querySelector("#add-company-form").addEventListener("submit", (event) =
 
 function downloadBackup() {
   const backup = {
-    version: 13,
+    version: 14,
     exportedAt: new Date().toISOString(),
     ...state.personal,
     libraryItems: (state.personal.libraryItems || []).map(item => ({ ...item, originalStored: false }))
@@ -395,7 +395,7 @@ function isRecord(value) {
 }
 
 function validateBackup(backup) {
-  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
+  if (!isRecord(backup) || ![1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].includes(backup.version) || !isRecord(backup.companyPrefs) || !Array.isArray(backup.customCompanies)) {
     throw new Error("请选择实习雷达导出的 JSON 备份");
   }
   const customIds = new Set();
@@ -449,7 +449,7 @@ function validateLibraryItems(items) {
         typeof item.title !== "string" || !item.title.trim() || item.title.length > 180 ||
         !kinds.includes(item.kind) || !statuses.includes(item.status) || !directions.includes(item.direction) ||
         !["company", "url", "content", "note", "createdAt", "updatedAt"].every(key => typeof item[key] === "string") ||
-        item.company.length > 100 || item.url.length > 1000 || item.content.length > 40000 || item.note.length > 6000 ||
+        item.company.length > 100 || item.url.length > 1000 || item.content.length > 1000000 || item.note.length > 6000 ||
         (item.fileName !== undefined && (typeof item.fileName !== "string" || item.fileName.length > 255)) ||
         (item.originalStored !== undefined && typeof item.originalStored !== "boolean") ||
         (item.readingProgress !== undefined && (typeof item.readingProgress !== "number" || !Number.isFinite(item.readingProgress) || item.readingProgress < 0 || item.readingProgress > 1)) ||
@@ -561,7 +561,12 @@ document.querySelector("#import-data").addEventListener("change", async (event) 
     const libraryItems = new Map((state.personal.libraryItems || []).map(item => [item.id, item]));
     backup.libraryItems.forEach(item => {
       const localItem = libraryItems.get(item.id);
-      libraryItems.set(item.id, { ...item, originalStored: Boolean(localItem?.originalStored) });
+      const cards = new Map((localItem?.reviewCards || []).map(card => [card.id, card]));
+      for (const card of item.reviewCards || []) cards.set(card.id, card);
+      if (cards.size > 2000) throw new Error("合并后单份资料的历史复习卡超过 2000 张");
+      const keepFile = localItem?.originalStored && localItem.fileName === item.fileName;
+      if (localItem?.originalStored && !keepFile) throw new Error("同一资料的原件名称冲突，请先保管好本机原件。");
+      libraryItems.set(item.id, { ...item, reviewCards: [...cards.values()], originalStored: Boolean(keepFile) });
     });
     if (!savePersonalData({
       ...state.personal, ...mergeStudyBackup(backup.study),
