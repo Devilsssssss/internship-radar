@@ -1,8 +1,200 @@
 {
-  "generatedAt": "2026-12-23T18:16:08+00:00",
+  "generatedAt": "2026-12-24T17:57:35+00:00",
   "windowDays": 14,
-  "sourceErrors": [],
+  "sourceErrors": [
+    "Google DeepMind · ParseError"
+  ],
   "items": [
+    {
+      "id": "paper:2612.39579",
+      "title": "SluiceKV: Coordinating KV Cache I/O and GPU Admission in LLM Serving",
+      "url": "https://arxiv.org/abs/2612.39579",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-23T17:32:51+00:00",
+      "summary": "Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT). Fetching KV state from an SSD can be slower than recomputation. A prefetch timeout lets SGLang recompute missing KV state, but a blocking read can still fetch pages the server discards. Even pages fetched in time may be evicted from DRAM before use. Hit rates and aggregate read amplification mask this distinction. On a Mooncake workload dominated by transfer discards, stopping slow reads yields higher goodput than prioritizing ready requests. The opposite holds when evictions dominate on a second workload. This reversal motivates us to develop SluiceKV , a control plane that coordinates storage I/O and GPU admission for requests with different TTFT targets. In SluiceKV , its Page Lifecycle Ledger distinguishes transfer discards from evictions before use. SluiceKV considers advancing ready requests only after observing such evictions. It limits these promotions based on urgent request's wait times. When a read threatens a deadline and recomputation appears faster, StreamRelease coordinates early stopping across tensor-parallel ranks. The ranks retain the longest contiguous prefix they all confirm. SluiceKV splits background writes so reads can proceed between chunks. We evaluate SluiceKV on three models. With Llama 3.1 8B on a SATA SSD, SluiceKV raises mean TTFT target attainment from 91.46% under SGLang's native write-through policy to 94.38%. Disk read volume falls by 37.4%. Write volume increases, as does the 95th percentile of each request's longest inter-token gap.",
+      "tldr": "Large language model serving systems use tiered key-value (KV) caches to reduce time to first token (TTFT).",
+      "tags": [
+        "KV-Cache",
+        "推理服务",
+        "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.39353",
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "url": "https://arxiv.org/abs/2612.39353",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "RSI",
+      "publishedAt": "2026-12-23T15:31:58+00:00",
+      "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting further enables agents to iterate on their own improvement methods. The Unified Gate provides controlled access to heterogeneous devices and operating environments. This standardized boundary guarantees safe execution and reliable evaluation across diverse tasks. We validate \\texttt{Multivac-RSI} across multimodal channels (text, image, video, and audio) and heterogeneous devices (CPUs, GPUs, KVM desktops, containers, and 3D simulators). Experiments spanning scientific discovery, computer use, embodied manipulation, and network optimization demonstrate both live self-adjustment of evolutionary algorithms and seamless integration of diverse scenarios.",
+      "tldr": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives.",
+      "tags": [
+        "RSI"
+      ]
+    },
+    {
+      "id": "paper:2612.39343",
+      "title": "FlashAdapter-KV: Post-Training Cross-Layer Latent Indexing for SSD-Based Sparse Attention Serving",
+      "url": "https://arxiv.org/abs/2612.39343",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-23T15:26:31+00:00",
+      "summary": "Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet same-layer (d=0) sparse selectors leave physical NVMe SSD random-read latency fully exposed on the decode critical path. While continued pre-training systems hide SSD latency via a 1.5-layer post-attention (2-M) lookahead window and an 18 B/tok/layer single shared key head, we find that distilling such cross-head-collapsed keys onto a 100% frozen dense GQA backbone triggers a severe Minority Spike-Head Starvation Paradox: achieving 82.44% mean diffuse attention-mass recall while collapsing RULER-32K multi-needle retrieval to 46.0%. We propose FlashAdapter-KV, which flips the compression axis to head-preserving cross-M-layer group-shared INT4 anchor latent keys, paired with zero-initialized Pre-RoPE signed w=4 soft-probe pooling, Complex Reduced-Rank Regression warm-started single-layer-graph Mass-KL distillation (50M tokens, zero backbone weight updates), and a GIL-free 4 KiB-aligned io_uring + O_DIRECT asynchronous SSD engine. On frozen Qwen3-8B, FlashAdapter-KV matches the exact 18.0 B (M=4) and 34.0 B/tok/layer (M=2) resident index budgets while restoring 32K MK3 to 90.0% and 92.0%, leading all sparse baselines on RULER-128K (68.77%) and 32K Long-CoT AIME 2024/2025 (75.00% mean, suppressing 32K infinite-loop derailment), and scaling physical NVMe decoding to 81.38 tok/s at 128K B=32 (4.58x over SparDA-dagger) past the HBM OOM wall.",
+      "tldr": "Serving long-context agents and multi-thousand-step reasoning models requires offloading historical KV caches beyond GPU HBM, yet same-layer (d=0) sp…",
+      "tags": [
+        "后训练",
+        "注意力机制"
+      ]
+    },
+    {
+      "id": "paper:2612.38937",
+      "title": "Beyond Fixed Budgets: Efficient KV Cache Eviction via Adaptive Top-p (ATP)",
+      "url": "https://arxiv.org/abs/2612.38937",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-23T12:01:04+00:00",
+      "summary": "Large language models accept contexts of hundreds of thousands of tokens, but serving them at that length remains costly: the key-value (KV) cache grows linearly with the input, so memory, not model quality, is often what bounds the context a deployment can afford. KV cache eviction reduces that cost by retaining only part of the cache, but most methods fix the retained budget, or a cumulative-attention target, before the prompt is seen. We propose using attention statistics produced during prefill as runtime signals for deciding how much each layer should retain. We introduce Adaptive Top-p (ATP), a training-free method that sets a cumulative-mass target for each layer and prompt from two prefill statistics, attention concentration and adjacent-layer stability, and retains tokens up to that target under a hard per-layer capacity cap. Retained cache size thus becomes an output of the prompt. Under a 50% KV cache budget cap, ATP keeps only about 25% of the full KV cache, at an accuracy cost of 0.25 points on RULER at 128K context length on Qwen3-30B-A3B, and on LongBench it stays within one point of full-cache accuracy on all four models evaluated. Its benefit is input-adaptive sizing under a fixed provisioning ceiling: memory a fixed budget would reserve is left unallocated.",
+      "tldr": "研究怎样压缩或淘汰推理缓存，减少长上下文的显存开销。",
+      "tags": [
+        "缓存压缩",
+        "KV-Cache"
+      ]
+    },
+    {
+      "id": "paper:2612.38888",
+      "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+      "url": "https://arxiv.org/abs/2612.38888",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-23T11:36:55+00:00",
+      "summary": "Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories. While post-training rarely teaches models new facts about the world, it might induce forgetting of factual knowledge acquired during pretraining. Previous studies of this phenomenon either rely on aggregate measures that mask individual facts or compare only two checkpoints. We propose a different way to approach this problem, investigating how the probability of recalling individual facts is altered across the entire post-training trajectory. Using repeated rollouts across intermediate checkpoints, we show that individual facts' recall probabilities fluctuate substantially during post-training, repeatedly increasing and decreasing even when aggregate accuracy remains relatively stable. Although changes in the underlying probability of recalling each fact largely explain the magnitude of these fluctuations, sampling variability alone produces a large share of disappearances and reappearances. Thus, we show that prior methods can substantially overestimate persistent knowledge loss. Finally, we derive a certified lower bound on factual knowledge loss, measured in bits. We show that our metric is more consistent than existing ones and can be easily extended to account for recall fluctuations.",
+      "tldr": "Post-training shapes LLM behavior, e.g., by aligning models with user preferences and scaling test-time compute through long reasoning trajectories.",
+      "tags": [
+        "后训练",
+        "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.38796",
+      "title": "Locating the Errors That Matter in a Quantized KV Cache",
+      "url": "https://arxiv.org/abs/2612.38796",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-23T10:36:34+00:00",
+      "summary": "Two corrections to a quantized key-value (KV) cache match the error norm for a given key yet yield 89% and 5.3% accuracy on 100 math problems. We isolate the difference on Qwen2.5-7B by rounding only first-layer keys and running that layer's attention in FP32. A shared offset cancels in exact attention but changes how eight-bit floating point (FP8) rounds each key. Removing the error along this offset eliminates just 5.44% of prompt key error energy and raises accuracy from 6% to 89%, while random corrections of equal energy average 5.3%. In a separate experiment, we restore one layer's keys in an otherwise FP8 cache for 512 extra bytes per token. The layer with the largest centered relative error yields eight correct answers on 200 unseen problems, while the first layer yields 169. Our vLLM implementation, KeepL0, protects only first-layer keys and retains 98.25% of FP8 capacity. Median decoding throughput stays within 1% of FP8 on all four tested workloads.",
+      "tldr": "Two corrections to a quantized key-value (KV) cache match the error norm for a given key yet yield 89% and 5.3% accuracy on 100 math problems.",
+      "tags": [
+        "KV-Cache",
+        "量化"
+      ]
+    },
+    {
+      "id": "paper:2612.38559",
+      "title": "ReTranDrive: A Reinforced Transition-Aware Framework for Vision-Language-Action Autonomous Driving",
+      "url": "https://arxiv.org/abs/2612.38559",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-23T08:23:18+00:00",
+      "summary": "Autonomous driving policies are commonly optimized by evaluating the quality of each predicted plan in isolation, despite being executed through continuous replanning. This formulation overlooks a distinct aspect of sequential decision-making: the quality of transitions between consecutive plans. As a result, a planner can produce individually high-quality trajectories while exhibiting unstable behavior over time, repeatedly altering its intended motion without a corresponding change in the scene. The missing ingredient is an explicit objective over inter-plan transitions, capturing whether successive predictions evolve coherently with the changing scene rather than merely optimizing each plan in isolation. We present ReTranDrive, which defines this objective by shifting the optimization target from single-step planning quality to sequential execution coherence: scoring a plan against the current observation alone becomes a transition-aware formulation over consecutive plan pairs. Applied to a VLM-conditioned diffusion planner as a differentiable term during imitation and a simulator-verifiable reward during reinforcement, it regularizes only those inter-plan changes not warranted by scene evolution rather than enforcing unconditional temporal consistency. To resolve the credit-assignment challenge inherent in pairwise scoring, we introduce an asymmetric scheme that assigns inconsistency strictly to the decision responsible for it. On the NAVSIM benchmark, ReTranDrive attains a state-of-the-art EPDMS of 90.94 under the extended metric and a PDMS of 94.40, reaching 99.58% of human driving performance. Code is available at https://github.com/AFARI-Research/ReTranDrive",
+      "tldr": "Autonomous driving policies are commonly optimized by evaluating the quality of each predicted plan in isolation, despite being executed through cont…",
+      "tags": [
+        "VLA"
+      ]
+    },
+    {
+      "id": "paper:2612.38437",
+      "title": "NUDGE: Efficient Structured Action Correction for Vision-Language-Action Models under Latency",
+      "url": "https://arxiv.org/abs/2612.38437",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-23T06:49:05+00:00",
+      "summary": "Vision-language-action models bring about inference delays that can leave commands based on earlier observations, which leads to a temporal mismatch with the current robot state. We present NUDGE, an efficient per-step action corrector that adjusts delayed VLA commands using current robot state, visual feedback, and recent action history, without any language or VLA hidden features. Rather than predicting an arbitrary action offset, it learns a bounded transform around the VLA's nominal action. We also regularize deviation from the nominal action to prevent action correction from competing with the nominal action. NUDGE constructs correction pairs from recorded demonstrations, aligning stale actions from offline inference of the frozen VLA with later recorded observations and expert actions. Across 40 LIBERO tasks, NUDGE achieves success comparable to the evaluated A2C2 corrector at the two largest trained delays, with 38.5 times fewer parameters and 12.9% lower action jerk in simulation. NUDGE+, which uses the same architecture but trains on delayed rollouts, raises success at unseen delays on LIBERO Spatial. On one physical ALOHA2 insertion task with SmolVLA and 30 trials per condition, NUDGE achieves 80.0% success at natural inference latency and 70.0% under approximately one-second delays, versus 70.0% and 53.3% for naive asynchronous execution. These results support compact, structured correction as an efficient alternative to larger per-step correctors. For more details, please refer to our project page: https://hongyoungjin.github.io/nudge_website/",
+      "tldr": "Vision-language-action models bring about inference delays that can leave commands based on earlier observations, which leads to a temporal mismatch…",
+      "tags": [
+        "VLA"
+      ]
+    },
+    {
+      "id": "paper:2612.38356",
+      "title": "Atrium: Toward Oracle-Level KV Cache Management",
+      "url": "https://arxiv.org/abs/2612.38356",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-23T05:17:22+00:00",
+      "summary": "Agentic sessions resend their whole history every turn, so nearly all of a turn's input tokens were already processed in an earlier turn. In disaggregated LLM serving, prefill recomputes every input token whose key-value (KV) state is no longer cached. Throughput is therefore bounded by the cache hit rate, and the hit rate by how many distinct KV blocks the system keeps where prefill can read them. Existing caches do not manage the GPU and host memory of a system as one cache. An engine's cache is private to one server, a shared store behind the engines holds a running turn's KV two or three times, and decode GPUs discard the KV they have just received or keep it for their own instance. We observe that disaggregated serving already performs the data movement that an exclusive cache hierarchy needs, because it hands every prompt's KV from prefill to decode. Atrium makes the copy that decode receives the single main copy of each block, so storing a turn moves no bytes and a running request's KV is counted once. One directory places, demotes and evicts these copies across the HBM and host memory of both phases, and any prefill GPU reads them with one-sided transfers. We take as the goal the oracle bound, the hit rate of one cache with the system's KV capacity, reached with zero overhead, together with the throughput that prefill allows at that hit rate. On two engines and two NVL72 systems, the measured hit rate reached 99.1-100.0% of the oracle hit rate, and with decode saturated, Atrium changed the decode step time by less than 1%. On GB300 NVL72, the maximum throughput of TensorRT-LLM with Atrium was 1.48x that of TensorRT-LLM without Atrium. On Vera Rubin NVL72, the maximum throughput of SGLang with Atrium was 1.68x that of SGLang without Atrium.",
+      "tldr": "Agentic sessions resend their whole history every turn, so nearly all of a turn's input tokens were already processed in an earlier turn.",
+      "tags": [
+        "KV-Cache"
+      ]
+    },
+    {
+      "id": "paper:2612.38307",
+      "title": "MemReVeil: Agentic Predictive Multimodal Memory with Recursive Self-Improvement for Out-of-Sight Video Generation",
+      "url": "https://arxiv.org/abs/2612.38307",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "RSI",
+      "publishedAt": "2026-12-23T04:39:37+00:00",
+      "summary": "Video world models must preserve scene identity and physical state evolution even when a scene is temporarily unobserved. Current video generators often freeze or reset hidden processes, while memories of past observations do not explicitly specify how those processes should advance. We present \\textbf{MemReVeil}, an \\emph{agentic framework} for out-of-sight video generation that integrates \\emph{predictive multimodal memory} with \\emph{recursive self-improvement (RSI)}. Predictive memory extrapolates a future state from observed dynamics and encodes it as text and an end frame edited from the latest visible frame. The text specifies expected evolution; the edited frame visualizes the predicted future state while preserving scene identity. Together, they guide the video generator toward the predicted state. The RSI loop automatically optimizes the generation pipeline end to end at inference time: it evaluates generated videos, diagnoses failures, and revises prompts, state predictions, or rendered end frames. Each revised video is re-evaluated, with feedback retained across rounds. On 30 randomly sampled full-occlusion STEVO-Bench tasks evaluated with two-segment generation, MemReVeil achieves 27\\% joint success, compared with 14\\% for the strongest baseline and 13\\% for the fine-tuned ReMind under our evaluation protocol. A user study also shows that participants prefer MemReVeil over every baseline. On a separate set of tasks with human annotations, among repaired cases with independently confirmed initial defects, its RSI resolves the diagnosed defect in 46\\% of cases with automatic diagnosis and 86\\% with human diagnosis.",
+      "tldr": "Video world models must preserve scene identity and physical state evolution even when a scene is temporarily unobserved.",
+      "tags": [
+        "RSI",
+        "视频生成",
+        "Agent"
+      ]
+    },
+    {
+      "id": "paper:2612.38231",
+      "title": "Darwin-27B: A Model with Domain-Specific Post-Training for Scientific Reasoning and Research Workflows",
+      "url": "https://arxiv.org/abs/2612.38231",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-23T03:18:29+00:00",
+      "summary": "Darwin-27B is a closed-source, 27B-parameter model adapted from Qwen3.8-27B through continued pretraining (CPT) and supervised fine-tuning (SFT). It targets scientific knowledge, complex reasoning, and problem solving. We propose pairing it with the existing AIPOCH Open-Science workbench for task organization, tool execution, and evidence management. Internal AIPOCH evaluation materials report scores of 97.2%, 81.4%, 63.4%, 51.1%, and 96.0% on GPQA Diamond, SciCode, CritPt v2, HLE-Diamond, and MMMU-Pro, respectively. The same materials report scores of 18.2%, 63.4%, and 41.9% on Terminal-Bench-Science 0.1, AA-AnalystAgent, and VIALS-AA, respectively. The underlying evaluation records are not publicly available. The source materials list higher scores for Darwin-27B than for Qwen3.8-27B on benchmarks where scores for both are available. Comparisons with the listed frontier models vary by benchmark. We propose organizing execution records into research traces, checking their quality, and screening them for authorization. The resulting candidate materials could support Skills reuse, future model adaptation, or both. Evaluation on held-out tasks would inform subsequent use or deployment. The joint architecture and feedback pathways are design proposals for reusing research experience systematically and supporting continued model improvement.",
+      "tldr": "Darwin-27B is a closed-source, 27B-parameter model adapted from Qwen3.8-27B through continued pretraining (CPT) and supervised fine-tuning (SFT).",
+      "tags": [
+        "后训练"
+      ]
+    },
+    {
+      "id": "paper:2612.38168",
+      "title": "Diversity-Preserving RLVR via Information Projection",
+      "url": "https://arxiv.org/abs/2612.38168",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-23T02:08:22+00:00",
+      "summary": "Reinforcement Learning with Verifiable Rewards (RLVR), exemplified by Group Relative Policy Optimization (GRPO), is widely used for post-training of modern generative models. Although GRPO improves reasoning accuracy, it can also over-sharpen model output distributions, suppressing alternative correct responses and reducing solution diversity. We mitigate this issue through information projection, seeking the policy that best preserves the response diversity of the base model at a target expected reward. Divergence from the base policy serves as a proxy for diversity loss. To this end, we propose $β$-Bregman Policy Optimization ($β$BPO), a family of representation-based policy updates derived from information-projection dynamics under $β$-Bregman divergences. In a tabular model, we characterize the resulting projection flow and prove that it minimizes the corresponding divergence from the base policy at every attained reward level. Experiments on the Hyper-Grid task and HypoSpace benchmark illustrate that $β$BPO attains a reward-maximizing policy while preserving diversity among high-reward actions. Extensive experiments on mathematical reasoning further show that $β$BPO maintains competitive Pass@1 while improving Pass@$k$ at large sampling budgets, and achieves the $KL$-divergence-accuracy Pareto frontier, supporting information projection as a principled framework for mitigating over-sharpening during RLVR.",
+      "tldr": "Reinforcement Learning with Verifiable Rewards (RLVR), exemplified by Group Relative Policy Optimization (GRPO), is widely used for post-training of…",
+      "tags": [
+        "RLVR"
+      ]
+    },
+    {
+      "id": "paper:2612.39633",
+      "title": "The Geometry of Action-Induced Change in World Models",
+      "url": "https://arxiv.org/abs/2612.39633",
+      "source": "Hugging Face Daily Papers",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-23T00:00:00+00:00",
+      "summary": "World models (WMs) for visual planning must retain rich state information to distinguish physical configurations while predicting the effects of thousands of candidate actions efficiently. We show that these two requirements need not share the same dimensionality. Counterfactual simulator probes across four visual control benchmarks reveal that immediate action-induced latent responses are locally low-dimensional even when states are high-dimensional, and that the dominant response subspaces rotate across physical configurations. Motivated by this geometry, we introduce the Locally Linear WM (L^2WM), which preserves the full latent state through a residual connection while factoring each transition into a history-conditioned low-rank update subspace and an action-dependent coordinate mixer. This separation lets candidate actions be encoded in parallel without discarding recurrent state updates. Across four benchmarks, L^2WM reaches 93.3% average planning success across three seeds, improving on LeWM by 10.0 percentage points while cutting mean planning latency by a factor of 9.66. Holding the learned update subspace fixed along a rollout lowers planning success by 5.9 percentage points and degrades multi-step action ranking. The local geometry of action-induced change thus offers a practical principle for designing fast, accurate WMs.",
+      "tldr": "World models (WMs) for visual planning must retain rich state information to distinguish physical configurations while predicting the effects of thou…",
+      "tags": [
+        "世界模型"
+      ]
+    },
     {
       "id": "blog:https://openai.com/index/chatgpt-financial-services-updates",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
@@ -32,147 +224,6 @@
       ]
     },
     {
-      "id": "paper:2612.37607",
-      "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
-      "url": "https://arxiv.org/abs/2612.37607",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-22T18:01:23+00:00",
-      "summary": "Multi-agent large language model (LLM) systems frequently process messages generated by other agents. When agents share a model, the sender's key-value (KV) cache can be transferred to avoid redundant prefilling, but the imported cache is context-dependent and may not match the receiver's context. Moreover, the receiver may need only part of the message during decoding. KV handoff therefore poses two receiver-side resource decisions: where to spend recomputation and which transferred entries to keep in memory. We present AttuneKV, the first KV handoff method to study how to efficiently bring both receiver time to first token (TTFT) and memory below dense prefill. AttuneKV forwards only the first receiver-side token after the message, before any recomputation. Its layerwise attention ranks message positions for recomputation, while the attention-output change induced by removing each entry ranks positions for retention. The same observation supports both decisions without forwarding the incoming message positions for selection or maintaining a persistent KV reference pool. At 12,288 incoming tokens, AttuneKV achieves a 2.92x TTFT speedup over dense prefill, 1.45x over RelayCaching, and 1.12x over CacheBlend. It also reduces KV-handoff memory by 2.0x relative to dense prefill, CacheBlend, and RelayCaching (0.75 vs. 1.50 GiB of message KV), and it avoids the persistent anchor pool of KVCOMM, which occupies about 24 GiB. On a long-message workload of about 10K input tokens, it reaches 76.95% accuracy against 77.10% for dense prefill, and across math problem solving, broad-domain knowledge evaluation, and code generation, the largest drop relative to dense prefill is 3.56 pp.",
-      "tldr": "Multi-agent large language model (LLM) systems frequently process messages generated by other agents.",
-      "tags": [
-        "KV-Cache"
-      ]
-    },
-    {
-      "id": "paper:2612.37516",
-      "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
-      "url": "https://arxiv.org/abs/2612.37516",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-22T17:18:34+00:00",
-      "summary": "Robot-Use Agents (RUAs) pair a foundation model with a software harness of code, skills, and memory, enabling iterative self-improvement through physical trial and error. Existing robotics benchmarks mainly compare models under one fixed harness or examine self-improvement within a single system, leaving open how competing harnesses transfer beyond their practice environments. We introduce RUA-Arena, a harness-centric benchmark for embodied recursive self-improvement that compares seven harnesses on three base models across four robots and eight indoor scenes, totaling 4,410 evaluation episodes drawn from 539 verified instances. Under a Practice $\\rightarrow$ Freeze $\\rightarrow$ Transfer protocol, six adaptive harnesses and a zero-shot baseline are evaluated across five targeted shifts in scene, object, task rule, instruction, and embodiment, plus a compositional split, under RGB-only observation and isolated verification. Our evaluations show that self-improvement transfers strongly on capable base models, where the best adaptive harness reaches 68.9% held-out success, but stalls on weaker ones. The leading harness also shifts across base models and under wall-clock time constraints. The project page and leaderboard are available at https://xwzhang221.github.io/RUA-Arena/.",
-      "tldr": "Robot-Use Agents (RUAs) pair a foundation model with a software harness of code, skills, and memory, enabling iterative self-improvement through phys…",
-      "tags": [
-        "RSI"
-      ]
-    },
-    {
-      "id": "paper:2612.37417",
-      "title": "Two-pass Trajectory Calibration for Post-training Quantization",
-      "url": "https://arxiv.org/abs/2612.37417",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-22T16:26:35+00:00",
-      "summary": "In post-training quantization (PTQ), learned per-row codebooks are typically fitted once on the weights where an error compensation engine such as GPTQ or LDLQ starts from. The engine, however, does not round those weights: after each column is rounded, the remaining columns are updated to compensate for its rounding error. By the time a later column is rounded, its values have therefore already been shifted by the compensation from every column rounded before it. We call this sequence of shifted values the layer's trajectory. We propose 2-Pass Trajectory Calibration (2PTC), a drop-in correction for the mismatch between the static weights a codebook is fit on and the shifted trajectory the engine actually rounds: run the engine once to record the trajectory, refit the codebook on it, and rerun the same engine on the same starting weights with the refitted grid. 2PTC stores a single codebook of the same memory size and leaves inference unchanged; it only costs one additional offline pass. A per-layer decision rule keeps the refitted codebook only if it lowers the layer's output error. Across six open LLMs and two compensation engines, on top of QEP inter-layer correction, per-channel 2PTC lowers perplexity at every bit-width with GPTQ and at 2 and 3 bits with LDLQ. The gains are largest at 2 bits: WikiText-2 perplexity decreases in 36 of 36 paired runs, by 15.5% on average with GPTQ and 5.7% with LDLQ, and average zero-shot accuracy improves by up to 9.4 points. The code is available at https://github.com/JosepPeiro/2PTC.",
-      "tldr": "In post-training quantization (PTQ), learned per-row codebooks are typically fitted once on the weights where an error compensation engine such as GP…",
-      "tags": [
-        "后训练",
-        "量化"
-      ]
-    },
-    {
-      "id": "paper:2612.37227",
-      "title": "Learning to Generalize across Visual Domains for Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2612.37227",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-22T14:58:37+00:00",
-      "summary": "While Vision-Language-Action (VLA) models excel at mapping multimodal inputs to complex robotic actions within their training distributions, their success drops sharply under novel visual shifts (e.g., altered lighting or shifted camera poses), where fine-tuning requires costly target-domain data or gradient updates that hinder rapid deployment. To address this, we present COMET, a COndition-aware METa-learning framework that adapts VLA models to out-of-distribution visual domains. Specifically, we optimize a hypernetwork end-to-end across diverse visual domains using the action objective of the base VLA model. By encoding semantic and geometric representations, the hypernetwork directly outputs condition-specific LoRA weights. This single forward pass instantly adapts the frozen model to unseen environments, bypassing test-time fine-tuning or gradient updates. The framework remains model-agnostic, supporting VLA models with a differentiable action objective. To evaluate adaptation under various visual domains, we introduce the Ladder benchmark, a severity-graded evaluation protocol built upon LIBERO and RoboTwin, each grading several visual perturbation axes at three severity levels with compound conditions combining up to four simultaneous shifts. Extensive evaluations across simulations and real-world deployments demonstrate that COMET achieves robust out-of-domain adaptation across visual perturbation axes without compromising in-domain performance. The project page is at here.",
-      "tldr": "While Vision-Language-Action (VLA) models excel at mapping multimodal inputs to complex robotic actions within their training distributions, their su…",
-      "tags": [
-        "VLA"
-      ]
-    },
-    {
-      "id": "blog:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-      "title": "Bringing real-time security oversight to AI agents",
-      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-      "source": "Google DeepMind",
-      "kind": "官方博客",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-22T14:02:46+00:00",
-      "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
-      "tldr": "An early assessment of Google DeepMind’s built-in security oversight agent.",
-      "tags": [
-        "Agent"
-      ]
-    },
-    {
-      "id": "paper:2612.36934",
-      "title": "Sluice: Scheduling Host Memory for KV-Cache Reloads on Multi-GPU Nodes",
-      "url": "https://arxiv.org/abs/2612.36934",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-22T12:40:11+00:00",
-      "summary": "Long-context LLM serving keeps the key-value (KV) caches of inactive sessions in host memory and reloads them into the GPU when a session returns. On PCIe-attached GPU servers this reload now dominates the request. On an 8-GPU Blackwell B300 node it takes 64-95% of time-to-first-token (TTFT), because per-GPU compute has grown 18x over four generations while the host link has grown 4x. A reload uses only its own GPU's link, and the links of the other GPUs are idle most of the time. Relaying a transfer through those links is known, but existing multipath systems plateau at 245 GB/s of the 442 GB/s available. We show that the limit is the host memory system: with the pinned cache on one socket, that socket's DRAM, and not the interconnect, sets the rate. Reads and writes share that memory, so background offloads slow latency-critical reloads. We present Sluice, which treats host memory as the resource to schedule. Sluice splits the pinned KV pool across sockets, reads every part over links local to its socket, and lets reloads go before offloads. It runs inside the KV management layer, the only layer that both allocates the memory and knows which transfers a user is waiting for. Sluice reaches 428 GB/s, 97% of what eight links can carry. With eight engines replaying multi-turn sessions at the arrival times of a production trace, it lowers the median TTFT of reloading requests by 4.3-4.4x over direct transfers and by 1.48-1.86x over a relay that ignores placement. The same mechanisms lower the cold-start TTFT of on-demand model loading by 6.2-6.7x.",
-      "tldr": "Long-context LLM serving keeps the key-value (KV) caches of inactive sessions in host memory and reloads them into the GPU when a session returns.",
-      "tags": [
-        "KV-Cache"
-      ]
-    },
-    {
-      "id": "paper:2612.36843",
-      "title": "Taming TRELLIS.2: Topology-Aware Online Post-Training for 3D Mesh Generation",
-      "url": "https://arxiv.org/abs/2612.36843",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-22T11:39:47+00:00",
-      "summary": "Directly generating 3D assets is essential for scalable 3D content creation. Recent latent flow-based 3D generative models, such as TRELLIS.2, achieve impressive generation quality and efficiency by employing expressive 3D representations that support arbitrary topology. This flexibility can introduce non-manifold structures when regular topology is desired. We propose TopoFT, a topology-aware fine-tuning method for online post-training of pretrained 3D generators that improves topological regularity without modifying the underlying O-Voxel representation or restricting its support for arbitrary topology. Our diagnostic analysis identifies Stage-2 shape-SLat generation as a major source of topology irregularity. Since topology is evaluated globally while individual irregularities are spatially localized, TopoFT decomposes each mesh-level group-relative advantage into additive token attributions that sum to the mesh-level advantage. An anchored dual-branch objective then reinforces favorable local trajectories while stably suppressing unfavorable ones. Across four unseen benchmarks, TopoFT consistently reduces non-manifold edges, non-manifold vertices, and boundary edges without systematic degradation in geometric fidelity. These improvements translate into substantial downstream benefits: the target-reaching rate under aggressive QEM simplification increases from 52.7-91.0% to 95.8-99.4%, while the open-wall ratio in downstream slicing decreases from 15.7-22.9% to 8.0-14.5%.",
-      "tldr": "Directly generating 3D assets is essential for scalable 3D content creation.",
-      "tags": [
-        "后训练"
-      ]
-    },
-    {
-      "id": "paper:2612.36734",
-      "title": "Experts, Generalists, or Distillation? Reinforcement Learning Post-Training Recipes for Planning",
-      "url": "https://arxiv.org/abs/2612.36734",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-22T10:33:44+00:00",
-      "summary": "LLMs have recently improved in their planning capabilities. The biggest improvements have occurred since reasoning models came into play. However, the reason for this improvement is not fully understood. Training recipes used for frontier models are rarely available to the public, and their data mixtures are often kept secret. In this paper, we present empirical results with open-weight models to better understand how LLMs can improve their planning capabilities. We focus on reinforcement learning (RL) post-training, the training stage most frequently credited with improvements in reasoning tasks for LLMs. We study three different recipes for RL post-training. First, we study its use for training expert models, where one model is trained for a single domain. This is analogous to the most common approaches in planning, where we try to learn a heuristic function, a policy, or another source of knowledge targeted to a single domain. Second, we analyze the possibilities of training generalist models that are trained over multiple domains at once. Lastly, we study the recent multi-teacher on-policy distillation (MOPD) approaches. The idea is to combine the two previous approaches: we first train expert domain models and then we distill these models into a single generalist model. We run an empirical study of these three recipes on domains of the IPC 2023 Learning Track using two open-weight models, Gemma 4 E4B and Ministral 3 3B Reasoning. In our results, both the generalist and the distilled models outperform the experts across all tested comparisons, including when normalizing for compute and the number of training updates. Between the two, MOPD offers a low-cost way to unify existing experts while preserving shorter reasoning traces, while joint RL post-training generalizes further, especially on larger tasks and fresh unseen domains.",
-      "tldr": "LLMs have recently improved in their planning capabilities.",
-      "tags": [
-        "后训练"
-      ]
-    },
-    {
-      "id": "paper:2612.36454",
-      "title": "Alignment-Keyed Replay: Retrieving by Execution Phase to Specialize Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2612.36454",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-22T07:32:17+00:00",
-      "summary": "When a robot specializes a pretrained policy by replaying past experience, the replayed samples should match what the robot is doing, not merely what it sees. A recent experience-replay method for vision-language-action (VLA) models retrieves stored samples by cosine similarity between frozen visual embeddings, so frames from different stages of a manipulation that look alike, such as approaching an object and retreating from it, can retrieve each other. We propose phase-aware replay, which changes only the key that ranks replay candidates. To separate the stage of execution from appearance, a causal temporal encoder maps a short window of past visual embeddings to a temporal key, and we train this encoder with an existing self-supervised video-alignment objective on successful trajectories. Retrieval then ranks stored samples by a weighted sum of visual and temporal-key similarity, and the policy, adaptation objective, replay capacity, and inference procedure stay unchanged. We adapt OpenVLA to 10 held-out LIBERO-Long and LIBERO-Spatial tasks under appearance and layout shifts and compare phase-aware replay with seven baselines, including matched cosine retrieval and keys built from elapsed time or pooled frame history, and two reference conditions. In our experiments, 34% of the five nearest cosine neighbors come from an incompatible phase. Phase-aware replay raises the fraction of phase-compatible neighbors by 16 points and raises macro target-domain success with 12 target demonstrations by 6.4 percentage points relative to matched cosine replay (paired 95% confidence interval [2.3, 10.5]), with a 0.9-point drop in prior-domain success. The results suggest that retrieving by execution phase rather than appearance aids low-data specialization when visually similar frames recur across stages of a task.",
-      "tldr": "When a robot specializes a pretrained policy by replaying past experience, the replayed samples should match what the robot is doing, not merely what…",
-      "tags": [
-        "VLA"
-      ]
-    },
-    {
-      "id": "paper:2612.36440",
-      "title": "PIVOT: Reference-Calibrated Progress from Vision-Language-Action Representations",
-      "url": "https://arxiv.org/abs/2612.36440",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-22T07:23:26+00:00",
-      "summary": "Fine-grained task-progress estimation is central to process reward modeling for robot manipulation: feedback must recognize milestones such as securing a grasp and distinguish continued holding from an object slipping. Existing progress estimators often track the broad temporal arc of an execution yet struggle to separate visually similar states with markedly different task progress. We introduce PIVOT, which constructs fine-grained progress feedback from frozen vision-language-action (VLA) representations using a single successful demonstration. Its core mechanism combines the task stage inferred from these representations with their overall strength of agreement with the reference trajectory. The demonstration provides both the progress coordinate and the calibration targets, combining both signals into a single progress function without training a separate reward model. Evaluated on local manipulation state gains in official LIBERO demonstrations and trajectory-level temporal ordering on real-robot Open X-Embodiment demonstrations, PIVOT tracks execution order closely and identifies local progress gains more accurately than compared estimators. The same feedback improves task success when selecting among short action previews and supplies effective weights for offline reward-weighted behavior cloning.",
-      "tldr": "Fine-grained task-progress estimation is central to process reward modeling for robot manipulation: feedback must recognize milestones such as securi…",
-      "tags": [
-        "VLA"
-      ]
-    },
-    {
       "id": "release:sgl-project/sglang:1.0.1",
       "title": "sglang · v1.0.1",
       "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
@@ -184,63 +235,6 @@
       "tldr": "[Feat] [NPU] dsv4: Adapt to support the cache layer-split feature:",
       "tags": [
         "推理服务"
-      ]
-    },
-    {
-      "id": "paper:2612.36244",
-      "title": "Post-Training Loops Do Work in Hybrid LLMs",
-      "url": "https://arxiv.org/abs/2612.36244",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-22T04:13:58+00:00",
-      "summary": "Looped Transformers spend more compute per token by reusing layers. Can a pretrained model learn to reason better by running its middle layers twice? We show that post- training alone is enough on 9B and 27B hybrid models. We train the shared middle layers, freeze the surrounding layers, and use a small gate to control what the first pass sends to the second. On math and science problems where both runs use exactly 1,024 thinking tokens, looping beats matched single-pass models by 4.8 percentage points on 9B and 4.7 on 27B. With a 65K generation budget, our 27B model scores 88.3% across math, science, and code, up from 86.0% for the pretrained model, with 50% fewer thinking tokens on average. On 9B, keeping separate recurrent states but sharing one attention cache preserves 91% of the second-pass gain at equal thinking length, with no retraining and no extra attention KV memory per token.",
-      "tldr": "Looped Transformers spend more compute per token by reusing layers.",
-      "tags": [
-        "后训练",
-        "大模型"
-      ]
-    },
-    {
-      "id": "paper:2612.36206",
-      "title": "PlanSpan: Learning Adaptive Execution Horizons for Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2612.36206",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-22T03:29:47+00:00",
-      "summary": "Vision-language-action (VLA) models have demonstrated strong performance in robotic manipulation, yet the conditions under which a given execution horizon maximises task success are an open research question. The execution horizon sets how many actions the robot takes before incorporating a new observation, resulting in a trade-off between timely corrections at short horizons and coordinated motion with less frequent inference at long horizons. State-of-the-art methods for adapting VLA execution horizons often use visual or motion cue heuristics derived from demonstrations to predict a horizon or trigger replanning during execution. We introduce PlanSpan, a horizon policy trained with reinforcement learning to select how many actions to execute from each sequence proposed by a frozen VLA. We formulate horizon selection as a Semi-Markov decision process in which each decision spans the execution of a selected action prefix. We train a lightweight horizon policy conditioned on the proposed action sequence, visual features and proprioceptive information to select an optimal execution horizon, using a single undiscounted terminal reward. We introduce the Horizon Wager, an analytically solvable task, and prove that a policy optimised for success alone outperforms the best fixed baseline while making fewer queries. Across two VLA backbones on 50 MetaWorld tasks, PlanSpan achieves a 7.9-10.5% higher success rate with 71.4-74.1% fewer VLA calls per episode than the most successful baseline for each backbone. Project page: https://alek5k.github.io/plan_span/",
-      "tldr": "Vision-language-action (VLA) models have demonstrated strong performance in robotic manipulation, yet the conditions under which a given execution ho…",
-      "tags": [
-        "VLA"
-      ]
-    },
-    {
-      "id": "paper:2612.36176",
-      "title": "Human-Grounded User Dynamics for Evaluating and Training Tool-Calling Agents",
-      "url": "https://arxiv.org/abs/2612.36176",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-22T03:07:30+00:00",
-      "summary": "Tool-calling benchmarks evaluate agents with LLM simulators that homogenize user behavior into uniformly cooperative dialogues and judge mainly by final outcomes. In practice, real users raise concerns, withhold approval, revise constraints, and request verification during dialogue. Agents degrade sharply under these shifts, so homogenized simulators mask real failures. Prior non-collaborative benchmarks test only fixed traits such as impatience rather than modeling how users react across turns. Meanwhile, final outcomes alone miss intermediate failures that degrade interaction quality. Grounded in real human-agent conversations, we formalize a six-dimensional user interaction state unifying dynamic user simulation and turn-level evaluation. Adding seven fixed-goal user dynamics to $τ^3$-bench reduces task success across five agents by 7.97-14.95 percentage points. Turn-level evaluation exposes an illusion of task success: 71.0-91.8% of successful dynamics runs contain at least one local failure, showing that final outcomes alone are insufficient. Finally, fine-tuning solely on homogenized ordinary dialogues does not reliably improve dynamic performance and can even degrade it. By contrast, supervised fine-tuning (SFT) on dynamics trajectories raises single-trial dynamics success ($pass^1$) by 6.49-8.80 points and reduces local failures by 23.5-33.9% (relative). A 4B model then surpasses a base 27B model and outperforms ordinary SFT even on ordinary tasks.",
-      "tldr": "Tool-calling benchmarks evaluate agents with LLM simulators that homogenize user behavior into uniformly cooperative dialogues and judge mainly by fi…",
-      "tags": [
-        "Tool Calling"
-      ]
-    },
-    {
-      "id": "paper:2612.36153",
-      "title": "Vision-Language-Action Models are Inherent Verifiers: Test-Time-Scaling via Likelihood-Based Visual Prompting",
-      "url": "https://arxiv.org/abs/2612.36153",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-22T02:39:22+00:00",
-      "summary": "Test-time scaling (TTS) has recently emerged as a powerful paradigm for improving Vision-Language-Action (VLA) models without requiring expensive fine-tuning. However, existing TTS approaches typically rely on training external verifiers or are strictly limited to autoregressive action decoders. To address these limitations, we introduce Likelihood-Based Visual Prompting (LVP), a training-free, verifier-free test-time scaling framework and reveal that generalist VLA policies can serve as their own inherent verifiers. LVP first projects action candidates directly into the 2D image space via perspective-aware action projection, overlaying future trajectory and gripper poses as structured visual prompts. We then reframe action verification as an evaluative Visual Question Answering (VQA) task. By prompting the VLA to evaluate the quality of the visually prompted action via a multiple-choice question (e.g., grading the action from \"Poor\" to \"Excellent\"), we leverage the model's internal conditional token likelihoods to compute an expected action quality score for candidate ranking. Furthermore, we introduce an attention-guided token pruning mechanism to alleviate the computational overhead of processing multi-sample visual prompts. By leveraging the visual attention maps generated during the action proposal stage, LVP dynamically discards task-irrelevant visual tokens during the verification phase. In the experiments, LVP improves autoregressive and diffusion/flow-matching based VLA models across diverse simulation and real-world benchmarks.",
-      "tldr": "Test-time scaling (TTS) has recently emerged as a powerful paradigm for improving Vision-Language-Action (VLA) models without requiring expensive fin…",
-      "tags": [
-        "VLA"
       ]
     },
     {
@@ -258,20 +252,6 @@
       ]
     },
     {
-      "id": "blog:https://openai.com/index/gpt-ada-physics",
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "url": "https://openai.com/index/gpt-ada-physics",
-      "source": "OpenAI",
-      "kind": "官方博客",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-21T06:00:00+00:00",
-      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "tldr": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real…",
-      "tags": [
-        "大模型"
-      ]
-    },
-    {
       "id": "blog:https://huggingface.co/blog/qwen4-harness-adapters",
       "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
       "url": "https://huggingface.co/blog/qwen4-harness-adapters",
@@ -284,6 +264,34 @@
       "tags": [
         "SFT / LoRA",
         "Agent"
+      ]
+    },
+    {
+      "id": "release:langchain-ai/langgraph:1.3.4",
+      "title": "langgraph · langgraph==1.3.4",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.4",
+      "source": "GitHub · langchain-ai/langgraph",
+      "kind": "开源发布",
+      "category": "Agent 与工具",
+      "publishedAt": "2026-12-16T17:53:02+00:00",
+      "summary": "Changes since 1.3.3\n\nrelease(langgraph): 1.3.4\n\nrelease(checkpoint): 4.4.1\n\nfeat(langgraph): deprecate step_timeout on invoke() and stream()\n\nrelease(checkpoint): 4.4.0, checkpoint-conformance 0.0.3",
+      "tldr": "LangGraph 1.3.3 弃用 v3 事件流接口，升级前需检查现有流式调用的迁移影响。",
+      "tags": [
+        "Agent 状态与事件流"
+      ]
+    },
+    {
+      "id": "blog:https://openai.com/index/preserving-human-understanding",
+      "title": "Preserving human understanding in the age of superintelligence",
+      "url": "https://openai.com/index/preserving-human-understanding",
+      "source": "OpenAI",
+      "kind": "官方博客",
+      "category": "RSI",
+      "publishedAt": "2026-12-14T12:00:00+00:00",
+      "summary": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+      "tldr": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
+      "tags": [
+        "RSI"
       ]
     }
   ]
