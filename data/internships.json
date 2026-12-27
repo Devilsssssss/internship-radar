@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T16:59:49.377019+00:00",
+  "generatedAt": "2026-12-27T17:32:12.434301+00:00",
   "sourceCount": 3,
   "sourceErrors": [],
   "items": [
@@ -16,7 +16,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bilibili_campus/internship%3A31884",
       "applyUrl": "https://jobs.bilibili.com/campus/positions/31884?type=0",
-      "lastCheckedAt": "2026-12-26T16:59:45.766803+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.345953+00:00"
     },
     {
       "id": "05ff4e566a08ccd48b98",
@@ -31,7 +31,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bilibili_campus/internship%3A31882",
       "applyUrl": "https://jobs.bilibili.com/campus/positions/31882?type=0",
-      "lastCheckedAt": "2026-12-26T16:59:45.955807+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.409444+00:00"
     },
     {
       "id": "a74cd422913732c6f7c8",
@@ -46,22 +46,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723148670869096709",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7723148670869096709/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.258476+00:00"
-    },
-    {
-      "id": "c34bb4b79dc64b0b57db",
-      "company": "字节跳动",
-      "title": "算法（大模型方向）实习生 - 国际支付",
-      "city": "上海",
-      "locations": "字节跳动 · 杭州、北京、上海、深圳",
-      "direction": "大模型",
-      "requirements": "硕士及以上学位在读，人工智能、计算机、模式识别等相关专业； 有NLP、CV、数据处理等相关优质论文发表、比赛获奖或项目经验优先； 具有优秀的编程基础，熟练使用Python/C++等至少一种编程语言，熟练使用TensorFlow/PyTorch等至少一种深度学习框架，ACM/ICPC、NOI/IOI、TopCoder、Kaggle等比赛获奖者优先； 熟悉Attention、Transformer、BERT、GPT等常用模型结构，熟悉Llama、ChatGLM等开源大模型原理与实现，有开源模型调优训练经验者优先； 优秀的分析和解决问题的能力，对解决具有挑战性的问题充满激情，良好的沟通和团队合作能力。",
-      "publishedAt": "2026-12-25",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723114472197359925",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7723114472197359925/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.436529+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.568393+00:00"
     },
     {
       "id": "2c58aa7b5b43d02f7d6e",
@@ -76,7 +61,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723117505036388613",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7723117505036388613/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.461023+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.861377+00:00"
+    },
+    {
+      "id": "c34bb4b79dc64b0b57db",
+      "company": "字节跳动",
+      "title": "算法（大模型方向）实习生 - 国际支付",
+      "city": "上海",
+      "locations": "字节跳动 · 杭州、北京、上海、深圳",
+      "direction": "大模型",
+      "requirements": "硕士及以上学位在读，人工智能、计算机、模式识别等相关专业； 有NLP、CV、数据处理等相关优质论文发表、比赛获奖或项目经验优先； 具有优秀的编程基础，熟练使用Python/C++等至少一种编程语言，熟练使用TensorFlow/PyTorch等至少一种深度学习框架，ACM/ICPC、NOI/IOI、TopCoder、Kaggle等比赛获奖者优先； 熟悉Attention、Transformer、BERT、GPT等常用模型结构，熟悉Llama、ChatGLM等开源大模型原理与实现，有开源模型调优训练经验者优先； 优秀的分析和解决问题的能力，对解决具有挑战性的问题充满激情，良好的沟通和团队合作能力。",
+      "publishedAt": "2026-12-25",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723114472197359925",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7723114472197359925/detail",
+      "lastCheckedAt": "2026-12-27T17:32:11.880027+00:00"
     },
     {
       "id": "b275207ba9af75d5cd7f",
@@ -91,7 +91,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723080501715618101",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7723080501715618101/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.685977+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.933305+00:00"
     },
     {
       "id": "8b8b3d1fb2915af469c5",
@@ -106,7 +106,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723068933559503109",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7723068933559503109/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.714436+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.954466+00:00"
     },
     {
       "id": "0918a1d2184c29aba2fd",
@@ -121,22 +121,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911140020",
       "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911140020",
-      "lastCheckedAt": "2026-12-26T16:59:47.092944+00:00"
-    },
-    {
-      "id": "8e218ebe463a151c05d2",
-      "company": "字节跳动",
-      "title": "推荐大模型算法实习生 - 抖音",
-      "city": "上海",
-      "locations": "字节跳动 · 上海、北京、深圳",
-      "direction": "AI 工程",
-      "requirements": "本科及以上学历在读，计算机、软件工程等相关专业优先； 具备优秀的编码能力，扎实的数据结构和算法功底； 对推荐算法和机器学习有热情、乐于学习、思考和创新； 优秀的分析问题和解决问题的能力，有良好的沟通表达能力和团队精神； 熟悉机器学习、自然语言处理、数据挖掘中一项或多项，对推荐系统、计算广告、搜索引擎、CV、NLP、语音、LLM、AIGC等相关领域有经验者优先； 每周可实习4天以上，实习时间3个月以上。",
-      "publishedAt": "2026-12-24",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7722737819901036805",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7722737819901036805/detail",
-      "lastCheckedAt": "2026-12-26T16:59:47.102098+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:12.280564+00:00"
     },
     {
       "id": "2647de235b220668ba07",
@@ -151,7 +136,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911040006",
       "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911040006",
-      "lastCheckedAt": "2026-12-26T16:59:47.129254+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:12.340769+00:00"
+    },
+    {
+      "id": "8e218ebe463a151c05d2",
+      "company": "字节跳动",
+      "title": "推荐大模型算法实习生 - 抖音",
+      "city": "上海",
+      "locations": "字节跳动 · 上海、北京、深圳",
+      "direction": "AI 工程",
+      "requirements": "本科及以上学历在读，计算机、软件工程等相关专业优先； 具备优秀的编码能力，扎实的数据结构和算法功底； 对推荐算法和机器学习有热情、乐于学习、思考和创新； 优秀的分析问题和解决问题的能力，有良好的沟通表达能力和团队精神； 熟悉机器学习、自然语言处理、数据挖掘中一项或多项，对推荐系统、计算广告、搜索引擎、CV、NLP、语音、LLM、AIGC等相关领域有经验者优先； 每周可实习4天以上，实习时间3个月以上。",
+      "publishedAt": "2026-12-24",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7722737819901036805",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7722737819901036805/detail",
+      "lastCheckedAt": "2026-12-27T17:32:12.433839+00:00"
     },
     {
       "id": "f7c46e95b9aac166cf89",
@@ -166,7 +166,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7721658003141445941",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7721658003141445941/detail",
-      "lastCheckedAt": "2026-12-26T16:59:49.376462+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:09.748643+00:00"
     },
     {
       "id": "87ad77617ab38e604acc",
@@ -181,7 +181,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7720218247465322757",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7720218247465322757/detail",
-      "lastCheckedAt": "2026-12-26T16:59:44.970902+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:08.668060+00:00"
     },
     {
       "id": "64b7a9672aedc267f089",
@@ -196,7 +196,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717906760897874181",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717906760897874181/detail",
-      "lastCheckedAt": "2026-12-26T16:59:45.713988+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:09.286206+00:00"
     },
     {
       "id": "a8b5c08d8b0a3c0b050e",
@@ -211,7 +211,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717870396011219205",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717870396011219205/detail",
-      "lastCheckedAt": "2026-12-26T16:59:45.747815+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:09.609148+00:00"
     },
     {
       "id": "acd1ad4be4fa887638b4",
@@ -226,7 +226,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717187172722837765",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717187172722837765/detail",
-      "lastCheckedAt": "2026-12-26T16:59:47.937842+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.087501+00:00"
     },
     {
       "id": "9c698cec94a40edcc1a5",
@@ -241,7 +241,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7711397533757262085",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7711397533757262085/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.275159+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.603691+00:00"
     },
     {
       "id": "173ec0fa7bfd11e8bd2a",
@@ -256,7 +256,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709837103472134453",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7709837103472134453/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.508717+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.676342+00:00"
     },
     {
       "id": "f2d8c7797af4ae51c2b5",
@@ -271,22 +271,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709837048687233285",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7709837048687233285/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.544201+00:00"
-    },
-    {
-      "id": "f19009a18659e99c2506",
-      "company": "字节跳动",
-      "title": "算力资源调度平台研发实习生 - Commercial AI",
-      "city": "上海",
-      "locations": "字节跳动 · 上海、北京",
-      "direction": "AI 工程",
-      "requirements": "本科及以上学历在读； 计算机基础知识扎实，熟悉常见的服务端技术组件，具备服务端系统或基础平台研发经验； 编码能力优秀，对代码质量与代码风格有高标准要求，对所熟悉的编程语言有一定的深入了解； 能够理解复杂业务约束并进行合理的抽象，有良好的系统设计能力，对算力资源管理、调度与效率优化方向有浓厚兴趣，有GPU资源管理与调度经验优先； 逻辑清晰、沟通高效，主动性、自驱力与学习能力强，擅长使用大模型能力辅助研发、分析与问题解决。",
-      "publishedAt": "2026-11-18",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709426690371864885",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7709426690371864885/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.485669+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.941207+00:00"
     },
     {
       "id": "39d0354209ff3a2720ab",
@@ -301,7 +286,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709459017546402101",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7709459017546402101/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.859067+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.910201+00:00"
+    },
+    {
+      "id": "f19009a18659e99c2506",
+      "company": "字节跳动",
+      "title": "算力资源调度平台研发实习生 - Commercial AI",
+      "city": "上海",
+      "locations": "字节跳动 · 上海、北京",
+      "direction": "AI 工程",
+      "requirements": "本科及以上学历在读； 计算机基础知识扎实，熟悉常见的服务端技术组件，具备服务端系统或基础平台研发经验； 编码能力优秀，对代码质量与代码风格有高标准要求，对所熟悉的编程语言有一定的深入了解； 能够理解复杂业务约束并进行合理的抽象，有良好的系统设计能力，对算力资源管理、调度与效率优化方向有浓厚兴趣，有GPU资源管理与调度经验优先； 逻辑清晰、沟通高效，主动性、自驱力与学习能力强，擅长使用大模型能力辅助研发、分析与问题解决。",
+      "publishedAt": "2026-11-18",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709426690371864885",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7709426690371864885/detail",
+      "lastCheckedAt": "2026-12-27T17:32:10.977020+00:00"
     },
     {
       "id": "6543df1521249232d7fa",
@@ -316,7 +316,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7708593744442886453",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7708593744442886453/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.912609+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.959322+00:00"
+    },
+    {
+      "id": "7909a1d89d94e5b24326",
+      "company": "阿里巴巴",
+      "title": "多模态大模型算法-日常实习生",
+      "city": "杭州",
+      "locations": "阿里巴巴 · 杭州",
+      "direction": "多模态",
+      "requirements": "本科及以上学历在读，计算机、人工智能、电子信息、自动化、数学等相关专业优先。 具备扎实的编程与数学基础，熟悉 Python 及主流深度学习框架，能够独立完成数据处理、模型调试与实验分析。 了解机器学习与深度学习基本原理，对大语言模型或多模态学习有一定理解。 在多模态学习、自然语言处理、计算机视觉、语音处理、模型评测或人工智能安全等至少一个方向具备科研或项目实践经验。 英文文献阅读能力良好，能够独立分析和解决问题，学习能力强，善于沟通协作。 对多模态大模型及 AI 安全方向有浓厚兴趣，能保证稳定的实习时间投入。 加分项 具备大语言模型或多模态大模型训练、微调、评测或应用开发经验。 在内容理解、风险识别、模型安全或算法策略优化等方向有实际项目经验。 熟悉开源模型生态，或有模型复现、开源社区贡献、大规模数据处理经验。 在机器学习、人工智能、多模态、语音或安全相关会议与期刊发表过论文。",
+      "publishedAt": "2026-12-27",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911260004",
+      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911260004",
+      "lastCheckedAt": "2026-12-27T17:32:11.093689+00:00"
     },
     {
       "id": "34b9e04d284183858190",
@@ -331,7 +346,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33929",
       "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33929",
-      "lastCheckedAt": "2026-12-26T16:59:45.888658+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.126471+00:00"
     },
     {
       "id": "c01ccd1e7e4d60733f09",
@@ -346,22 +361,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723160453429872949",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7723160453429872949/detail",
-      "lastCheckedAt": "2026-12-26T16:59:45.928910+00:00"
-    },
-    {
-      "id": "48ab7b2ce7ac756b43b3",
-      "company": "阿里巴巴",
-      "title": "机器学习算法实习生-用户增长",
-      "city": "北京",
-      "locations": "阿里巴巴 · 北京",
-      "direction": "多模态",
-      "requirements": "算法：对数据敏感，有扎实的数据结构、机器学习算法基础，包括但不限于大模型、NLP、多模态融合、多任务学习、深度学习等（其中若干种即可） 大模型：熟悉大模型相关技术，包括但不限于LLM、Transformer、GPT、Diffusion等，了解prompt、SFT、RLHF、RAG、langchain等相关知识 工程：熟练掌握Python，有使用sklearn、TensorFlow等工具的经验。掌握海量数据处理技术，包括但不限于Hadoop/Hive/Spark。 素质：热爱出行行业，沟通协作意识好，落地能力强。",
-      "publishedAt": "2026-12-25",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199904020001",
-      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199904020001",
-      "lastCheckedAt": "2026-12-26T16:59:46.190629+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.314537+00:00"
     },
     {
       "id": "48ed12825b93b2dace2b",
@@ -376,7 +376,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723158113025100085",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7723158113025100085/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.210747+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.457530+00:00"
+    },
+    {
+      "id": "48ab7b2ce7ac756b43b3",
+      "company": "阿里巴巴",
+      "title": "机器学习算法实习生-用户增长",
+      "city": "北京",
+      "locations": "阿里巴巴 · 北京",
+      "direction": "多模态",
+      "requirements": "算法：对数据敏感，有扎实的数据结构、机器学习算法基础，包括但不限于大模型、NLP、多模态融合、多任务学习、深度学习等（其中若干种即可） 大模型：熟悉大模型相关技术，包括但不限于LLM、Transformer、GPT、Diffusion等，了解prompt、SFT、RLHF、RAG、langchain等相关知识 工程：熟练掌握Python，有使用sklearn、TensorFlow等工具的经验。掌握海量数据处理技术，包括但不限于Hadoop/Hive/Spark。 素质：热爱出行行业，沟通协作意识好，落地能力强。",
+      "publishedAt": "2026-12-25",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199904020001",
+      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199904020001",
+      "lastCheckedAt": "2026-12-27T17:32:11.460673+00:00"
     },
     {
       "id": "fe6b97893142df899bdd",
@@ -391,22 +406,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723149234372348213",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7723149234372348213/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.230396+00:00"
-    },
-    {
-      "id": "6c42ca24fa7c6aeefabf",
-      "company": "字节跳动",
-      "title": "算法（增长方向）实习生 - 国际支付",
-      "city": "北京",
-      "locations": "字节跳动 · 北京",
-      "direction": "后训练 / RL",
-      "requirements": "硕士及以上学位在读，计算机、机器学习和数据挖掘等相关专业优先； 熟练掌握数据结构、机器学习、深度学习、大模型等知识，熟练应用TensorFlow、PyTorch等框架；动手能力强、学习能力好、关注前沿技术迭代更新、拥抱AI； 应用算法：有营销、推荐、广告、搜索、大模型等相关算法应用经验优先，有金融业务应用可加分但非必须项；有业务成功落地经验者优先； 基础算法：熟练掌握深度学习、因果推断、时序学习、图学习、强化学习、弱监督学习、NLP、KG、LLM等一类或多类算法理论；有相关算法创新者优先，有国际会议论文或竞赛成果加分。",
-      "publishedAt": "2026-12-25",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723148483104327989",
-      "applyUrl": "https://jobs.bytedance.com/campus/position/7723148483104327989/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.364784+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.490333+00:00"
     },
     {
       "id": "e439fa36d8a1546edbdf",
@@ -421,7 +421,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723148448724977925",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7723148448724977925/detail",
-      "lastCheckedAt": "2026-12-26T16:59:46.377012+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.804462+00:00"
+    },
+    {
+      "id": "6c42ca24fa7c6aeefabf",
+      "company": "字节跳动",
+      "title": "算法（增长方向）实习生 - 国际支付",
+      "city": "北京",
+      "locations": "字节跳动 · 北京",
+      "direction": "后训练 / RL",
+      "requirements": "硕士及以上学位在读，计算机、机器学习和数据挖掘等相关专业优先； 熟练掌握数据结构、机器学习、深度学习、大模型等知识，熟练应用TensorFlow、PyTorch等框架；动手能力强、学习能力好、关注前沿技术迭代更新、拥抱AI； 应用算法：有营销、推荐、广告、搜索、大模型等相关算法应用经验优先，有金融业务应用可加分但非必须项；有业务成功落地经验者优先； 基础算法：熟练掌握深度学习、因果推断、时序学习、图学习、强化学习、弱监督学习、NLP、KG、LLM等一类或多类算法理论；有相关算法创新者优先，有国际会议论文或竞赛成果加分。",
+      "publishedAt": "2026-12-25",
+      "status": "招聘中",
+      "source": "职先机（官方招聘页聚合）",
+      "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7723148483104327989",
+      "applyUrl": "https://jobs.bytedance.com/campus/position/7723148483104327989/detail",
+      "lastCheckedAt": "2026-12-27T17:32:11.875238+00:00"
     },
     {
       "id": "f717e5322be98d98b79f",
@@ -436,22 +451,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/baidu_campus/internship%3A627fe351-fd90-41a6-b287-88775e7f8d81",
       "applyUrl": "https://talent.baidu.com/jobs/detail/INTERN/627fe351-fd90-41a6-b287-88775e7f8d81",
-      "lastCheckedAt": "2026-12-26T16:59:46.650283+00:00"
-    },
-    {
-      "id": "c4ee203916d70d925757",
-      "company": "阿里巴巴",
-      "title": "研究型实习生-面向长时程任务执行、复杂工具调用的可验证RL算法研究",
-      "city": "杭州",
-      "locations": "阿里巴巴 · 杭州",
-      "direction": "Agent",
-      "requirements": "教育背景：计算机科学、人工智能、自动化、数学或相关专业的海内外知名高校在读博士或优秀硕士研究生。 核心技能： ○ 具备扎实的大模型后训练（Post-Training）基础，熟悉 SFT、DPO、PPO、GRPO、RLVR 等主流训练方法及强化学习理论； ○ 对大模型智能体（Tool Use、Coding Agent、GUI Agent、Planning & Reasoning）有深入研究或实践经验； ○ 熟练掌握 PyTorch 及主流大模型分布式训练与推理框架（如 verl、OpenRLHF、TRL、vLLM、SGLang 等）。 科研与工程素养：在 NeurIPS、ICLR、ICML、ACL、CVPR 等国际顶会发表过相关论文者优先；具备良好的代码实现能力、实验分析洞察力与自驱力。 实习时间：可连续实习 6 个月以上",
-      "publishedAt": "2026-12-24",
-      "status": "招聘中",
-      "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911040007",
-      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911040007",
-      "lastCheckedAt": "2026-12-26T16:59:46.688592+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.936336+00:00"
     },
     {
       "id": "a10283338c800dfd4a0b",
@@ -466,22 +466,22 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33905",
       "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33905",
-      "lastCheckedAt": "2026-12-26T16:59:46.995578+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.986856+00:00"
     },
     {
-      "id": "d3eb38a1f9f2ad9d6019",
-      "company": "网易云音乐",
-      "title": "大模型算法实习生（AI Agent方向）",
+      "id": "c4ee203916d70d925757",
+      "company": "阿里巴巴",
+      "title": "研究型实习生-面向长时程任务执行、复杂工具调用的可验证RL算法研究",
       "city": "杭州",
-      "locations": "网易云音乐 · 杭州市",
+      "locations": "阿里巴巴 · 杭州",
       "direction": "Agent",
-      "requirements": "2028届硕士及以上学历在读，计算机、人工智能、自动化等相关专业，机器学习与深度学习基础扎实。 熟练掌握 Python，熟练使用 PyTorch、HuggingFace Transformers、DeepSpeed / Megatron 等主流训练工具，具备良好的代码实现与调试能力。 熟悉主流大模型架构（如 Qwen、LLaMA 等），对后训练全流程有深入理解，熟悉 SFT、LoRA、RLHF / DPO / GRPO 等任一环节，有相关项目或实习经历者优先。 具备强化学习与智能体相关基础知识，了解 ReAct、Reflexion、MCP、Function Call、RAG、Computer Use、Deep Research 等任一类方法，对 Agent 的规划、推理、工具调用有浓厚研究兴趣。 逻辑清晰，善于拆解复杂问题，自驱力强，能够快速学习新知识，具备良好的跨团队沟通与协作能力。 加分项： 在 ACL、EMNLP、NeurIPS、ICML、ICLR 等顶会发表过相关论文。 有大模型对齐（SFT / DPO / RLHF / GRPO）、Agent 项目或强化学习竞赛相关实践经验。 手动实现过 LangChain / LlamaIndex / AutoGen / Gymnasium 等 Agent 或 RL 开发框架。 对 vLLM / TensorRT-LLM 等推理优化工具有一定了解，有大模型分布式训练实践经验。",
+      "requirements": "教育背景：计算机科学、人工智能、自动化、数学或相关专业的海内外知名高校在读博士或优秀硕士研究生。 核心技能： ○ 具备扎实的大模型后训练（Post-Training）基础，熟悉 SFT、DPO、PPO、GRPO、RLVR 等主流训练方法及强化学习理论； ○ 对大模型智能体（Tool Use、Coding Agent、GUI Agent、Planning & Reasoning）有深入研究或实践经验； ○ 熟练掌握 PyTorch 及主流大模型分布式训练与推理框架（如 verl、OpenRLHF、TRL、vLLM、SGLang 等）。 科研与工程素养：在 NeurIPS、ICLR、ICML、ACL、CVPR 等国际顶会发表过相关论文者优先；具备良好的代码实现能力、实验分析洞察力与自驱力。 实习时间：可连续实习 6 个月以上",
       "publishedAt": "2026-12-24",
       "status": "招聘中",
       "source": "职先机（官方招聘页聚合）",
-      "sourceUrl": "https://jobs.ultraai.site/jobs/netease/80631",
-      "applyUrl": "https://hr.163.com/job-detail.html?id=80631",
-      "lastCheckedAt": "2026-12-26T16:59:47.164454+00:00"
+      "sourceUrl": "https://jobs.ultraai.site/jobs/alibaba_campus/internship%3A199911040007",
+      "applyUrl": "https://campus-talent.alibaba.com/campus/position/199911040007",
+      "lastCheckedAt": "2026-12-27T17:32:12.199212+00:00"
     },
     {
       "id": "7a2dd2010147f7075d10",
@@ -496,7 +496,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33915",
       "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33915",
-      "lastCheckedAt": "2026-12-26T16:59:47.212733+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:12.358581+00:00"
     },
     {
       "id": "bb790532fd0d3c74cdcb",
@@ -511,7 +511,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/baidu_campus/internship%3A93121d76-3b7b-427d-9bfc-e1940cb04a45",
       "applyUrl": "https://talent.baidu.com/jobs/detail/INTERN/93121d76-3b7b-427d-9bfc-e1940cb04a45",
-      "lastCheckedAt": "2026-12-26T16:59:47.231927+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:12.377258+00:00"
     },
     {
       "id": "3b8dc3f6ec1ec468b3ee",
@@ -526,7 +526,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33857",
       "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33857",
-      "lastCheckedAt": "2026-12-26T16:59:47.473611+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:09.682205+00:00"
     },
     {
       "id": "c2dcc2547a3e3b41196d",
@@ -541,7 +541,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7719741953870760197",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7719741953870760197/detail",
-      "lastCheckedAt": "2026-12-26T16:59:44.937637+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:08.699533+00:00"
     },
     {
       "id": "d8dbddda96b384c741c5",
@@ -556,7 +556,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7717266122991438085",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7717266122991438085/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.108585+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.139368+00:00"
     },
     {
       "id": "5faad6ec56c7dca4e921",
@@ -571,7 +571,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/kuaishou_trainee/33665",
       "applyUrl": "https://zhaopin.kuaishou.cn/recruit/e/#/official/trainee/job-info/33665",
-      "lastCheckedAt": "2026-12-26T16:59:48.043330+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.494723+00:00"
     },
     {
       "id": "3584a49b0fe5c1aa85b5",
@@ -586,7 +586,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7711614399706007861",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7711614399706007861/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.312411+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:10.556269+00:00"
     },
     {
       "id": "116c9770c291477586ce",
@@ -601,7 +601,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7709427746365753605",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7709427746365753605/detail",
-      "lastCheckedAt": "2026-12-26T16:59:49.020298+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.018216+00:00"
     },
     {
       "id": "4d0930cf0a89f8db4330",
@@ -616,7 +616,7 @@
       "source": "职先机（官方招聘页聚合）",
       "sourceUrl": "https://jobs.ultraai.site/jobs/bytedance_campus/7708646033999497477",
       "applyUrl": "https://jobs.bytedance.com/campus/position/7708646033999497477/detail",
-      "lastCheckedAt": "2026-12-26T16:59:48.934157+00:00"
+      "lastCheckedAt": "2026-12-27T17:32:11.009291+00:00"
     }
   ]
 }
