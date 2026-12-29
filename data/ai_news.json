@@ -1,20 +1,215 @@
 {
-  "generatedAt": "2026-12-28T21:43:39+00:00",
+  "generatedAt": "2026-12-29T19:15:46+00:00",
   "windowDays": 14,
-  "sourceErrors": [],
+  "sourceErrors": [
+    "Google DeepMind · ParseError"
+  ],
   "items": [
     {
-      "id": "blog:https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "title": "Dedicated cryptanalysis safeguards for Gemini",
-      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "source": "Google DeepMind",
-      "kind": "官方博客",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-27T14:50:31+00:00",
-      "summary": "",
-      "tldr": "Dedicated cryptanalysis safeguards for Gemini",
+      "id": "release:huggingface/trl:1.21.0",
+      "title": "trl · v1.21.0",
+      "url": "https://github.com/huggingface/trl/releases/tag/v1.21.0",
+      "source": "GitHub · huggingface/trl",
+      "kind": "开源发布",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-29T07:03:57+00:00",
+      "summary": "Features\n\n🌳 Tree attention at half the time and memory\n\nAsyncGRPO packs the samples that share a prefix into one tree. Attention now reads each sample's path through the tree once, instead of once per segment. The more often a tree forks, the more this saves: agent rollouts gain the most when the chat template drops earlier reasoning, because every turn then starts a new branch.\n\n| Attention, 16k-token row, B300 | Before this change | After |\n\n|---|---|---|\n\n| Agent rollout, 127 turns: forward + backward | 48.8 ms | 25.3 ms |\n\n| Agent rollout, 127 turns: peak memory | 22.8 GiB | 11.8 GiB |\n\nTrees that only share a prompt cost the same as before.\n\nBy @qgallouedec in https://github.com/huggingface/trl/pull/9230\n\n🔁 vLLM weight sync under checkpoint names\n\ntransformers 5 converts some checkpoints when it loads them: it renames modules and fuses or reshapes weights. TRL sent the weights to vLLM as transformers holds them, so models such as Gemma 3 failed at the first weight sync. The online trainers now send every weight under its checkpoint name and layout, in server, colocate and async modes.\n\nSend weights to vLLM under their checkpoint names and layout, by @albertvillanova in https://github.com/huggingface/trl/pull/8931\n\nDo the same in AsyncGRPO and AsyncDistillation by @albertvillanova in https://github.com/huggingface/trl/pull/9162\n\nSync only the LoRA adapter to a vLLM server started with --enable-lora --max-loras 2, instead of the merged weights. On Qwen3-8B, the trainer's peak reserved memory goes from 25.6 to 17.9 GiB, for a slower step (2.20 → 2.90 s). By @rycerzes in https://github.com/huggingface/trl/pull/6007\n\nGather one PEFT weight at a time under DeepSpeed ZeRO-3, instead of the full model on each rank, by @qgallouedec in https://github.com/huggingface/trl/pull/9192\n\nGather the weights of models sharded with DistributedConfig before the sync by @michaelbenayoun in https://github.com/huggingface/trl/pull/9131\n\nKeep colocated vLLM awake across the turns of a rollout with sleep mode, so the weights are loaded once per rollout, by @ingambe in https://github.com/huggingface/trl/pull/7429\n\nSync colocate weights through vLLM's reload hooks and send persistent buffers, by @qgallouedec; use the same sync path in server and colocate modes on recent vLLM versions, by @albertvillanova\n\nSkip PEFT's Hub check at every adapter sync (51 → 11 ms per save) by @qgallouedec in https://github.com/huggingface/trl/pull/8963\n\n🎓 Distillation with FSDP teachers\n\nTeachers are now prepared with FSDP in DistillationTrainer, GKD, GOLD and IW-OPD. Before, evaluation-mode preparation could leave them on CPU or with uninitialized weights. GKD, GOLD and IW-OPD also compute their divergences in float32 under mixed precision.\n\nPrepare distillation teachers with FSDP by @lewtun in https://github.com/huggingface/trl/pull/9140\n\nShard FSDP2 reference models layer by layer (DPO, KTO, GRPO, RLOO, SDFT, SDPO): the forward of a Qwen3-4B reference on 2 GPUs peaks at +1.83 GiB instead of +15.26 GiB, and every rank gets the checkpoint's weights. By @qgallouedec in https://github.com/huggingface/trl/pull/8684\n\nSupport multiple teachers with vision-language models by @qgallouedec in https://github.com/huggingface/trl/pull/8681\n\nLoad a teacher repeated under several IDs once: 42.1 → 23.2 GB with a Qwen3.5-9B teacher used for two domains. By @sergiopaniego in https://github.com/huggingface/trl/pull/9189\n\nPer-teacher beta in AsyncDistillationTrainer by @kashif in https://github.com/huggingface/trl/pull/9214\n\n⚡ Faster and leaner AsyncGRPO\n\nFit 128k-token rows of Qwen4 and Qwen3.8-Flash-Next, once transformers 5.28.0 is released: one Qwen4-35B-A3B indexed layer at 64k tokens peaks at 7.3 GiB instead of 44 GiB, by @albertvillanova\n\nFree the ~6 GB of GPU memory that tree packing kept reserved in every process on Qwen3.5, Qwen3.6, Qwen3.8, Qwen3-Next and Qwen4, by @albertvillanova\n\nGrade environment rewards concurrently, so a slow grader no longer stalls generation: 3.10 → 0.52 s for 48 rollouts, 8 at a time. Found by Unsloth. By @qgallouedec in https://github.com/huggingface/trl/pull/8802\n\nTrain the oldest policy version first, so fewer groups expire in the queue (10.9% → 0.3% dropped in a simulation), by @AmineDiro in https://github.com/huggingface/trl/pull/9041\n\nCut per-token Python objects and garbage collection stalls in the rollout worker, and log which limit holds generation back, by @AmineDiro\n\nLet the rollout processes exit on their own, instead of waiting 15 s at the end of every run, by @qgallouedec in https://github.com/huggingface/trl/pull/8989\n\nTree-pack Inkling 2 through transformers' named functions by @kashif in https://github.com/huggingface/trl/pull/8915\n\n🖼️ Any image layout in online training\n\nGRPO, RLOO and Distillation now run the processor on each micro-batch's own images, instead of slicing pixel_values with rules written per model family. Image layouts that had no rule, such as Gemma 3 with pan-and-scan, now train.\n\nPass chat_template_kwargs and tools to the chat template for vision datasets in SFT by @qgallouedec in https://github.com/huggingface/trl/pull/8711\n\n🧩 Tensor-parallel aware sampling\n\nUnder tensor parallelism, the ranks of a group hold one model between them. GRPO, RLOO and Distillation now seed and sample per data-parallel group, so these ranks generate the same completions, and no prompt is skipped or used twice.\n\nBy @k-dickinson in https://github.com/huggingface/trl/pull/8405\n\n> [!WARNING]\n\n> This covers generation with transformers. With use_vllm=True and tp_size > 1, the ranks of a tensor-parallel group can still get different completions, without an error (https://github.com/huggingface/trl/issues/9237). Until this is fixed, don't combine the two.\n\n💬 More chat templates\n\nAssistant-only loss: Mistral 7B v0.3 and Mixtral 8x22B, MiniCPM-V 4.7, MiniCPM5, Mistral Nemo, TinyLlama, by @albertvillanova\n\nTool calling: OLMo 3 Instruct, MiniCPM5, by @albertvillanova\n\nStore the updated LFM2.5 chat template by @albertvillanova in https://github.com/huggingface/trl/pull/9098\n\nOther\n\nSkip the reference adapter's copy while a LoRA adapter is still zero-initialized, and use the base model instead: 4.2% faster steps in DPO with LoRA (Qwen2.5-0.5B). By @qgallouedec in https://github.com/huggingface/trl/pull/8945\n\nLoad MXFP8 checkpoints dequantized, so they can be fine-tuned, by @albertvillanova in https://github.com/huggingface/trl/pull/9188\n\nSupport linear attention, Mamba and convolution layers in compute_flops_per_token by @qgallouedec in https://github.com/huggingface/trl/pull/8718\n\nLower the memory of the chunked loss kernels on Intel XPU by @jiqing-feng in https://github.com/huggingface/trl/pull/8574\n\nLog GRPO and RLOO conversations to the W&B completions table as JSON by @albertvillanova in https://github.com/huggingface/trl/pull/9066\n\nPush the TRL Docker images to the Hugging Face container registry, cr.hf.co, by @qgallouedec\n\nClearer errors: importing AsyncGRPO on transformers  = 5.27.0 by @qgallouedec in https://github.com/huggingface/trl/pull/8997\n\nKeep a single BOS token when tokenizing text already rendered with the chat template: such text got a second one with Llama 3, Gemma, Mistral and Cohere. Found by Unsloth. By @qgallouedec in https://github.com/huggingface/trl/pull/8993\n\nNormalize SDPO's dapo loss over the whole accumulated batch, as documented, by @albertvillanova in https://github.com/huggingface/trl/pull/8969\n\nRaise when vLLM would run a quantized engine that the weight sync can't load, in colocate mode by @qgallouedec and in server mode by @albertvillanova\n\nRaise when quantization_config is passed with an already-instantiated model in GRPO and RLOO by @albertvillanova in https://github.com/huggingface/trl/pull/8970\n\nRaise when AsyncGRPO score centering gets no sampler log-probabilities by @AmineDiro in https://github.com/huggingface/trl/pull/8980\n\nFixes\n\nSample the right prompts when GRPO or RLOO resumes in a later epoch by @qgallouedec in https://github.com/huggingface/trl/pull/8990\n\nDon't train the same groups twice when AsyncGRPO resumes by @AmineDiro in https://github.com/huggingface/trl/pull/8670\n\nZero the advantages when all rewards of a group are tied, instead of amplifying rounding errors, with normalize_then_sum by @qgallouedec and sum_then_normalize by @ChangJX521\n\nKeep packed samples isolated in AsyncDistillation by @kashif in https://github.com/huggingface/trl/pull/9004\n\nAvoid NaN gradients with SDPA on Blackwell GPUs for models with a head dim of 256, in GRPO, RLOO and Distillation, by @albertvillanova in https://github.com/huggingface/trl/pull/8917\n\nEvaluate each split of a dict once in SFT and Reward: with packing, the second pass lost the boundaries between sequences. By @qgallouedec in https://github.com/huggingface/trl/pull/8889\n\nKeep the generation prompt out of the assistant-only loss for SmolLM3, LFM2.5 and LFM3, by @albertvillanova\n\nOnline training on images: MiniCPM-V, Inkling, LFM2-VL tool calls and environments with images of different sizes, by @albertvillanova; micro-batches with no image by @qgallouedec; plain string content in RLOO by @YeonwooSung\n\nPrompts of different lengths: pad tokens kept in Gemma 4 prompts and crashes on Gemma 3 with transformers < 5.3, by @albertvillanova; Gemma 3 token_type_ids shifted by one token by @shanmukha-here\n\nMistral 3: crashes with streaming datasets in DPO and KTO, and at the first tool call with environments in GRPO and Distillation, by @albertvillanova\n\nReset the vLLM encoder cache after a weight sync by @rmaguado in https://github.com/huggingface/trl/pull/7200\n\nAsyncGRPO: keep the adapter name loaded during a sync at max_staleness=0 by @sergiopaniego; fix the crash when attn_implementation is set in model_init_kwargs by @AmineDiro; accept MiniCPM-V 4.7 and LFM2-VL and stop cleanly when a rollout loop fails, by @albertvillanova; support vLLM servers without an OpenAPI schema by @qgallouedec\n\nKeep the eval dataset name in the metrics when eval_dataset is a dict by @AgrawalSujay2006 in https://github.com/huggingface/trl/pull/8819\n\nClone the chat template onto the tokenizer of a VLM's processor in SFT, and don't touch the missing lm_head of reward models, by @qgallouedec\n\nCompute the loss in Online DPO evaluation, before the trainer's removal, by @behroozazarkhalili in https://github.com/huggingface/trl/pull/6950\n\nExamples\n\nSelf-play on Kuhn poker and tic-tac-toe with AsyncGRPO by @sergiopaniego in https://github.com/huggingface/trl/pull/8713\n\nSwarm metrics in the S3 AsyncGRPO example by @kashif in https://github.com/huggingface/trl/pull/8780\n\nDocumentation\n\nDocument the metrics logged by CPO, ORPO, AsyncDistillation, GOLD, SDPO, SDFT, IW-OPD and GMPO, by @albertvillanova\n\nAdd MiniMax-M1's CISPO loss to the paper index and update its warmup_ratio examples, by @albertvillanova\n\nLink to the Jobs guide from the TRL training skill by @davanstrien in https://github.com/huggingface/trl/pull/9039\n\nTiny models, by @albertvillanova: new tiny MiniCPM-V 4.7, MiniCPM5, Mistral Nemo, LFM3 and TinyLlama; configs aligned with their references; scripts and dtype checks\n\nTests that run what users run: every tiny model in the test lists of the trainers, chat templates and utilities by @qgallouedec; GRPO with tools on Laguna and Qwen3-Coder-Next, VLM training on GLM-5.3-Flash, multi-GPU training of Laguna, prompts of different lengths, merged LoRA weights in vLLM, and the W&B tests, by @albertvillanova\n\nOther: faster runs, the pytest 9.2 cap and test cleanups, by @qgallouedec; chat template checks, the AsyncGRPO parity test, warning filters, and test and job fixes, by @albertvillanova; plus dependency bumps by @dependabot[bot]\n\nNew Contributors\n\n@k-dickinson made their first contribution in https://github.com/huggingface/trl/pull/8405\n\n@rmaguado made their first contribution in https://github.com/huggingface/trl/pull/7200\n\n@shanmukha-here made their first contribution in https://github.com/huggingface/trl/pull/9120\n\n@AgrawalSujay2006 made their first contribution in https://github.com/huggingface/trl/pull/8819\n\n@Smartkamel made their first contribution in https://github.com/huggingface/trl/pull/9136\n\n@ChangJX521 made their first contribution in https://github.com/huggingface/trl/pull/9199\n\nFull Changelog: https://github.com/huggingface/trl/compare/v1.20.0...v1.21.0",
+      "tldr": "加入 AsyncGRPO 树状打包，并更新采样引擎兼容性与 FLOPs 统计。",
       "tags": [
+        "AsyncGRPO",
+        "Tool Calling",
+        "GRPO",
+        "奖励模型"
+      ]
+    },
+    {
+      "id": "paper:2612.45343",
+      "title": "Constant Share: Compute-Optimal Recursive Self-Improvement",
+      "url": "https://arxiv.org/abs/2612.45343",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "RSI",
+      "publishedAt": "2026-12-28T18:43:47+00:00",
+      "summary": "Self-improving AI systems rewrite their own prompts, code and agents, yet there is no principled answer to when to stop improving and start deployment. Both draw on one total budget of model calls. Across hundreds of logged runs of prompt optimizers, GEPA and HyperAgents, running self-improvement to completion (the full-run baseline) can yield fewer correct answers than the no-improvement baseline. Many loops stop when progress stalls, yet stalled runs gain as much in the next round as runs that just improved. We prove that if versions, the initial one included, arrive in random order, waiting for improvements cannot beat the best fixed number of candidates (proposed rewrites). The best share of calls for improvement is set by the elasticity of accuracy (its percentage gain per 1\\% more checks). Given only a range of elasticities, no rule that sees only its own run beats one constant share in the worst case, even if it sees the exact accuracy at every step. Our \\emph{constant-share rule} stops improving once 4\\% of all calls are spent, without observing scores. With its share set on separate runs and all calls priced alike, its average number of correct answers stays within 1\\% of that of the best single share in hindsight at all six total budgets tested, and it beats the no-improvement and full-run baselines and stall-based rules, and both baselines again on new models with longer runs.",
+      "tldr": "Self-improving AI systems rewrite their own prompts, code and agents, yet there is no principled answer to when to stop improving and start deploymen…",
+      "tags": [
+        "RSI"
+      ]
+    },
+    {
+      "id": "paper:2612.45300",
+      "title": "FastRSI Technical Report: Fast, Non-Intrusive Recursive Self-Improvement on Production Inference Engines",
+      "url": "https://arxiv.org/abs/2612.45300",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "RSI",
+      "publishedAt": "2026-12-28T18:20:44+00:00",
+      "summary": "Testing a local edit to a scheduler, memory pool, or GPU kernel on a serving engine costs minutes of cold restarts as workers reload unchanged weights and recapture CUDA graphs. Without a queueing model, coding agents waste GPU trials, while serial host work leaves GPUs underutilized; live patching risks stale graph replay, and replacing the engine breaks upstream compatibility. We present FastRSI, a removable closed-loop optimization system for unmodified production inference engines behind a five-method adapter without forks. First, its runtime replaces an engine generation (scheduler, memory pools, and captured graphs) rather than the worker process: native constructors over resident workers, communicators, and weights (R2) rebuild generations in 4.4-8.8 s on SGLang stress suites and 13.6-30.2 s on a 511 GB MoE, while incompatible edits use worker-group replacement (R3) with pre-CUDA staging and weight-vault reuse. Second, RevaFX, FastRSI's internal performance model, replays the engine's unmodified Python scheduler on a virtual clock, pairing FX capacity checks with candidate ranking without throughput vetoes. Third, fresh upstream processes certify promoted artifacts with zero FastRSI dependencies (R4). Evaluated with DeepSeek-V4.1-Flash on SGLang and SGLang-Diffusion across RTX PRO 5000, H20, and H800 clusters (plus SGLang/vLLM R2/R3 suites), FastRSI reaches 2.26x the trial rate of serial cold restarts in an 8-candidate replay and lifts certified online throughput by 11.7%-42.9% over cold-restart search across five standard-checkpoint ablations (+6.6% online and +47.7% obs/h on a 4 h, 511 GB MoE run). Promoted artifacts deliver 1.59-3.89x online LLM speedups (up to 5.30x Batch-128) and 1.46x faster Wan2.2 generation with exact RGB frames, beating external baselines by +20.8%-119.4% online in three matched groups and matching within +0.7% (-37.2% TPOT) in the fourth.",
+      "tldr": "Testing a local edit to a scheduler, memory pool, or GPU kernel on a serving engine costs minutes of cold restarts as workers reload unchanged weight…",
+      "tags": [
+        "RSI",
+        "推理服务"
+      ]
+    },
+    {
+      "id": "paper:2612.45137",
+      "title": "Thrashing in the KV Cache: Load Control for Multi-Agent LLM Serving",
+      "url": "https://arxiv.org/abs/2612.45137",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-28T16:50:47+00:00",
+      "summary": "Within a year, agentic traffic has grown from a minority to most of the tokens served on large language model (LLM) platforms. A client handles each user request by sending several calls to an LLM. Together, these calls form a multi-agent task. A planner call divides the work among parallel worker calls, and a final call combines their outputs. The serving engine, vLLM, stores each call's attention keys and values in GPU memory. These form the key-value (KV) cache. When the KV cache runs out, vLLM preempts a running call and frees its KV cache. vLLM must later recompute the discarded cache, which delays final calls. To address this, prior work modifies the serving engine to reorder calls by priority, but this does not reduce the memory that tasks in flight need. Other work bounds how many agents run at once (admission). However, we found no study comparing per-call priority and admission on multi-agent tasks, whose final call must wait for all worker calls. Our key insight is that where a task waits matters under KV-cache pressure. A task in flight holds KV cache and needs even more for its final call, while one waiting at the client holds none. In this paper, we compare four knobs on unmodified vLLM, including both remedies. We also introduce Cardea, which caps the number of tasks in flight based on the KV cache size and each task's KV footprint, the cache space the task needs. Under bursty arrivals with 2 GiB of KV cache, we compare Cardea with first-come, first-served (FCFS) scheduling. Cardea raises the share of tasks meeting all latency targets by an average of 20.5 percentage points across eight workload seeds. Cardea cuts vLLM's preemptions by 97%, so a task in flight spends up to 39% less time inside vLLM. We will release the code for Cardea and our load generator.",
+      "tldr": "Within a year, agentic traffic has grown from a minority to most of the tokens served on large language model (LLM) platforms.",
+      "tags": [
+        "KV-Cache",
+        "推理服务",
         "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.45125",
+      "title": "SpliceServe: Making Position-Independent KV Caching Pay Off for Concurrent Reasoning",
+      "url": "https://arxiv.org/abs/2612.45125",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-28T16:39:53+00:00",
+      "summary": "Retrieved documents recur across reasoning requests in changing combinations and orders, so a prefix cache misses most reuse. Under concurrent long reasoning, batching amortizes decoding but not repeated prefill, which often dominates GPU time. Position-independent caching (PIC) reuses each document's key--value (KV) cache anywhere, recomputing selected tokens to repair cross-document attention. Yet tested PIC servers target short-output latency and can stall concurrent decoding for over a second. We present SpliceServe, a PIC serving system that turns saved prefill into higher throughput while keeping decoding responsive. Rather than splitting repairs into token chunks that re-read weights, it slices them into layer groups interleaved with decode steps. Single-GPU replicas share host-memory KV caches so each document is precomputed once per node. From one model--GPU timing profile, its controller weighs repair cost against prefill savings to choose PIC or prefix caching and adapts recomputation to live load. With precomputed caches across five reasoning models (8B--235B) on NVIDIA H20 GPUs, SpliceServe delivers 1.60--3.00$\\times$ the throughput of SGLang's host-memory prefix cache on dense models and 1.19--1.43$\\times$ on mixture-of-experts models. Across 17 model--workload settings, the 90th percentile of each request's longest decode pause remains 0.109--0.223 s, while an existing training-free rule keeps answer quality comparable to full prefill. On three-paper QA, shrinking SGLang's warm-cache prefill chunks toward comparable pauses widens the five-model throughput lead from 1.29--2.58$\\times$ to 1.33--2.83$\\times$.",
+      "tldr": "Retrieved documents recur across reasoning requests in changing combinations and orders, so a prefix cache misses most reuse.",
+      "tags": [
+        "KV-Cache"
+      ]
+    },
+    {
+      "id": "paper:2612.45062",
+      "title": "ReAscent: Recursive Self-Improvement Beyond Reinforcement Learning Plateaus",
+      "url": "https://arxiv.org/abs/2612.45062",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "RSI",
+      "publishedAt": "2026-12-28T15:59:24+00:00",
+      "summary": "Recursive self-improvement (RSI) methods based on iterative weight updates typically construct training signals from the previous generation's problem-solving experience and rely primarily on reinforcement learning (RL) to update the language model's weights. During RL, however, gradient interference across problems causes the model to forget some solutions as it learns others. Performance plateaus when forgetting offsets the gains from learning new solutions. We introduce ReAscent, an RSI method that uses distillation to reduce forgetting during subsequent RL. In each round, we initialize the student with the weights of the original model. Through on-policy distillation (OPD), the student inherits its predecessor's strategies and closely matches its performance while returning to a learning state in which the acquisition rate exceeds the forgetting rate. The student then explores new solutions independently using Group Relative Policy Optimization (GRPO) and becomes the teacher for the next round. Experiments on mathematical reasoning, code generation, and question answering show that ReAscent surpasses the performance plateau of a single RL run and yields further gains over multiple rounds without additional training data or a larger model.",
+      "tldr": "Recursive self-improvement (RSI) methods based on iterative weight updates typically construct training signals from the previous generation's proble…",
+      "tags": [
+        "RSI"
+      ]
+    },
+    {
+      "id": "paper:2612.44975",
+      "title": "Aligning LLMs with Human Response Distributions via Energy Score Post-Training",
+      "url": "https://arxiv.org/abs/2612.44975",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-28T15:02:17+00:00",
+      "summary": "Large language models (LLMs) are increasingly used as synthetic stand-ins for human populations in market research, survey simulation, and social experiments. However, these LLM-based digital twins cannot reproduce the variation seen in human responses when the same prompt is repeated; instead their responses are concentrated on a few answers. We propose Energy Score POst-Training (ESPOT) to fine-tune LLMs to match the distribution of human responses to open-ended questions. The energy score balances the fidelity to human responses with diversity of responses so that LLM responses don't collapse into a narrow range. Moreover, the energy score uses only human reviews and LLM-generated samples and requires neither density estimation nor a separately trained reward model. By aligning subsets of responses (e.g. rating vs review) separately, ESPOT allows plentiful incomplete records to be used together with scarce complete responses to fine-tune the LLM response. To demonstrate its effectiveness, we test ESPOT on the Goodreads book reviews dataset. Relative to supervised fine-tuning, ESPOT reduces the energy score between the distributions of LLM and human reviews by 11.2\\% when training and evaluation use the same text encoder and by 7.7--8.4\\% when they use different encoders. Additionally, when ratings are abundant but written reviews are scarce, using supervised fine-tuning alone on both the incomplete and complete data sets can push the LLM review distribution further from human review distribution, whereas ESPOT continues to improve alignment. ESPOT also reduces discrepancies in review length and sentiment by 5.1\\% and 6.5\\%, respectively, even though neither of these metrics are directly targeted while training. These results show that ESPOT training improves the faithfulness of a LLM digital twin to human responses.",
+      "tldr": "Large language models (LLMs) are increasingly used as synthetic stand-ins for human populations in market research, survey simulation, and social exp…",
+      "tags": [
+        "后训练",
+        "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.44916",
+      "title": "Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents",
+      "url": "https://arxiv.org/abs/2612.44916",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-28T14:28:35+00:00",
+      "summary": "The context of a large language model (LLM) agent grows with every tool response. A serving system can free memory by removing the responses the agent has acted on from the key-value (KV) cache. The cache entries of the agent's own messages stay, and they still depend on what was removed. We introduce a method that replays single LLM calls with different cache contents and measures how the agent's next action changes, and apply it to three open-weight LLMs on a coding and a search benchmark. Removing up to 81.4% of the context from the cache changes the agent's next action at least 83.7% less than removing all earlier messages and responses. When the cache is later evicted, recomputing it from only the remaining context gives the first token up to 12.7 times sooner than recomputing it from the full context. Compared with the full recomputation, the cheaper one changes the agent's next action at least 84.9% less than removing all earlier messages and responses. These results suggest that a serving system can remove these tool responses from the cache, keep the agent's messages, and recompute an evicted cache from the remaining context. We propose the method as a protocol that future work on cache management for LLM agents can use to free GPU memory safely.",
+      "tldr": "The context of a large language model (LLM) agent grows with every tool response.",
+      "tags": [
+        "KV-Cache",
+        "Agent",
+        "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.44913",
+      "title": "KV-Kashin: Codebook-Free Two-Bit KV-Cache Compression",
+      "url": "https://arxiv.org/abs/2612.44913",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-28T14:27:55+00:00",
+      "summary": "Most two-bit KV-cache key quantizers either choose rotations under a white-noise assumption, which degrades sharply on hard two-bit retrieval, or rely on vector-quantization codebooks that add decode-time table lookups. We introduce KV-Kashin, a decode-lookup-free two-bit key quantizer that represents each key as two sign vectors plus packed scalar gains in fixed randomized-DCT bases (2.125 bits/element at head dimension d=128, extending to 3-4 bits). It combines a query-weighted sign-refinement encoder, which sharply improves over greedy encoding, with a closed-form per-head transform update fitted to the quantizer's measured attention-weighted error. In our packed SGLang server on one H200 GPU, KV-Kashin expands KV capacity by 6.9x over BF16, achieving up to 1.3x end-to-end throughput and over 1.35x (up to 2.26x) steady-state decode speedup on cold max-batch workloads (~1.5x faster decode than NOVA-KV). Paired with two-bit values, it achieves the lowest 32K WikiText-2 perplexity among two-bit methods, leads every transform baseline on 32K RULER-13 by over 7 points, and matches codebook-based NOVA-KV (90.8% vs. 90.1%).",
+      "tldr": "研究怎样压缩或淘汰推理缓存，减少长上下文的显存开销。",
+      "tags": [
+        "缓存压缩",
+        "KV-Cache"
+      ]
+    },
+    {
+      "id": "paper:2612.44628",
+      "title": "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents",
+      "url": "https://arxiv.org/abs/2612.44628",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-28T10:45:10+00:00",
+      "summary": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop interactions. While online reinforcement learning (RL) has shown promise in improving RUAs, low learning efficiency and limited generalization remain key challenges. Under binary terminal rewards, group relative policy optimization (GRPO) suffers from two sources of inefficiency: all-success rollout groups waste computational resources on already-mastered layouts, while all-failure groups provide no learning signal, causing exploration to stall on challenging tasks. In this work, we systematically explore practical strategies to address these challenges and establish GoodRUA, a strong and efficient baseline for RUA post-training. Specifically, we dynamically allocate rollout budgets toward layouts that are likely to yield informative learning signals. To address the exploration cold-start problem on challenging tasks, we employ corrective on-policy distillation, in which a teacher provides corrections at intermediate states of unsuccessful student-generated trajectories to bootstrap autonomous exploration. We further incorporate group-consistent visual augmentation to improve generalization. Compared with Fast-RUA under the same model initialization and number of RL updates, GoodRUA increases the proportion of informative rollout groups from 17.9% to 51.0%, achieving a 3.37$\\times$ speedup in rollout collection and a 2.42$\\times$ speedup in overall online training. Meanwhile, GoodRUA achieves success rates of 98.50%, 88.12%, and 86.79% on LIBERO, LIBERO-PRO, and LIBERO-Plus, outperforming Fast-RUA by 6.50, 3.75, and 2.86 percentage points, respectively, while reaching 92% on LIBERO 5.0$\\times$ faster. We hope that GoodRUA and our empirical findings will provide a strong foundation for future research on robot-use agents.",
+      "tldr": "Robot-use agents (RUAs) leverage the reasoning and coding capabilities of vision-language models to perform robotic manipulation through closed-loop…",
+      "tags": [
+        "后训练"
+      ]
+    },
+    {
+      "id": "paper:2612.44512",
+      "title": "QUESO: Storage-Assisted Quantization Error Compensation for On-Device LLM Inference",
+      "url": "https://arxiv.org/abs/2612.44512",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "模型与工程",
+      "publishedAt": "2026-12-28T08:56:12+00:00",
+      "summary": "On-device large language model (LLM) inference enables low-latency and privacy-preserving computation but faces challenges from limited memory capacity and bandwidth. While quantization can fit a model into limited memory, it degrades accuracy at low bit widths. To recover the loss, existing compensation methods keep residuals alongside the quantized weights or fetch them from the host memory of a discrete-GPU system during single-token decoding, but neither suits an edge device with scarce, unified memory. Yet the same device has what these methods leave unused: a storage tier, and slack to read from it whenever multi-token processing, as in speculative decoding and diffusion LLMs, makes decoding less memory-bound. We therefore propose QUESO, the first system to leverage storage devices to compensate for quantization errors: it keeps residuals in storage and prefetches them within the available slack. Specifically, QUESO integrates low-precision residual quantization, adaptive precision selection, and an optimized GPU GEMM kernel. Overall, QUESO recovers much of the accuracy lost to low-bit quantization at minimal throughput cost, about 5% on average under speculative decoding and almost none under block diffusion.",
+      "tldr": "On-device large language model (LLM) inference enables low-latency and privacy-preserving computation but faces challenges from limited memory capaci…",
+      "tags": [
+        "量化",
+        "大模型"
+      ]
+    },
+    {
+      "id": "paper:2612.44403",
+      "title": "ACA: Adaptive Action Chunking for Efficient Vision-Language-Action Asynchronous Inference",
+      "url": "https://arxiv.org/abs/2612.44403",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-28T07:31:57+00:00",
+      "summary": "In real-time vision-language-action (VLA) execution, adaptive action chunking determines not only how long the robot executes without new feedback, but also the time window available to hide the latency of the next asynchronous inference. Given the selected chunk length, the inference start time must be carefully scheduled: starting too early leads to stale observations and premature results that remain buffered until handover, whereas starting too late risks delaying the next prediction and stalling robot execution. We present ACA, a training-free framework for Adaptive Action Chunking for VLA Asynchronous Inference that addresses these two sequentially dependent decisions. ACA first extracts action-level tail activity from intermediate states of a single flow matching denoising trajectory and selects the longest execution prefix within a cumulative risk budget. With the execution boundary fixed, it then minimizes an asymmetric empirical timing cost over recent latency samples to balance late-arrival waiting against early-result buffering. At handover, ACA aligns the new prediction with executed actions while preserving the pretrained policy and its decoder. In simulation, ACA achieves $1.30$--$1.57\\times$ end-to-end speedups while maintaining comparable success rates. In real-world experiments, ACA improves average success by 6 percentage points and achieves a $1.66\\times$ end-to-end speedup over $π_{0.5}$.",
+      "tldr": "In real-time vision-language-action (VLA) execution, adaptive action chunking determines not only how long the robot executes without new feedback, b…",
+      "tags": [
+        "VLA"
+      ]
+    },
+    {
+      "id": "paper:2612.44319",
+      "title": "Depth-Only Adaptation of a Pretrained Vision-Language-Action Model via Paired RGB-Depth Images",
+      "url": "https://arxiv.org/abs/2612.44319",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "多模态与具身",
+      "publishedAt": "2026-12-28T06:22:04+00:00",
+      "summary": "Can a robot policy trained on color images perform the same tasks using depth images alone? We use paired color (RGB) and depth images to adapt the visual encoder of $π_{0.5}$, a vision-language-action model already trained on the LIBERO tasks. For each patch of a depth image, the new encoder learns to reproduce the feature vector that the original encoder assigns to the corresponding color patch. This training uses no action labels and leaves the language and action components unchanged. In 2,000 matched simulation trials, the success rates are 96.3% for depth alone and 96.2% for RGB. With image pairs from one demonstration per task, success averages 95.1% across five demonstration subsets. On LIBERO-Plus, changing the camera viewpoint produces the largest gap: the depth policy trails RGB by 8.3 percentage points. Under strong synthetic depth noise, adding noise during training raises success from 38.0% to 78.1%.",
+      "tldr": "Can a robot policy trained on color images perform the same tasks using depth images alone?",
+      "tags": [
+        "VLA"
+      ]
+    },
+    {
+      "id": "paper:2612.44306",
+      "title": "SwitchPoint: Learning When an Autonomous Post-Training Agent Should Change Strategy",
+      "url": "https://arxiv.org/abs/2612.44306",
+      "source": "arXiv",
+      "kind": "研究论文",
+      "category": "后训练与强化学习",
+      "publishedAt": "2026-12-28T06:05:22+00:00",
+      "summary": "Language-model agents can now run post-training pipelines end to end, yet they rarely abandon a failing or plateaued strategy. Across 1,338 PostTrainBench trajectories, only 2.1% of consecutive training runs change algorithm, data source, or stage, even when a single mid-run switch recovers double-digit accuracy. We introduce SwitchPoint, a counterfactual branching protocol that turns mid training strategy switching into a supervised decision problem. From an intermediate checkpoint reached by a prior training history, SwitchPoint executes four equal-budget actions (continue, switch to rejection-sampling fine-tuning, switch to GRPO, or switch data source), scores every branch on a disjoint evaluation split, and tests whether the winning action exceeds repeat-seed variance. On Qwen3-0.6B-Base and GSM8K across 8 decision states and 36 branches (32 primary branches and 4 repeat-seed controls), three distinct actions win depending on state, 6 of 8 states are decisive above repeat noise ($σ= 0.018$), and switching adds up to +44.3 accuracy points over continuing. Under equal-weight leave-one-out cross-validation, per-action gradient-boosted trees trained on 14 state features reach 0.038 mean decision regret (79.3% of oracle switching value, a 71% regret reduction over always continuing). Zero-shot Nemotron-3-Ultra-550B reaches 0.057 regret, and worsens to 0.084 when raw outcomes from other states are placed in its prompt.",
+      "tldr": "Language-model agents can now run post-training pipelines end to end, yet they rarely abandon a failing or plateaued strategy.",
+      "tags": [
+        "后训练"
       ]
     },
     {
@@ -32,192 +227,6 @@
       ]
     },
     {
-      "id": "paper:2612.41292",
-      "title": "Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents",
-      "url": "https://arxiv.org/abs/2612.41292",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-24T17:27:04+00:00",
-      "summary": "Recursive self-improvement lets artificial intelligence agents rewrite their own programs and the procedures that generate those rewrites. In clinical decision-making, however, an edit that corrects one decision can break others, and a rising target score cannot reveal whether the editing procedure has improved or patches have merely accumulated. Here we present ClinEvolve, in which a sandboxed meta-agent repairs executable clinical decision programs from observed failures and rewrites its own repair program, accepting each change only if it passes prespecified safety gates on held-out patients. Across 2,400 patients with acute abdominal conditions, ClinEvolve reduced treatment-guideline errors from 32.6% to 23.3%, with the proportion of patients given newly incorrect decisions (10.1%) close to the rerun variability of an unchanged agent (9.7%). Removing the safety gates and version archive yielded larger target gains but nearly doubled this proportion. After every evolved task program was deleted, the self-modified repairer still reduced treatment-guideline errors in a fresh agent by 10.5 percentage points, compared with 7.3 for the original repairer, and retained its advantage on a different model backbone. A repairer that improved itself using feedback from 64 patients also outperformed the original on diseases withheld from evolution. Lineage-guided search, which selects versions by their descendants' gains rather than their own scores, outperformed greedy search, and both repairers improved task success in an independent electronic health record environment. Clinical self-improvement should therefore be judged by what each edit breaks and whether the editing process itself improves, not by target-score gains alone.",
-      "tldr": "Recursive self-improvement lets artificial intelligence agents rewrite their own programs and the procedures that generate those rewrites.",
-      "tags": [
-        "RSI",
-        "Agent"
-      ]
-    },
-    {
-      "id": "paper:2612.41241",
-      "title": "DuetQ: Jointly Optimizing Codebooks and Assignments for Low-Bit Post-Training Quantization",
-      "url": "https://arxiv.org/abs/2612.41241",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-24T16:45:16+00:00",
-      "summary": "Post-training quantization (PTQ) substantially reduces the deployment costs of large language models (LLMs), yet preserving model quality remains challenging at extremely low bit widths. In this paper, we propose DuetQ, an efficient optimization framework that jointly optimizes the codebooks and assignments for PTQ. The key idea is to decouple continuous layer-wise reconstruction loss from discrete quantization by an equivalent reformulation. Importantly, the resulting quantization subproblems admit exact solutions for both affine quantizers and nonuniform scalar codebooks. We establish the convergence of the DuetQ method for PTQ. Moreover, we establish an asymptotic R-linear rate of the sequence generated by DuetQ, which justifies its efficiency for PTQ from the theoretical perspective. Extensive experiments across three LLMs with model parameters from 1B to 14B demonstrate that DuetQ consistently outperforms competing PTQ baselines in both perplexity and average zero-shot task accuracy. We also extend DuetQ to diffusion transformers, achieving superior fidelity to full-precision image generations under 4-bit weight quantization. We release quantized checkpoints for Mistral-7B and PixArt-$Σ$ at https://huggingface.co/Pi-y.",
-      "tldr": "Post-training quantization (PTQ) substantially reduces the deployment costs of large language models (LLMs), yet preserving model quality remains cha…",
-      "tags": [
-        "后训练",
-        "量化"
-      ]
-    },
-    {
-      "id": "paper:2612.41143",
-      "title": "Good Readers Can Be Poor Writers: KV Cache Reuse in Looped Language Models",
-      "url": "https://arxiv.org/abs/2612.41143",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-24T15:39:52+00:00",
-      "summary": "A looped Transformer reuses its layers across $R$ passes per token, writing new keys and values (KV) each pass. As each pass reads earlier KV and forwards its hidden state, even a discarded pass reshapes later writes, coupling how well a policy reads a cache with the cache it builds. Separating roles on frozen Ouro and ARLoop shows strong readers can be poor writers: on Ouro-1.4B (1,280 MMLU-Pro items), half-KV policy 1133 leads 1222 by 4.4 points on Ouro's cache yet trails by 8.0 when each builds its own; on ARLoop, pairing one policy's writes with another's reads beats both, and changes propagate through unread passes into generation and dialogue. Tracing read dependencies gives exact prefill critical paths (linear in prompt length with lookahead), copying bounds, and $2R-3$ prefix classes for $2^R-R-1$ two-slot policies. In vLLM, class-keyed prefixes prevent silent corruption and halve 8K serving time on 8-token replies ($1.04\\times$ at 256), while read-only terminal reuse (RTR-RO) shares one trained-depth prefix across depths ($2.97\\times$ faster prefill; 72 to 24 GiB at 12 passes) and shows when extra passes beat native depth. The code is available at https://github.com/ElementQi/looped-kv.",
-      "tldr": "A looped Transformer reuses its layers across $R$ passes per token, writing new keys and values (KV) each pass.",
-      "tags": [
-        "KV-Cache"
-      ]
-    },
-    {
-      "id": "paper:2612.41054",
-      "title": "DualGate: Early Stopping for Reasoning Language Models via Selective KV Cache Probing",
-      "url": "https://arxiv.org/abs/2612.41054",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-24T14:30:06+00:00",
-      "summary": "Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctness, and generating trial answers to check whether to stop adds decoding overhead and complicates state restoration in hybrid recurrent architectures. We present \\textbf{DualGate}, an adaptive early-stopping framework that separates redundancy detection from correctness prediction through selective key-value (KV) cache probing. The first gate monitors representation drift, relative KV norm, and page-level cache similarity for sustained signs of redundancy; only then does the second gate activate a learned, read-only probe that queries the KV cache of full-attention layers to predict whether stopping would yield a correct answer. DualGate ends reasoning only when both gates agree, avoiding trial decoding and state rollback. In offline replay on Qwen3.5-9B (using checkpoints subsampled by completed trace length), the three-probe ensemble saves 72.1\\%, 43.1\\%, and 13.8\\% of total tokens on GSM8K, MATH-500, and AIME, with paired 95\\% accuracy-delta lower bounds exceeding $-1$ percentage point on each benchmark. In a separate live test on 16 paired problems at a 2K cap, DualGate yields a $1.59\\times$ speedup.",
-      "tldr": "Reasoning language models often continue thinking after their answers have stabilized, yet convergence does not guarantee correctness, and generating…",
-      "tags": [
-        "KV-Cache"
-      ]
-    },
-    {
-      "id": "paper:2612.41035",
-      "title": "WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2612.41035",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-24T14:15:06+00:00",
-      "summary": "In Weight Space Programming, a large language model writes a program that computes a weight update. To assess the potential of this approach for efficient and stable robot learning, we test how well edits transfer across tasks and which skills the robot retains. We study a program that edits one visual projection in a vision-language-action policy. It uses the projection's original output on a clean image as the target for a perturbed image of the same state. Our experiments with SmolVLA and X-VLA on LIBERO and Meta-World distinguish reuse of the editing rule from reuse of the update itself. Under camera rotation, SmolVLA succeeds in 59.6% of trials before editing and 58.0% with an update from other tasks. Running the same program on each task's images raises success to 77.7%. With one joint edit per visual change, success rises in seven of eight settings on tasks that supply no calibration images. In three of those seven, success falls on clean images. Under blur, however, one X-VLA edit restores 21 of 32 lost successes and retains all 32 successes on clean images. A shared update can thus reduce the need for task-specific observations, but its value depends on which skills the robot retains.",
-      "tldr": "In Weight Space Programming, a large language model writes a program that computes a weight update.",
-      "tags": [
-        "VLA"
-      ]
-    },
-    {
-      "id": "paper:2612.40958",
-      "title": "CoLES: A Continual Learning Evaluation Suite for Forgetting and Plasticity in LLM Post-Training",
-      "url": "https://arxiv.org/abs/2612.40958",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-24T13:17:20+00:00",
-      "summary": "Large language models (LLMs) must continually acquire new capabilities during post-training without eroding prior ones. However, current continual learning benchmarks often rely on limited training data and narrow task formulations, leaving the post-training dynamics of complex capabilities poorly understood. To bridge this gap, we introduce \\textbf{CoLES}, a continual learning evaluation suite spanning six heterogeneous tasks with 520K curated training examples. Building on CoLES, we investigate forgetting and plasticity across four LLMs, evaluating both classical continual learning methods and modern post-training paradigms. Our experiments yield four main findings: (i) shared LoRA learns less and forgets more than full fine-tuning; (ii) sequential full fine-tuning can yield positive backward transfer and outperform joint training by 1.31 points on Qwen3-4B; (iii) \\emph{format hijacking} can mask retained capabilities, causing apparent forgetting without knowledge loss; and (iv) our proposed update-free, length-normalized gradient-based metric for task-specific plasticity exhibits an overall negative correlation with task performance.",
-      "tldr": "Large language models (LLMs) must continually acquire new capabilities during post-training without eroding prior ones.",
-      "tags": [
-        "后训练",
-        "大模型"
-      ]
-    },
-    {
-      "id": "paper:2612.40834",
-      "title": "WorldPACE: Physically Aligned Post-Training for Reliable World Modeling",
-      "url": "https://arxiv.org/abs/2612.40834",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-24T11:44:31+00:00",
-      "summary": "World models are rapidly emerging as a foundation for embodied intelligence, enabling candidate robot behaviors to be simulated and evaluated. However, perceptually realistic prediction do not guarantee physically fidelity: current models frequently hallucinate contact dynamics, object state transitions, and task execution boundaries. Existing methods provide limited supervision of how real dynamics evolve and insufficiently constrain physical consistency. Therefore, we present WorldPACE, a post-training framework for reliable world models to align future prediction with consistent and physically feasible dynamics. Specifically, to ensure effective enhancement on physical consistency, WorldPACE perform value-guided calibration, which steers a frozen policy toward different interactions to calibrate corresponding physical outcomes. Furthermore, we train the world model via aligned self-forcing to eliminate prediction bias, while grounded feature alignment anchors spatial structure and movement to real observations. By coupling guided physical experiences with grounded self-forcing training, WorldPACE preserves physical fidelity across long-horizon predictions effectively. Evaluations on WorldArena 2.0 and real-world manipulation scenarios demonstrate superior physical and perceptual prediction quality, achieving a 38% higher score overall and 50% in out-of-distribution settings.",
-      "tldr": "World models are rapidly emerging as a foundation for embodied intelligence, enabling candidate robot behaviors to be simulated and evaluated.",
-      "tags": [
-        "后训练"
-      ]
-    },
-    {
-      "id": "paper:2612.40558",
-      "title": "SuTaR: Surrogate-Guided Tactile Residual Learning for Vision-Language-Action Models",
-      "url": "https://arxiv.org/abs/2612.40558",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "多模态与具身",
-      "publishedAt": "2026-12-24T08:15:59+00:00",
-      "summary": "Adapting pretrained vision-language-action (VLA) models to contact-rich manipulation with limited tactile demonstrations remains challenging. Action-level supervision provides only indirect guidance on how tactile features should modify the policy's predictions. We introduce Surrogate-Guided Tactile Residual Learning (SuTaR), a post-training method that constructs explicit supervision for tactile residuals. SuTaR reuses a frozen pretrained tactile encoder and integrates its features through lightweight adapters that add contact-conditioned residuals to intermediate action-expert features. During training, a response surrogate predicts how candidate residual modifications change the policy's flow-velocity prediction and guides a search for modifications that reduce prediction error. The current policy verifies the selected candidates, and only residuals from candidates that reduce the error become supervision targets for the adapters. The surrogate is used only during training; deployment runs the adapted policy directly. Across six UniVTAC simulation tasks, SuTaR achieves mean success rates of 72.0% with GR00T and 69.0% with SmolVLA, improving over the corresponding baselines by 24.7 and 41.8 percentage points, respectively. Across three real-robot tasks, SuTaR achieves 62.7% mean success, compared with 49.3% for tactile residual adaptation trained without surrogate guidance and 26.7% for GR00T.",
-      "tldr": "Adapting pretrained vision-language-action (VLA) models to contact-rich manipulation with limited tactile demonstrations remains challenging.",
-      "tags": [
-        "VLA"
-      ]
-    },
-    {
-      "id": "paper:2612.40502",
-      "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-      "url": "https://arxiv.org/abs/2612.40502",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "模型与工程",
-      "publishedAt": "2026-12-24T07:40:39+00:00",
-      "summary": "Long-context LLM inference is bottlenecked by the KV cache. On Qwen3-4B, storing one token's keys and values in bf16 takes 147 KB, so a 24 GB GPU runs out of memory at just four concurrent 32k-token sequences (and at two on Llama-3.1-8B). We compress all layers' keys and values of a token 64-72x into a single shared 2 KB int4 code and attend to it directly in a fused Triton kernel, never unpacking keys or values back to bf16. Each layer reads only a depth-local cyclic slice of the code, cutting per-layer memory traffic 2.67x below bf16 with zero approximation. Keeping all model weights frozen, we train the lightweight linear encoder and decoder offline in a few hours on one GPU by self-distilled KL healing. Across Qwen3-4B and Llama-3.1-8B-Instruct, our 2 KB token retains 98.8-99.3% of exact bf16 on 8-task LongBench, matches bf16 on 32k RULER needle retrieval, and composes with SnapKV to reach 1 KB/token (144x) with zero accuracy drop. On one 24 GB L4, decoding is faster than FlashDecoding bf16 at matched batch sizes (7.9-9.0x faster than reconstructing K/V per layer) and unlocks 21-32x larger batches: up to 64 concurrent 32k sequences (over 2M cached tokens) and 2.0-5.25x higher peak throughput.",
-      "tldr": "Long-context LLM inference is bottlenecked by the KV cache.",
-      "tags": [
-        "KV-Cache"
-      ]
-    },
-    {
-      "id": "paper:2612.40340",
-      "title": "Recursive Self-Improvement of Agentic Systems for Spacecraft Rendezvous Trajectory Design",
-      "url": "https://arxiv.org/abs/2612.40340",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-24T05:22:22+00:00",
-      "summary": "Agentic artificial intelligence (AI) offers a promising pathway to automating complex engineering workflows by translating high-level requirements into executable computational models. Its effectiveness, however, often depends on human-curated workflows and rules that encode substantial domain expertise. This paper casts the automated acquisition of such expertise for spacecraft mission design as recursive self-improvement (RSI) of agentic AI systems. We introduce a framework that converts evaluated design experience into reusable formulation knowledge by checking generated trajectories against mission requirements and distilling failures into concise rules that guide subsequent designs. Evaluation on rendezvous requests spanning geometric, operational, and maneuver constraints shows an increase of up to 87.5% in the number of held-out requests with more elaborate requirements solved, while largely preserving performance on requests with standard requirements. Ablation studies examine the effects of model capability, rule acceptance and memory mechanisms, and training-request variation, alongside the computational cost of improvement. These results highlight the potential of RSI to automate the refinement of domain knowledge within agentic AI systems, advancing spacecraft trajectory design tools that improve through accumulated mission-design experience.",
-      "tldr": "Agentic artificial intelligence (AI) offers a promising pathway to automating complex engineering workflows by translating high-level requirements in…",
-      "tags": [
-        "RSI",
-        "Agent"
-      ]
-    },
-    {
-      "id": "paper:2612.40101",
-      "title": "Confidence Inflation from RL Post-Training in Video Language Models",
-      "url": "https://arxiv.org/abs/2612.40101",
-      "source": "arXiv",
-      "kind": "研究论文",
-      "category": "后训练与强化学习",
-      "publishedAt": "2026-12-24T00:11:56+00:00",
-      "summary": "Reinforcement learning with verifiable rewards (RLVR) can improve answer accuracy in video multimodal LLMs, but its effect on their confidence has not been measured. We compare two checkpoints item by item through the option-letter distribution, which serves as the confidence readout, and restrict the primary analysis to items that both checkpoints answer incorrectly, so that changes in confidence are separated from changes in correctness. On that set, RL post-training systematically raises confidence, usually without a change in the predicted answer. We call this effect confidence inflation, and its paired estimate the calibration tax. The tax replicates across three benchmarks and three model scales, and its distribution over question types is associated with the post-training recipe rather than with the measures of item difficulty we considered. Much of it comes from an item-dependent rescaling of the option logits that preserves the predicted option but changes the confidence assigned to it. On HERBench, among items whose prediction did not change, a fixed confidence threshold of 0.8 accepts 59% more items after RL, and the error rate among them rises from 27.6% to 36.2%. Reward-side interventions move the readout, but their effects do not replicate across training runs. A label-free global rescaling after training removes 68% of the tax with no change in accuracy. Our method, Reference Margin Anchoring (RMA), instead adds a two-sided penalty during RL that anchors the readout margin to that of the frozen reference model already used by the KL term. Across four independent 1200-step runs, RMA removes 58% to 95% of the tax (mean 73%) and largely restores the SFT operating point at fixed thresholds, at an average accuracy cost of 0.8 points, about the size of the accuracy gain of RL over SFT at this training length. The reduction transfers to the option letters the model emits.",
-      "tldr": "Reinforcement learning with verifiable rewards (RLVR) can improve answer accuracy in video multimodal LLMs, but its effect on their confidence has no…",
-      "tags": [
-        "后训练"
-      ]
-    },
-    {
-      "id": "paper:2612.41368",
-      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
-      "url": "https://arxiv.org/abs/2612.41368",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "RSI",
-      "publishedAt": "2026-12-24T00:00:00+00:00",
-      "summary": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold governing prompts, planning, tools, memory, and context engineering. We address this in RSI-Galaxy (Evolve, Scale and Internalize Harness for General Agents), a recursive self-improvement framework unifying three coupled stages. First, Evolve pins invariant mechanics in a plug-and-play Fixed Main Loop and optimizes five selectively activated modules - Prompt, Plan, Tool, Memory, and Compact - per task via a bounded Generate to Analyze to Evolve loop. Second, Scale aggregates 1,000+ open-source Model Context Protocol (MCP) services into the verifiable RSI-Task Galaxy (10,000+ tasks) and grows a combinatorially diverse RSI-Harness Galaxy. Third, Internalize performs train-time harness distillation, converting diverse, high-efficiency passing traces - including hard cases unreachable by static retries - into one general agent via supervised fine-tuning. At test time on DeepSeek-V4.1-Flash-1017, plug-and-play evolution atop ReAct lifts AutomationBench (+6.33 pp), MCPMark Verified (+5.51 pp), and SkillsBench (+4.79 pp), and reproduces gains on Codex (avg. +4.48 pp), concentrated on non-Easy tasks. At collection scale, bounded evolution lifts training-pool coverage from 52.4% at h_0 to 79.5% (+27.1 pp across h_1--h_5, vs. 47.8% for static harness pass@4; 65.4% on 0/4 hard cases), cutting median turns 1.67times (40 to 24) and SFT length (155.9k to 126.6k). Internalized into Qwen3.6-27B, task-by-harness scaling beats Static Pass@4 across all three benchmarks - MCPMark 79.53 (vs. 73.23), AutomationBench 52.33 (vs. 47.17), and SkillsBench 62.92 (vs. 49.26; avg. 64.93 vs. 56.55) - under native harnesses.",
-      "tldr": "Reliable execution of long-horizon LLM agents in complex tool-use environments depends decisively on the surrounding agent harness - the scaffold gov…",
-      "tags": [
-        "RSI"
-      ]
-    },
-    {
-      "id": "paper:2612.40707",
-      "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
-      "url": "https://arxiv.org/abs/2612.40707",
-      "source": "Hugging Face Daily Papers",
-      "kind": "研究论文",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-24T00:00:00+00:00",
-      "summary": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand. Existing automated methods either generate static question--answer sets or rely on agents to design and check tasks from scratch, which often yields unreliable tests. We introduce BenchSage, an autonomous pipeline that turns a plain-language request into a verified agent benchmark. BenchSage distills 1167 existing benchmark papers and repositories across 15 domains into 269 reusable skills. It pairs this library with a four-role pipeline where independent agents review the plan before construction and verify the finished tasks through execution. We evaluate 14 solver models across 30 benchmarks constructed for Coding and Scientific Discovery. Baseline methods produce easy tasks where most models score above 81% and ranking reliability drops near zero. BenchSage instead achieves the highest task discrimination, split-half reliability, and LLM-judged validity. Inspecting solver trajectories on the BenchSage benchmarks further reveals where agents fail. On Coding, agents often stop as soon as existing tests pass, so their changes fail on edge cases or break existing functionality. On Scientific Discovery, scripts run cleanly, yet agents fail silently when they skip data cleaning or state conclusions that contradict their own output. We hope BenchSage makes it practical to build reliable benchmarks on demand and identify where agents fall short as they move into new domains.",
-      "tldr": "Evaluating AI agents requires testing how they act in real environments, which are costly to build and verify by hand.",
-      "tags": [
-        "Agent 评测"
-      ]
-    },
-    {
       "id": "release:langchain-ai/langgraph:1.3.6",
       "title": "langgraph · langgraph==1.3.6",
       "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6",
@@ -229,20 +238,6 @@
       "tldr": "LangGraph 新增 TranscriptChannel 并接入 Pregel 执行框架。",
       "tags": [
         "状态管理"
-      ]
-    },
-    {
-      "id": "blog:https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-      "title": "Bringing real-time security oversight to AI agents",
-      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-      "source": "Google DeepMind",
-      "kind": "官方博客",
-      "category": "Agent 与工具",
-      "publishedAt": "2026-12-22T14:02:46+00:00",
-      "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
-      "tldr": "An early assessment of Google DeepMind’s built-in security oversight agent.",
-      "tags": [
-        "Agent"
       ]
     },
     {
